@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T4 Unit 1: One-page Reference</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<style>
+  :root{
+    --bg:#f3f1ea; --surface:#ffffff; --surface-2:#ebe7db; --border:#d9d3c2;
+    --ink:#1e231f; --ink-soft:#4d5449; --muted:#7a8072;
+    --accent:#b1502e; --accent-soft:#f0dccd;
+    --teal:#2f6a5e; --teal-soft:#dde9e4;
+    --gold:#a9822c; --gold-soft:#f1e6c9;
+    --shadow: 0 1px 2px rgba(30,35,31,.06), 0 8px 24px -12px rgba(30,35,31,.18);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#181a16; --surface:#212420; --surface-2:#262924; --border:#3a3d35;
+      --ink:#ece8dd; --ink-soft:#c3c2b5; --muted:#8d9285;
+      --accent:#e0895f; --accent-soft:#3a2a20;
+      --teal:#7fbfae; --teal-soft:#213330;
+      --gold:#d8b560; --gold-soft:#34301f;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+      color-scheme: dark;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans", -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing:antialiased; }
+  main{ max-width:980px; margin:0 auto; padding:56px 20px 90px; }
+  .crumbs{ font-size:12.5px; color:var(--muted); margin-bottom:18px; }
+  .crumbs a{ color:var(--muted); }
+  .kicker{ font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); font-weight:600; margin-bottom:14px; }
+  h1{ font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:34px; margin:0 0 8px; text-wrap:balance; }
+  .dek{ font-size:15px; color:var(--muted); margin:0 0 28px; max-width:62ch; }
+  h2{ font-family:"Fraunces", Georgia, serif; font-size:23px; margin:44px 0 4px; padding-top:18px; border-top:2px solid var(--accent); }
+  .sub{ font-size:13.5px; color:var(--muted); margin:0 0 16px; }
+  .stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; margin:0 0 8px; }
+  .stat{ background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+  .stat .v{ font-family:"Fraunces", Georgia, serif; font-size:22px; font-weight:600; color:var(--accent); }
+  .stat .k{ font-size:11.5px; color:var(--muted); }
+  .legend{ display:flex; gap:8px; margin:0 0 10px; }
+  .tag{ font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:.04em; text-transform:uppercase; padding:2px 8px; border-radius:5px; }
+  .tag.short{ background:var(--teal-soft); color:var(--teal); }
+  .tag.long{ background:var(--gold-soft); color:var(--gold); }
+  .grp-label{ font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); margin:18px 0 8px; font-weight:600; }
+  .ch{ background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow);
+    padding:10px 6px 9px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:1px; min-width:0; }
+  .ch.empty{ background:transparent; border:1px dashed var(--border); box-shadow:none; }
+  .ch .d{ font-family:"Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif; font-size:34px; line-height:1.25; }
+  .ch .r{ font-family:"IBM Plex Mono", monospace; font-size:15px; font-weight:600; color:var(--accent); }
+  .ch .m{ font-family:"Noto Sans Malayalam", sans-serif; font-size:13px; color:var(--muted); }
+  .ch .n{ font-size:10.5px; color:var(--teal); margin-top:2px; }
+  .signs{ display:grid; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:10px; max-width:860px; margin:0 0 6px; }
+  .ch.sg .d{ line-height:1.6; padding-bottom:4px; }
+  .ch.sg .bare{ font-family:"Noto Sans Devanagari", "IBM Plex Sans", sans-serif; font-size:12.5px; }
+  .ch.sg .n{ color:var(--teal); }
+  .ch.sg.ayo .n{ color:var(--accent); }
+  .sgn{ margin-top:6px; padding-top:6px; border-top:1px dashed var(--border); width:100%; display:flex; flex-direction:column; align-items:center; gap:0; }
+  .sgn b{ font-family:"Noto Sans Devanagari", sans-serif; font-size:26px; font-weight:600; color:var(--ink); line-height:1.5; }
+  .sgn small{ font-size:10.5px; color:var(--teal); }
+  .sgn.none{ font-size:10.5px; color:var(--muted); text-align:center; line-height:1.3; }
+  .ch.short{ border-top:3px solid var(--teal); }
+  .ch.long{ border-top:3px solid var(--gold); }
+  .ch.ayo{ border-top:3px solid var(--accent); }
+  .row5{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin:0 0 10px; max-width:800px; }
+  .swipe{ display:none; font-size:11.5px; color:var(--muted); margin:0 0 8px; }
+  .note a{ color:var(--accent); }
+  .sub a{ color:var(--accent); }
+  .row4{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; max-width:640px; }
+  .two{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
+  .vgrid{ display:flex; flex-direction:column; gap:10px; overflow-x:auto; padding-bottom:4px; }
+  .vrow{ display:grid; grid-template-columns:96px repeat(5,minmax(78px,1fr)); gap:10px; align-items:stretch; min-width:560px; }
+  .vlabel{ display:flex; flex-direction:column; justify-content:center; font-size:13px; }
+  .vlabel small{ color:var(--muted); font-size:11.5px; }
+  .vhead .vcol{ font-size:11px; letter-spacing:.03em; text-transform:uppercase; color:var(--muted); font-weight:600; text-align:center; align-self:end; }
+  .note{ font-size:13px; color:var(--muted); border:1px dashed var(--border); border-radius:9px; padding:10px 14px; margin:22px 0 0; line-height:1.55; }
+  .note b{ color:var(--ink-soft); }
+  footer{ margin-top:48px; padding-top:18px; border-top:1px solid var(--border); font-size:12px; color:var(--muted); }
+  footer a{ color:var(--accent); }
+  @media (max-width:640px){
+    h1{ font-size:28px; }
+    .ch .d{ font-size:28px; }
+    .row4{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .row5{ gap:6px; }
+    .row5 .ch{ padding:8px 2px 7px; }
+    .row5 .ch .d{ font-size:26px; }
+    .swipe{ display:block; }
+  }
+  @media print{
+    body{ background:#fff; }
+    .crumbs, footer{ display:none; }
+    .ch{ box-shadow:none; }
+    h2{ break-after:avoid; }
+    .vgrid, .row5, .row4{ break-inside:avoid; }
+  }
+
+  .rgrid{ columns:2 400px; column-gap:18px; }
+  .rcard{ break-inside:avoid; background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow); padding:14px 16px 12px; margin:0 0 16px; }
+  .rcard h2{ font-size:18px; margin:0 0 6px; padding-top:0; border-top:0; }
+  .rcard h2 span{ font-family:"IBM Plex Sans",sans-serif; font-size:12px; font-weight:400; color:var(--muted); }
+  .rcard p{ font-size:14.5px; line-height:1.6; margin:0 0 6px; color:var(--ink-soft); }
+  .rcard b{ color:var(--teal); }
+  .rcard .d{ font-family:"Noto Sans Devanagari","Kohinoor Devanagari",sans-serif; font-size:19px; color:var(--ink); }
+  .rcard table{ border-collapse:collapse; width:100%; font-size:13.5px; margin:4px 0 8px; display:block; overflow-x:auto; }
+  .rcard td,.rcard th{ border:1px solid var(--border); padding:4px 8px; vertical-align:top; text-align:left; }
+  .rcard th{ background:var(--surface-2); font-weight:600; }
+  .rcard .ex{ background:var(--teal-soft); border-left:3px solid var(--teal); padding:6px 10px; font-size:14px; border-radius:0 8px 8px 0; }
+  .rcard .warn{ color:var(--accent); }
+  .rcard .warn b{ color:var(--accent); }
+  .honest{ background:var(--gold-soft); border-left:3px solid var(--gold); padding:10px 14px; border-radius:0 8px 8px 0; font-size:14px; max-width:78ch; margin:0 0 22px; }
+  @media print{ .rgrid{ columns:2; font-size:9pt; } .rcard{ box-shadow:none; padding:6px 8px; margin:0 0 6px; } .rcard p,.rcard table{ font-size:8.5pt; } .rcard h2{ font-size:10pt; } .rcard .d{ font-size:10.5pt; } .honest{ display:none; } @page{ size:A4; margin:9mm 10mm; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="crumbs"><a href="../../index.html">Semester 1</a> &rsaquo; <a href="../index.html">T4</a> &rsaquo; Unit 1 one-page reference</div>
+  <div class="kicker">T4 &middot; DSCC-19 &middot; Reference</div>
+  <h1>Unit 1: One-page Reference</h1>
+  <p class="dek">Chapters 1 to 7 on one page, with the Sanskrit term for each idea. Read it before the full notes, or use it for last-minute revision. It will be rebuilt as the single-page review when Unit 1 is complete.</p>
+  <p class="honest"><b>Honest note.</b> The phonetics and the Māheśvara sūtra list are standard grammar, not read from your class recordings. Check them against the teacher's book. Tags: (class) = from the teacher, (gen) = standard grammar.</p>
+<div class="rgrid">
+
+<div class="rcard"><h2>1. Varṇamālā <span>(letters) &middot; Ch 1, 2</span></h2>
+<p><b>48 varṇas</b> = 15 <b>svara</b> + 33 <b>vyañjana</b>. <b>Akṣara</b> = a sound unit (a vowel, or a consonant with its vowel). <b>Varṇa</b> = a single sound. <b>Mātrā</b> = length beat.</p>
+<table>
+<tr><th>Svara (vowels)</th><td><b>hrasva</b> (short) <span class="d">अ इ उ ऋ ऌ</span> &nbsp; <b>dīrgha</b> (long) <span class="d">आ ई ऊ ॠ</span> &nbsp; <b>sandhyakṣara</b> <span class="d">ए ऐ ओ औ</span></td></tr>
+<tr><th>Ayogavāha</th><td><span class="d">अं</span> <b>anusvāra</b> (ṃ) &nbsp; <span class="d">अः</span> <b>visarga</b> (ḥ) &mdash; need a vowel to ride on; counted in the 15</td></tr>
+<tr><th>Sparśa (25)</th><td><span class="d">क ख ग घ ङ</span> ka-varga &middot; <span class="d">च छ ज झ ञ</span> ca-varga &middot; <span class="d">ट ठ ड ढ ण</span> ṭa-varga &middot; <span class="d">त थ द ध न</span> ta-varga &middot; <span class="d">प फ ब भ म</span> pa-varga</td></tr>
+<tr><th>Antastha (4)</th><td><span class="d">य र ल व</span> (the &ldquo;middle&rdquo; ones)</td></tr>
+<tr><th>Ūṣman (4)</th><td><span class="d">श ष स ह</span> (the &ldquo;hiss&rdquo; ones)</td></tr>
+</table></div>
+
+<div class="rcard"><h2>2. Three kinds of akṣara <span>Ch 2</span></h2>
+<p><b>Pūrṇākṣara</b> full letter (consonant + vowel: क का कि) &middot; <b>Ardhākṣara</b> half letter, no vowel (क्, with <b>halanta/virāma</b> ्) &middot; <b>Saṃyuktākṣara</b> conjunct, two or more consonants joined (क्त, स्त्र).</p></div>
+
+<div class="rcard"><h2>3. Conjunct rules <span>saṃyuktākṣara</span></h2>
+<p><b>Pole letter</b> (has a vertical line): cut the pole of the first, join to the second &rarr; <span class="d">त्क त्म स्त</span>.<br>
+<b>No-pole letters</b> <span class="d">ङ छ ट ठ ड ढ द ह</span>: first on top, second stacked below &rarr; <span class="d">ट्ट ड्ड द्ध द्व</span>.<br>
+<b>Ra before</b> a letter = hook above (<b>repha</b>) &rarr; <span class="d">र्म र्य</span>. <b>Ra after</b> = stroke on the pole <span class="d">क्र प्र</span>; after a no-pole letter = cap below <span class="d">ट्र ड्र</span>.<br>
+<b>By sight:</b> <span class="d">क्ष</span> kṣa, <span class="d">ज्ञ</span> jña (irregular); <span class="d">द्य</span> dya, <span class="d">ह्म</span> hma (special shapes). <span class="d">त्र श्र</span> follow the normal rule.</p></div>
+
+<div class="rcard"><h2>4. Signs that are not letters <span>not in the 48</span></h2>
+<table><tr><th class="d">कं</th><td>anusvāra ṃ</td><th class="d">कः</th><td>visarga ḥ</td><th class="d">क्</th><td>halanta (kills the a)</td></tr>
+<tr><th>ऽ</th><td>avagraha &lsquo; (dropped short a)</td><th>।</th><td>daṇḍa (full stop)</td><th>॥</th><td>double daṇḍa</td></tr></table></div>
+
+<div class="rcard"><h2>5. Roman (IAST) <span>Ch 3</span></h2>
+<p>Long vowels: ā ī ū ṝ &middot; ṛ ḷ &middot; ṅ ñ ṇ (nasals) &middot; ṭ ḍ (retroflex) &middot; ś ṣ s h &middot; ṃ ḥ.<br>
+<span class="d">क्षमा</span> kṣamā &middot; <span class="d">विद्या</span> vidyā &middot; <span class="d">ज्ञान</span> jñāna &middot; <span class="d">कर्म</span> karma &middot; <span class="d">धर्म</span> dharma</p></div>
+
+<div class="rcard"><h2>6. Māheśvara Sūtram <span>Ch 4</span></h2>
+<p>Pāṇini&rsquo;s 14 sūtras. The last letter of each sūtra is a <b>marker (it / anubandha)</b>, not a letter of the list. <b>Pratyāhāra</b> = first letter + a marker, naming everything between.</p>
+<table>
+<tr><td>1 a i u <b>ṇ</b></td><td>2 ṛ ḷ <b>k</b></td><td>3 e o <b>ṅ</b></td><td>4 ai au <b>c</b></td></tr>
+<tr><td>5 ha ya va ra <b>ṭ</b></td><td>6 la <b>ṇ</b></td><td>7 ña ma ṅa ṇa na <b>m</b></td><td>8 jha bha <b>ñ</b></td></tr>
+<tr><td>9 gha ḍha dha <b>ṣ</b></td><td>10 ja ba ga ḍa da <b>ś</b></td><td>11 kha pha cha ṭha tha ca ṭa ta <b>v</b></td><td>12 ka pa <b>y</b></td></tr>
+<tr><td>13 śa ṣa sa <b>r</b></td><td>14 ha <b>l</b></td><td colspan="2"></td></tr></table>
+<p><b>ac</b> = all vowels &middot; <b>hal</b> = all consonants &middot; <b>ak</b> = a i u ṛ ḷ &middot; <b>ik</b> = i u ṛ ḷ &middot; <b>aṇ</b> = a i u &middot; <b>ec</b> = e o ai au &middot; <b>yaṇ</b> = y v r l &middot; <b>al</b> = all letters. <b>Savarṇa</b> = same place and effort (a/ā, i/ī). Sūtra: <i>iko yaṇ aci</i> (i u ṛ ḷ &rarr; y v r l before a vowel).</p></div>
+
+<div class="rcard"><h2>7. Phonetics <span>Ch 5 &middot; (gen) low exam priority</span></h2>
+<p><b>Varṇotpatti</b>: five stages (will &rarr; air &rarr; place &rarr; effort &rarr; sound). <b>Sthāna</b> (8 places): kaṇṭha (throat) a ha kavarga ḥ &middot; tālu (palate) i ca-varga y ś &middot; mūrdhan (roof) ṛ ṭa-varga r ṣ &middot; danta (teeth) ḷ ta-varga l s &middot; oṣṭha (lips) u pa-varga &middot; nāsikā (nose) ṃ and the nasals; compounds: kaṇṭha-tālu e ai, kaṇṭha-oṣṭha o au, danta-oṣṭha v. <b>Prayatna</b>: <b>abhyantara</b> (inner effort) and <b>bāhya</b> (outer effort).</p></div>
+
+<div class="rcard"><h2>8. Subanta <span>Ch 6</span></h2>
+<p><b>Subanta</b> = <b>sup</b> + <b>anta</b>, a word that ends in a case ending. Types: <b>nāma</b> noun (rāmaḥ), <b>sarvanāma</b> pronoun (saḥ he, idam this), <b>nāma-viśeṣaṇa</b> adjective (sundaraḥ). <b>Avyaya</b> never changes (Unit 2). A verb is <b>tiṅanta</b>, not subanta.</p></div>
+
+<div class="rcard"><h2>9. Ajanta, halanta, stem, suffix <span>Ch 7</span></h2>
+<table>
+<tr><th>Ajanta</th><td>stem ends in a vowel (ac): rāma. Check in the singular.</td></tr>
+<tr><th>Halanta</th><td>stem ends in a consonant (hal): rājan. Check in the plural: rājā &rarr; rājānaḥ.</td></tr>
+<tr><th>Pratipādikam</th><td>noun stem, meaning but cannot sit in a sentence alone. <b>Dhātu</b> = verb root (later).</td></tr>
+<tr><th>Pratyaya</th><td>suffix that follows the stem (not a preposition). For nouns: <b>sup</b> = 21 endings = 7 cases (vibhakti) &times; 3 numbers (vacana: eka, dvi, bahu).</td></tr>
+<tr><th>Padam</th><td>pratipādikam + pratyaya = word ready for a sentence.</td></tr>
+</table>
+<div class="ex">rāma + <b>aḥ</b> = rāmaḥ &middot; rāma + <b>au</b> = rāmau &middot; rāma + <b>āḥ</b> = rāmāḥ. The class showed 9 forms of bāla as a sample, not all 21.</div></div>
+
+<div class="rcard"><h2>10. Exam map <span>Section A 2 &middot; B 5 &middot; C 10 marks</span></h2>
+<p><b>Q2</b> meaning of ajanta &middot; <b>Q6</b> two saṃyuktākṣara in Roman &middot; <b>Q7</b> vibhakti &middot; <b>Q16</b> note on varṇas &middot; <b>Q18</b> note on subantas &middot; <b>Q19</b> savarṇadīrgha sandhi &middot; <b>Q22</b> ten Yoga Sūtras of Samādhi Pāda in Roman, in order (1.1 to 1.10 practice page).</p>
+<p class="warn"><b>Still to come in Unit 1:</b> what sup is in detail, genders (liṅga), numbers, cases, sandhis, samāsa.</p></div>
+</div>
+  <p style="font-size:13px;color:var(--muted)">Print-friendly: use your browser's print to get a one-page A4 copy. A PDF copy is also in your notes folder.</p>
+</main>
+</body>
+</html>
