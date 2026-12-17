@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T2 Sloka Review &mdash; M.Sc. Yoga</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<style>
+  :root{
+    --bg:#f3f1ea; --surface:#ffffff; --surface-2:#ebe7db; --border:#d9d3c2;
+    --ink:#1e231f; --ink-soft:#4d5449; --muted:#7a8072;
+    --accent:#b1502e; --accent-soft:#f0dccd;
+    --teal:#2f6a5e; --teal-soft:#dde9e4;
+    --shadow: 0 1px 2px rgba(30,35,31,.06), 0 8px 24px -12px rgba(30,35,31,.18);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#181a16; --surface:#212420; --surface-2:#262924; --border:#3a3d35;
+      --ink:#ece8dd; --ink-soft:#c3c2b5; --muted:#8d9285;
+      --accent:#e0895f; --accent-soft:#3a2a20;
+      --teal:#7fbfae; --teal-soft:#213330;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+      color-scheme: dark;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans", -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing:antialiased; }
+  main{ max-width:760px; margin:0 auto; padding:56px 20px 90px; }
+  .crumbs{ font-size:12.5px; color:var(--muted); margin-bottom:18px; }
+  .crumbs a{ color:var(--muted); }
+  .kicker{ font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); font-weight:600; margin-bottom:14px; }
+  h1{ font-family:"Fraunces", Georgia, serif; font-weight:600; font-size:34px; margin:0 0 8px; text-wrap:balance; }
+  .dek{ font-size:15px; color:var(--muted); margin:0 0 28px; max-width:60ch; }
+  h2{ font-family:"Fraunces", Georgia, serif; font-size:23px; margin:44px 0 4px; padding-top:18px; border-top:2px solid var(--accent); }
+  .sub{ font-size:13.5px; color:var(--muted); margin:0 0 16px; }
+  .chip{ font-family:"IBM Plex Mono", monospace; font-size:13px; font-weight:600; color:#fff; background:var(--accent);
+    padding:4px 11px; border-radius:8px; display:inline-block; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .chip{ color:#1b1b1f; } }
+  .card{ background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); padding:22px 22px 18px; }
+  .card .head{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .card .top{ font-family:"Fraunces", Georgia, serif; font-size:19px; font-weight:600; }
+  .card .count{ margin-left:auto; font-size:12px; color:var(--muted); font-family:"IBM Plex Mono", monospace; }
+  .vs{ font-family:"Noto Sans Devanagari","Kohinoor Devanagari",sans-serif; font-weight:600; line-height:1.75; }
+  .card .vs{ font-size:25px; margin:20px 0 14px; min-height:3.6em; }
+  .card .mn{ min-height:3em; font-size:15.5px; color:var(--ink-soft); line-height:1.5; border-top:1px dashed var(--border); padding-top:12px; }
+  .card .mn.hid{ color:var(--muted); font-style:italic; }
+  .ctl{ display:flex; gap:10px; margin-top:14px; }
+  button{ font:inherit; cursor:pointer; border-radius:10px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); padding:10px 16px; }
+  button:hover{ border-color:var(--accent); }
+  button.main{ flex:1; background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:600; }
+  .tools{ display:flex; gap:14px; margin:14px 0 0; font-size:12.5px; color:var(--muted); flex-wrap:wrap; }
+  .tools label{ cursor:pointer; display:flex; gap:6px; align-items:center; }
+  .grp{ font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--teal); margin:26px 0 10px; font-weight:600; }
+  .row{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin:0 0 10px; }
+  .rh{ display:flex; align-items:center; gap:10px; }
+  .rh .top{ font-size:13.5px; color:var(--muted); }
+  .row .vs{ font-size:19px; margin:8px 0 4px; line-height:1.7; }
+  .row .mn{ font-size:14px; color:var(--ink-soft); }
+  .note{ font-size:13px; color:var(--muted); border:1px dashed var(--border); border-radius:9px; padding:10px 14px; margin:22px 0 0; line-height:1.55; }
+  .note b{ color:var(--ink-soft); }
+  .note a{ color:var(--accent); }
+  footer{ margin-top:48px; padding-top:18px; border-top:1px solid var(--border); font-size:12px; color:var(--muted); }
+  footer a{ color:var(--accent); }
+  @media (max-width:640px){ h1{ font-size:28px; } .card .vs{ font-size:22px; } }
+  @media print{ body{ background:#fff; } .crumbs, footer, .ctl, .tools, #rev{ display:none; } .row{ break-inside:avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="crumbs"><a href="../../index.html">Semester 1</a> &rsaquo; <a href="../index.html">T2</a> &rsaquo; Sloka review</div>
+  <div class="kicker">T2 &middot; DSCC-17 &middot; Reference</div>
+  <h1>Sloka Review</h1>
+  <p class="dek">The slokas to memorise for the Hatha Yoga paper, with the Foundations verses that turn up in answers. Flip through them one at a time, or read the whole list below.</p>
+
+  <div id="rev">
+    <div class="card">
+      <div class="head"><span class="chip" id="c-ref"></span><span class="top" id="c-top"></span><span class="count" id="c-cnt"></span></div>
+      <div class="vs" id="c-vs"></div>
+      <div class="mn hid" id="c-mn"></div>
+      <div class="ctl">
+        <button id="prev" aria-label="Previous sloka">&larr;</button>
+        <button id="flip" class="main">Meaning</button>
+        <button id="next" aria-label="Next sloka">&rarr;</button>
+      </div>
+    </div>
+    <div class="tools">
+      <label><input type="checkbox" id="hp"> Hatha Yoga Pradipika only</label>
+      <label><input type="checkbox" id="shuf"> Shuffle</label>
+      <label><input type="checkbox" id="mean"> Show meaning by default</label>
+    </div>
+  </div>
+
+  <h2>All slokas</h2>
+  <p class="sub">Verse and meaning together, in the order you will meet them.</p>
+<h3 class="grp">Hatha Yoga Pradipika (T2) &middot; 12</h3>
+<div class="row"><div class="rh"><span class="chip">HP 1.1</span><span class="top">Salutation</span></div><div class="vs">श्रीआदिनाथाय नमोऽस्तु तस्मै येनोपदिष्टा हठयोगविद्या ।<br>विभ्राजते प्रोन्नतराजयोगम् आरोढुमिच्छोरधिरोहिणीव ॥</div><div class="mn">Salute Adinatha; Hatha is a stair to Raja Yoga</div></div>
+<div class="row"><div class="rh"><span class="chip">HP 1.15</span><span class="top">Failure causes</span></div><div class="vs">अत्याहारः प्रयासश्च प्रजल्पो नियमाग्रहः ।<br>जनसङ्गश्च लौल्यं च षड्भिर्योगो विनश्यति ॥</div><div class="mn">Overeating, strain, talk, rigid rules, crowds, unsteadiness</div></div>
+<div class="row"><div class="rh"><span class="chip">HP 1.16</span><span class="top">Success causes</span></div><div class="vs">उत्साहात्साहसाद्धैर्यात्तत्त्वज्ञानाच्च निश्चयात् ।<br>जनसङ्गपरित्यागात्षड्भिर्योगः प्रसिद्ध्यति ॥</div><div class="mn">Zeal, courage, perseverance, knowledge, conviction, no crowds</div></div>
+<div class="row"><div class="rh"><span class="chip">HP 1.17</span><span class="top">Asana purpose</span></div><div class="vs">हठस्य प्रथमाङ्गत्वादासनं पूर्वमुच्यते ।<br>कुर्यात्तदासनं स्थैर्यमारोग्यं चाङ्गलाघवम् ॥</div><div class="mn">Asana comes first: steadiness, health, lightness</div></div>
+<div class="row"><div class="rh"><span class="chip">HP 1.34</span><span class="top">Four chief asanas</span></div><div class="vs">सिद्धं पद्मं तथा सिंहं भद्रं चेति चतुष्टयम् ।<br>श्रेष्ठं तत्रापि च सुखे तिष्ठेत्सिद्धासने सदा ॥</div><div class="mn">Siddha, Padma, Simha, Bhadra; Siddhasana is best</div></div>
+<div class="row"><div class="rh"><span class="chip">HP 1.58</span><span class="top">Mitahara</span></div><div class="vs">सुस्निग्धमधुराहारश्चतुर्थांशविवर्जितः ।<br>भुज्यते शिवसम्प्रीत्यै मिताहारः स उच्यते ॥</div><div class="mn">Sweet food, quarter of stomach left empty, offered to Shiva</div></div>
+<div class="row"><div class="rh"><span class="chip">HP 2.22</span><span class="top">Six shatkriyas</span></div><div class="vs">धौतिर्बस्तिस्तथा नेतिस्त्राटकं नौलिकं तथा ।<br>कपालभातिश्चैतानि षट् कर्माणि प्रचक्षते ॥</div><div class="mn">Dhauti, basti, neti, trataka, nauli, kapalabhati</div></div>
+<div class="row"><div class="rh"><span class="chip">HP 2.44</span><span class="top">Eight kumbhakas</span></div><div class="vs">सूर्यभेदनमुज्जायी सीत्कारी शीतली तथा ।<br>भस्त्रिका भ्रामरी मूर्च्छा प्लाविनीत्यष्टकुम्भकाः ॥</div><div class="mn">Surya Bhedana, Ujjayi, Sitkari, Shitali, Bhastrika, Bhramari, Murchha, Plavini</div></div>
+<div class="row"><div class="rh"><span class="chip">HP 2.76</span><span class="top">Hatha and Raja</span></div><div class="vs">हठं विना राजयोगो राजयोगं विना हठः ।<br>न सिद्ध्यति ततो युग्ममानिष्पत्तेः समभ्यसेत् ॥</div><div class="mn">Hatha and Raja Yoga each need the other</div></div>
+<div class="row"><div class="rh"><span class="chip">HP 3.6</span><span class="top">Ten mudras</span></div><div class="vs">महामुद्रा महाबन्धो महावेधश्च खेचरी ।<br>उड्डीयानं मूलबन्धश्च बन्धो जालन्धराभिधः ॥</div><div class="mn">Maha mudra, bandha, vedha, khechari, uddiyana, mula, jalandhara</div></div>
+<div class="row"><div class="rh"><span class="chip">HP 3.7</span><span class="top">Ten mudras</span></div><div class="vs">करणी विपरीताख्या वज्रोली शक्तिचालनम् ।<br>इदं हि मुद्रादशकं जरामरणनाशनम् ॥</div><div class="mn">Viparita karani, vajroli, shakti chalana; the ten mudras destroy ageing</div></div>
+<div class="row"><div class="rh"><span class="chip">HP 3.32</span><span class="top">Khechari</span></div><div class="vs">कपालकुहरे जिह्वा प्रविष्टा विपरीतगा ।<br>भ्रुवोरन्तर्गता दृष्टिर्मुद्रा भवति खेचरी ॥</div><div class="mn">Tongue turned back into the palate, gaze between the brows</div></div>
+<h3 class="grp">Foundations of Yoga (T1) &middot; 7</h3>
+<div class="row"><div class="rh"><span class="chip">Gita 2.50</span><span class="top">Skill in action</span></div><div class="vs">योगः कर्मसु कौशलम् ॥</div><div class="mn">Yoga is skill in action</div></div>
+<div class="row"><div class="rh"><span class="chip">Gita 2.47</span><span class="top">Karma Yoga</span></div><div class="vs">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।</div><div class="mn">You have a right to action alone, never to its fruits</div></div>
+<div class="row"><div class="rh"><span class="chip">Gita 2.48</span><span class="top">Evenness</span></div><div class="vs">योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय ।<br>सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते ॥</div><div class="mn">Act unattached; evenness in success and failure is yoga</div></div>
+<div class="row"><div class="rh"><span class="chip">YS 1.2</span><span class="top">Definition</span></div><div class="vs">योगश्चित्तवृत्तिनिरोधः ॥</div><div class="mn">Yoga is stilling the movements of the mind</div></div>
+<div class="row"><div class="rh"><span class="chip">Bhagavata Purana 7.5.23</span><span class="top">Nine bhakti</span></div><div class="vs">श्रवणं कीर्तनं विष्णोः स्मरणं पादसेवनम् ।<br>अर्चनं वन्दनं दास्यं सख्यमात्मनिवेदनम् ॥</div><div class="mn">Nine forms of devotion, from hearing to self-surrender</div></div>
+<div class="row"><div class="rh"><span class="chip">Vedanta</span><span class="top">Brahman</span></div><div class="vs">ब्रह्म सत्यं जगन्मिथ्या जीवो ब्रह्मैव नापरः ॥</div><div class="mn">Brahman is real, the world is appearance, the self is Brahman</div></div>
+<div class="row"><div class="rh"><span class="chip">Mahavakyas</span><span class="top">Four sayings</span></div><div class="vs">प्रज्ञानं ब्रह्म । अहं ब्रह्मास्मि ।<br>तत्त्वमसि । अयमात्मा ब्रह्म ॥</div><div class="mn">Consciousness is Brahman; I am it; you are it; the Self is it</div></div>
+
+
+  <p class="note"><b>Honest note.</b> The Hatha Yoga Pradipika verses are checked against your sloka PDF and use the Muktibodhananda numbering, which runs two lower than the sanskritdocuments file from the yama and niyama verses onwards (so check the number before quoting it in an answer). The Gita, Yoga Sutra, Bhagavata and Vedanta verses are written from memory: compare each with your own book before the exam. Yoga Sutras 1.1 to 10 for the Sanskrit paper are on the <a href="../../t4-basics-of-sanskrit/unit-3-yoga-sutras/notes.html">T4 Yoga Sutra page</a>.</p>
+
+  <footer>Source on <a href="https://github.com/anoop-p/yoga-journey">GitHub</a>.</footer>
+</main>
+<script>
+(function(){
+  var ALL = [{"r": "HP 1.1", "t": "Salutation", "l": ["श्रीआदिनाथाय नमोऽस्तु तस्मै येनोपदिष्टा हठयोगविद्या ।", "विभ्राजते प्रोन्नतराजयोगम् आरोढुमिच्छोरधिरोहिणीव ॥"], "g": "Salute Adinatha; Hatha is a stair to Raja Yoga"}, {"r": "HP 1.15", "t": "Failure causes", "l": ["अत्याहारः प्रयासश्च प्रजल्पो नियमाग्रहः ।", "जनसङ्गश्च लौल्यं च षड्भिर्योगो विनश्यति ॥"], "g": "Overeating, strain, talk, rigid rules, crowds, unsteadiness"}, {"r": "HP 1.16", "t": "Success causes", "l": ["उत्साहात्साहसाद्धैर्यात्तत्त्वज्ञानाच्च निश्चयात् ।", "जनसङ्गपरित्यागात्षड्भिर्योगः प्रसिद्ध्यति ॥"], "g": "Zeal, courage, perseverance, knowledge, conviction, no crowds"}, {"r": "HP 1.17", "t": "Asana purpose", "l": ["हठस्य प्रथमाङ्गत्वादासनं पूर्वमुच्यते ।", "कुर्यात्तदासनं स्थैर्यमारोग्यं चाङ्गलाघवम् ॥"], "g": "Asana comes first: steadiness, health, lightness"}, {"r": "HP 1.34", "t": "Four chief asanas", "l": ["सिद्धं पद्मं तथा सिंहं भद्रं चेति चतुष्टयम् ।", "श्रेष्ठं तत्रापि च सुखे तिष्ठेत्सिद्धासने सदा ॥"], "g": "Siddha, Padma, Simha, Bhadra; Siddhasana is best"}, {"r": "HP 1.58", "t": "Mitahara", "l": ["सुस्निग्धमधुराहारश्चतुर्थांशविवर्जितः ।", "भुज्यते शिवसम्प्रीत्यै मिताहारः स उच्यते ॥"], "g": "Sweet food, quarter of stomach left empty, offered to Shiva"}, {"r": "HP 2.22", "t": "Six shatkriyas", "l": ["धौतिर्बस्तिस्तथा नेतिस्त्राटकं नौलिकं तथा ।", "कपालभातिश्चैतानि षट् कर्माणि प्रचक्षते ॥"], "g": "Dhauti, basti, neti, trataka, nauli, kapalabhati"}, {"r": "HP 2.44", "t": "Eight kumbhakas", "l": ["सूर्यभेदनमुज्जायी सीत्कारी शीतली तथा ।", "भस्त्रिका भ्रामरी मूर्च्छा प्लाविनीत्यष्टकुम्भकाः ॥"], "g": "Surya Bhedana, Ujjayi, Sitkari, Shitali, Bhastrika, Bhramari, Murchha, Plavini"}, {"r": "HP 2.76", "t": "Hatha and Raja", "l": ["हठं विना राजयोगो राजयोगं विना हठः ।", "न सिद्ध्यति ततो युग्ममानिष्पत्तेः समभ्यसेत् ॥"], "g": "Hatha and Raja Yoga each need the other"}, {"r": "HP 3.6", "t": "Ten mudras", "l": ["महामुद्रा महाबन्धो महावेधश्च खेचरी ।", "उड्डीयानं मूलबन्धश्च बन्धो जालन्धराभिधः ॥"], "g": "Maha mudra, bandha, vedha, khechari, uddiyana, mula, jalandhara"}, {"r": "HP 3.7", "t": "Ten mudras", "l": ["करणी विपरीताख्या वज्रोली शक्तिचालनम् ।", "इदं हि मुद्रादशकं जरामरणनाशनम् ॥"], "g": "Viparita karani, vajroli, shakti chalana; the ten mudras destroy ageing"}, {"r": "HP 3.32", "t": "Khechari", "l": ["कपालकुहरे जिह्वा प्रविष्टा विपरीतगा ।", "भ्रुवोरन्तर्गता दृष्टिर्मुद्रा भवति खेचरी ॥"], "g": "Tongue turned back into the palate, gaze between the brows"}, {"r": "Gita 2.50", "t": "Skill in action", "l": ["योगः कर्मसु कौशलम् ॥"], "g": "Yoga is skill in action"}, {"r": "Gita 2.47", "t": "Karma Yoga", "l": ["कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।"], "g": "You have a right to action alone, never to its fruits"}, {"r": "Gita 2.48", "t": "Evenness", "l": ["योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय ।", "सिद्ध्यसिद्ध्योः समो भूत्वा समत्वं योग उच्यते ॥"], "g": "Act unattached; evenness in success and failure is yoga"}, {"r": "YS 1.2", "t": "Definition", "l": ["योगश्चित्तवृत्तिनिरोधः ॥"], "g": "Yoga is stilling the movements of the mind"}, {"r": "Bhagavata Purana 7.5.23", "t": "Nine bhakti", "l": ["श्रवणं कीर्तनं विष्णोः स्मरणं पादसेवनम् ।", "अर्चनं वन्दनं दास्यं सख्यमात्मनिवेदनम् ॥"], "g": "Nine forms of devotion, from hearing to self-surrender"}, {"r": "Vedanta", "t": "Brahman", "l": ["ब्रह्म सत्यं जगन्मिथ्या जीवो ब्रह्मैव नापरः ॥"], "g": "Brahman is real, the world is appearance, the self is Brahman"}, {"r": "Mahavakyas", "t": "Four sayings", "l": ["प्रज्ञानं ब्रह्म । अहं ब्रह्मास्मि ।", "तत्त्वमसि । अयमात्मा ब्रह्म ॥"], "g": "Consciousness is Brahman; I am it; you are it; the Self is it"}];
+  var el = function(i){ return document.getElementById(i); };
+  var order = [], pos = 0, shown = false;
+  function build(){
+    var hpOnly = el('hp').checked;
+    order = [];
+    ALL.forEach(function(c, i){ if(!hpOnly || c.r.indexOf('HP') === 0) order.push(i); });
+    if(el('shuf').checked){ for(var i = order.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; } }
+    pos = 0; shown = el('mean').checked; draw();
+  }
+  function draw(){
+    var c = ALL[order[pos]];
+    el('c-ref').textContent = c.r; el('c-top').textContent = c.t;
+    el('c-cnt').textContent = (pos + 1) + ' of ' + order.length;
+    el('c-vs').innerHTML = c.l.map(function(x){ return x.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }).join('<br>');
+    var m = el('c-mn');
+    m.textContent = shown ? c.g : 'Meaning hidden';
+    m.className = 'mn' + (shown ? '' : ' hid');
+    el('flip').textContent = shown ? 'Hide' : 'Meaning';
+  }
+  function go(d){ pos = (pos + d + order.length) % order.length; shown = el('mean').checked; draw(); }
+  el('next').onclick = function(){ go(1); };
+  el('prev').onclick = function(){ go(-1); };
+  el('flip').onclick = function(){ shown = !shown; draw(); };
+  ['hp','shuf','mean'].forEach(function(i){ el(i).onchange = build; });
+  document.addEventListener('keydown', function(e){
+    if(e.target.tagName === 'INPUT') return;
+    if(e.key === 'ArrowRight') go(1);
+    else if(e.key === 'ArrowLeft') go(-1);
+    else if(e.key === ' ' || e.key === 'Enter'){ e.preventDefault(); shown = !shown; draw(); }
+  });
+  build();
+})();
+</script>
+</body>
+</html>
