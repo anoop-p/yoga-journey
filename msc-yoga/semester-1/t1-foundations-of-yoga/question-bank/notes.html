@@ -1,0 +1,1549 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T1 Question Bank</title>
+<style>
+  :root{
+    --bg:#f3f1ea; --surface:#ffffff; --surface-2:#ebe7db; --border:#d9d3c2;
+    --ink:#1e231f; --ink-soft:#4d5449; --muted:#7a8072;
+    --accent:#b1502e; --accent-soft:#f0dccd;
+    --teal:#2f6a5e; --teal-soft:#dde9e4;
+    --gold:#a9822c; --gold-soft:#f1e6c9;
+    --code-bg:#eae5d6;
+    --shadow: 0 1px 2px rgba(30,35,31,.06), 0 8px 24px -12px rgba(30,35,31,.18);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#181a16; --surface:#212420; --surface-2:#262924; --border:#3a3d35;
+      --ink:#ece8dd; --ink-soft:#c3c2b5; --muted:#8d9285;
+      --accent:#e0895f; --accent-soft:#3a2a20;
+      --teal:#7fbfae; --teal-soft:#213330;
+      --gold:#d9b862; --gold-soft:#3a3016;
+      --code-bg:#2a2c24;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#181a16; --surface:#212420; --surface-2:#262924; --border:#3a3d35;
+    --ink:#ece8dd; --ink-soft:#c3c2b5; --muted:#8d9285;
+    --accent:#e0895f; --accent-soft:#3a2a20;
+    --teal:#7fbfae; --teal-soft:#213330;
+    --gold:#d9b862; --gold-soft:#3a3016;
+    --code-bg:#2a2c24;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"IBM Plex Sans", -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,h4{ font-family:"Fraunces", Georgia, serif; font-weight:600; text-wrap:balance; margin:0 0 .4em; color:var(--ink); }
+  p{ line-height:1.62; margin:0 0 1em; color:var(--ink-soft); max-width:66ch; }
+  code, .mono{ font-family:"IBM Plex Mono", ui-monospace, monospace; }
+  a{ color:var(--accent); }
+  .app{ display:flex; min-height:100%; }
+  .sidebar{ width:280px; flex-shrink:0; background:var(--surface); border-right:1px solid var(--border); position:sticky; top:0; height:100vh; overflow-y:auto; padding:20px 14px 40px; }
+  .brand{ display:flex; flex-direction:column; gap:2px; padding:6px 10px 18px; border-bottom:1px solid var(--border); margin-bottom:14px; }
+  .back-link{ display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); text-decoration:none; padding:2px 10px 10px; }
+  .back-link:hover{ color:var(--accent); }
+  .brand .eyebrow{ font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--teal); font-weight:600; }
+  .brand h1{ font-size:20px; margin:2px 0 0; }
+  .search{ width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); font-size:13px; font-family:inherit; margin-bottom:14px; }
+  .search:focus{ outline:2px solid var(--accent); outline-offset:1px; }
+  .search::placeholder{ color:var(--muted); }
+  nav.tree{ display:flex; flex-direction:column; gap:2px; }
+  .tree button.nav-item{ all:unset; cursor:pointer; display:flex; align-items:baseline; gap:8px; padding:8px 10px; border-radius:7px; font-size:13.5px; color:var(--ink-soft); line-height:1.35; }
+  .tree button.nav-item .num{ font-family:"IBM Plex Mono", monospace; font-size:11px; color:var(--muted); min-width:16px; }
+  .tree button.nav-item:hover{ background:var(--surface-2); color:var(--ink); }
+  .tree button.nav-item.active{ background:var(--accent-soft); color:var(--accent); font-weight:600; }
+  .tree button.nav-item.active .num{ color:var(--accent); }
+  .tree .nav-item[hidden]{ display:none; }
+  .sidebar-footer{ margin-top:22px; padding-top:14px; border-top:1px solid var(--border); font-size:11.5px; color:var(--muted); line-height:1.5; }
+  main{ flex:1; min-width:0; padding:36px clamp(18px, 5vw, 64px) 100px; }
+  .section{ max-width:760px; margin:0 auto 88px; scroll-margin-top:24px; }
+  .section[hidden]{ display:none; }
+  .kicker{ display:inline-flex; align-items:center; gap:8px; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); font-weight:600; margin-bottom:10px; }
+  .section h2{ font-size:30px; margin-bottom:6px; }
+  .section .dek{ font-size:15px; color:var(--muted); margin-bottom:28px; max-width:60ch; }
+  .card{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px 22px; box-shadow:var(--shadow); margin-bottom:18px; }
+  .card h3{ font-size:16px; margin-bottom:10px; }
+  .card h3 .tag{ display:inline-block; font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:.04em; text-transform:uppercase; background:var(--teal-soft); color:var(--teal); padding:2px 7px; border-radius:5px; margin-right:9px; vertical-align:middle; position:relative; top:-1px; }
+  .dsf{ display:flex; flex-direction:column; gap:10px; }
+  .dsf .row{ display:grid; grid-template-columns:84px 1fr; gap:14px; align-items:start; }
+  .dsf .row .label{ font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--accent); padding-top:2px; }
+  .dsf .row p{ margin:0; font-size:14.5px; }
+  @media (max-width:480px){ .dsf .row{ grid-template-columns:1fr; gap:3px; } }
+  ul.notes{ margin:0 0 1em; padding-left:1.1em; color:var(--ink-soft); font-size:14.5px; line-height:1.6; }
+  ul.notes li{ margin-bottom:5px; }
+  ul.notes ul{ margin-top:5px; }
+  .mal{ color:var(--muted); font-style:italic; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:640px){ .grid2{ grid-template-columns:1fr; } }
+  .stat-strip{ display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 22px; }
+  .stat{ background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; min-width:120px; }
+  .stat .v{ font-family:"IBM Plex Mono", monospace; font-size:17px; font-weight:600; color:var(--ink); }
+  .stat .k{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  th,td{ text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th{ font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  td{ color:var(--ink-soft); }
+  .table-wrap{ overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--surface); box-shadow:var(--shadow); margin-bottom:18px; }
+  .table-wrap table{ margin:0; }
+  .table-wrap th, .table-wrap td{ padding:11px 14px; }
+  .flow{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0 22px; font-size:13.5px; font-family:"IBM Plex Mono", monospace; }
+  .flow .step{ background:var(--teal-soft); color:var(--teal); border-radius:7px; padding:6px 11px; font-weight:600; }
+  .flow .arrow{ color:var(--muted); }
+  figure{ margin:0 0 22px; }
+  figure img{ width:100%; border-radius:12px; border:1px solid var(--border); box-shadow:var(--shadow); display:block; }
+  figcaption{ font-size:12px; color:var(--muted); margin-top:8px; text-align:center; }
+  .figure-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0 0 22px; }
+  .figure-grid figure{ margin:0; }
+  @media (max-width:640px){ .figure-grid{ grid-template-columns:1fr; } }
+  .source-note{ font-size:12px; color:var(--muted); border-top:1px dashed var(--border); padding-top:12px; margin-top:6px; }
+  .layer-nav{ display:flex; gap:4px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:4px; margin-bottom:18px; }
+  .layer-nav button{ all:unset; cursor:pointer; flex:1; text-align:center; padding:9px 6px; border-radius:7px; font-size:12.5px; font-weight:600; color:var(--muted); }
+  .layer-nav button .n{ display:block; font-family:"IBM Plex Mono", monospace; font-size:9.5px; letter-spacing:.05em; text-transform:uppercase; font-weight:500; opacity:.75; margin-bottom:2px; }
+  .layer-nav button.active{ background:var(--surface); color:var(--accent); box-shadow:var(--shadow); }
+  .layer-panel[hidden]{ display:none; }
+  .layer-panel{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px 24px; box-shadow:var(--shadow); margin-bottom:18px; }
+  .layer-panel .story p{ font-size:14.5px; max-width:none; }
+  .layer-panel .story p b{ color:var(--ink); }
+  .analogy{ background:var(--teal-soft); border-radius:9px; padding:12px 15px; font-size:13.5px; color:var(--ink); margin:14px 0; }
+  .analogy b{ display:block; font-family:"IBM Plex Mono", monospace; font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:var(--teal); margin-bottom:4px; }
+  .marks-tag{ display:inline-block; font-family:"IBM Plex Mono", monospace; font-size:10px; text-transform:uppercase; letter-spacing:.04em; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:5px; margin-bottom:12px; }
+  .practice-link{ border-left:3px solid var(--gold); background:var(--gold-soft); border-radius:8px; padding:12px 15px; margin:12px 0; font-size:13.5px; }
+  .practice-link b{ display:block; font-family:"IBM Plex Mono", monospace; font-size:10px; text-transform:uppercase; letter-spacing:.04em; color:var(--gold); margin-bottom:4px; }
+  .recall-strip{ display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:10px; }
+  .recall-card{ background:var(--surface-2); border:1px solid var(--border); border-radius:9px; padding:11px 13px; cursor:pointer; user-select:none; }
+  .recall-card .q{ font-size:12.5px; color:var(--ink); font-weight:600; }
+  .recall-card .a{ font-size:12.5px; color:var(--accent); margin-top:6px; display:none; }
+  .recall-card.flipped .a{ display:block; }
+  .recall-card.flipped .q{ color:var(--muted); font-weight:500; }
+  .recall-hint{ font-size:11.5px; color:var(--muted); margin-bottom:10px; }
+  .mobile-bar{ display:none; position:sticky; top:0; z-index:20; background:var(--surface); border-bottom:1px solid var(--border); padding:12px 16px; padding-top: calc(12px + env(safe-area-inset-top, 0px)); align-items:center; gap:10px; }
+  .mobile-bar button{ all:unset; cursor:pointer; display:flex; flex-direction:column; gap:3px; padding:6px; }
+  .mobile-bar button span{ width:18px; height:2px; background:var(--ink); border-radius:2px; }
+  .mobile-bar .title{ font-family:"Fraunces", serif; font-weight:600; font-size:16px; }
+  @media (max-width: 860px){
+    .sidebar{ position:fixed; left:0; top:0; bottom:0; z-index:30; transform:translateX(-100%); transition:transform .22s ease; width:82vw; max-width:320px; box-shadow:0 0 0 100vmax rgba(0,0,0,0); }
+    .sidebar.open{ transform:translateX(0); box-shadow:0 0 40px rgba(0,0,0,.25); }
+    .mobile-bar{ display:flex; }
+    main{ padding-top:28px; }
+    .scrim{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:25; }
+    .scrim.show{ display:block; }
+  }
+<style>
+  html{ scroll-behavior:smooth; }
+  .tree button.nav-item.done{ }
+  .section{ max-width:900px; margin:0 auto 96px; }
+  .section > .dek{ max-width:64ch; }
+  .sec-head{ border-top:3px solid var(--accent); padding-top:18px; margin-bottom:22px; }
+  h3.sub{ font-size:19px; margin:34px 0 12px; color:var(--ink); }
+  h3.sub .n{ font-family:"IBM Plex Mono", monospace; font-size:11px; color:var(--accent); letter-spacing:.06em; margin-right:8px; }
+  .spread{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:22px; align-items:start; margin:0 0 24px; }
+  .spread.rev{ grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); }
+  .spread.wide{ grid-template-columns:1fr; }
+  @media (max-width:760px){ .spread, .spread.rev{ grid-template-columns:1fr; } }
+  .fig{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px; box-shadow:var(--shadow); margin:0; }
+  .fig svg, .fig img{ width:100%; height:auto; display:block; border:0; box-shadow:none; border-radius:6px; }
+  .fig figcaption{ font-size:12px; color:var(--muted); margin-top:8px; text-align:center; }
+  .fig.photo img{ background:#fff; }
+  ol.key{ list-style:none; counter-reset:k; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
+  ol.key li{ counter-increment:k; position:relative; padding-left:34px; font-size:14px; line-height:1.5; color:var(--ink-soft); }
+  ol.key li::before{ content:counter(k); position:absolute; left:0; top:1px; width:23px; height:23px; border-radius:50%; background:var(--accent); color:#fff; font:600 11.5px/23px "IBM Plex Mono", monospace; text-align:center; }
+  ol.key li b{ color:var(--ink); }
+  ul.plain{ margin:0 0 .9em; padding-left:1.15em; font-size:14.5px; line-height:1.6; color:var(--ink-soft); }
+  ul.plain li{ margin-bottom:4px; } ul.plain li b{ color:var(--ink); }
+  .blk{ border-left:4px solid var(--border); background:var(--surface); border-radius:0 10px 10px 0; padding:13px 17px; margin:0 0 14px; box-shadow:var(--shadow); }
+  .blk > .lbl{ display:block; font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; font-weight:600; margin-bottom:6px; }
+  .blk p{ font-size:14.5px; max-width:none; margin:0 0 .7em; } .blk p:last-child{ margin-bottom:0; }
+  .blk ul.plain:last-child{ margin-bottom:0; }
+  .blk.und{ border-left-color:var(--teal); } .blk.und > .lbl{ color:var(--teal); }
+  .blk.know{ border-left-color:var(--ink-soft); } .blk.know > .lbl{ color:var(--ink-soft); }
+  .blk.mem{ border-left-color:var(--gold); background:var(--gold-soft); } .blk.mem > .lbl{ color:var(--gold); }
+  .blk.conf{ border-left-color:var(--accent); } .blk.conf > .lbl{ color:var(--accent); }
+  .blk.exam{ border-left-color:var(--accent); background:var(--accent-soft); } .blk.exam > .lbl{ color:var(--accent); }
+  .blk.say{ border-left-color:var(--teal); background:var(--teal-soft); } .blk.say > .lbl{ color:var(--teal); }
+  .blk.say p{ font-style:italic; color:var(--ink); }
+  .cols2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; } @media (max-width:760px){ .cols2{ grid-template-columns:1fr; } }
+  details.deeper{ border:1px dashed var(--border); border-radius:10px; padding:0; margin:0 0 16px; background:var(--surface); }
+  details.deeper > summary{ cursor:pointer; padding:11px 16px; font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); font-weight:600; list-style:none; }
+  details.deeper > summary::-webkit-details-marker{ display:none; }
+  details.deeper > summary::before{ content:"+ "; color:var(--accent); }
+  details.deeper[open] > summary::before{ content:"\2212 "; }
+  details.deeper > .inner{ padding:2px 18px 14px; }
+  details.deeper p{ font-size:14px; max-width:none; }
+  .src{ display:inline-block; font-family:"IBM Plex Mono", monospace; font-size:9.5px; letter-spacing:.04em; text-transform:uppercase; padding:1px 6px; border-radius:4px; vertical-align:1px; margin-left:4px; font-weight:600; white-space:nowrap; }
+  .src.cls{ background:var(--teal-soft); color:var(--teal); }
+  .src.gen{ background:var(--gold-soft); color:var(--gold); }
+  .honest{ font-size:13px; color:var(--muted); border:1px dashed var(--border); border-radius:9px; padding:10px 14px; margin:0 0 16px; line-height:1.55; }
+  .honest b{ color:var(--ink-soft); }
+  .chk{ list-style:none; padding:0; margin:0; }
+  .chk li{ position:relative; padding-left:26px; margin-bottom:5px; font-size:14px; color:var(--ink); line-height:1.5; }
+  .chk li::before{ content:""; position:absolute; left:2px; top:3px; width:13px; height:13px; border:2px solid var(--accent); border-radius:3px; }
+  /* svg helpers */
+  svg .t{ font-family:"IBM Plex Sans", sans-serif; font-size:12px; fill:var(--ink); }
+  svg .tb{ font-weight:600; } svg .ts{ font-size:10.5px; fill:var(--ink-soft); } svg .tm{ fill:var(--muted); font-size:10.5px; }
+  svg .tc{ text-anchor:middle; } svg .te{ text-anchor:end; }
+  svg .ln{ stroke:var(--ink-soft); stroke-width:1.5; fill:none; stroke-linecap:round; }
+  svg .lnt{ stroke:var(--muted); stroke-width:1; fill:none; stroke-dasharray:3 3; }
+  svg .fa{ fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.5; }
+  svg .ft{ fill:var(--teal-soft); stroke:var(--teal); stroke-width:1.5; }
+  svg .fg{ fill:var(--gold-soft); stroke:var(--gold); stroke-width:1.5; }
+  svg .fs{ fill:var(--surface-2); stroke:var(--border); stroke-width:1.5; }
+  svg .fw{ fill:var(--surface); stroke:var(--ink-soft); stroke-width:1.5; }
+  svg .ca{ stroke:var(--accent); stroke-width:2.2; fill:none; } svg .ct{ stroke:var(--teal); stroke-width:2.2; fill:none; }
+  svg .bd circle{ fill:var(--accent); } svg .bd text{ fill:#fff; font:600 11px "IBM Plex Mono", monospace; text-anchor:middle; }
+  svg .pt{ fill:var(--accent); }
+  .cmp td:first-child{ font-weight:600; color:var(--ink); white-space:nowrap; }
+  .cmp td.in{ background:var(--teal-soft); } .cmp td.out{ background:var(--accent-soft); }
+  .src-foot{ font-size:12px; color:var(--muted); border-top:1px dashed var(--border); padding-top:12px; margin-top:6px; }
+  .hide-sm-print{ }
+  @media print{
+    @page{ size:A4; margin:12mm; }
+    body{ background:#fff; }
+    .sidebar, .mobile-bar, .scrim{ display:none !important; }
+    main{ padding:0; } .section{ max-width:none; margin:0 0 10mm; }
+    .blk, .fig, .spread, .table-wrap{ break-inside:avoid; box-shadow:none; }
+    details.deeper > summary{ color:#000; }
+    .recall-card .a{ display:block; } .recall-card{ break-inside:avoid; }
+    h2, h3.sub{ break-after:avoid; }
+  }
+
+  .src.add{ background:var(--accent-soft); color:var(--accent); }
+  .mq{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:0 0 14px; }
+  .mq .mqh{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+  .mq .marks-tag{ margin-bottom:0; }
+  .mq .topic{ font-size:11px; color:var(--muted); }
+  .mq .mqt{ font-weight:600; color:var(--ink); margin:0 0 10px; max-width:none; }
+  .mq details.ans > summary{ cursor:pointer; list-style:none; display:inline-block; padding:6px 12px; border-radius:8px; background:var(--teal-soft); color:var(--teal); font-size:13px; font-weight:600; }
+  .mq details.ans > summary::-webkit-details-marker{ display:none; }
+  .mq details.ans[open] > summary{ background:var(--surface-2); color:var(--muted); }
+  .mq .ansb{ margin-top:12px; border-top:1px dashed var(--border); padding-top:10px; }
+  .mq .ansb ul,.mq .ansb ol{ color:var(--ink-soft); line-height:1.6; margin:0 0 10px; padding-left:22px; }
+  .mq .ansb p{ margin:0 0 8px; }
+  .mq .ansb .pts{ font-size:12.5px; color:var(--muted); }
+  .mq .ansb .pts b{ color:var(--teal); }
+  .mq .ansb .hi{ background:var(--teal-soft); border-radius:8px; padding:8px 12px; margin:0 0 10px; color:var(--ink); }
+  .mqbar{ display:flex; gap:8px; flex-wrap:wrap; margin:0 0 16px; position:sticky; top:0; z-index:5; background:var(--bg); padding:8px 0; }
+  .mqbar button{ font:inherit; font-size:13px; padding:6px 12px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--ink-soft); cursor:pointer; }
+  .mqbar button.on{ background:var(--accent); color:#fff; border-color:var(--accent); }
+  .mq .tier{ font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--surface-2); color:var(--ink-soft); }
+  .mq .tier.t1{ background:var(--teal-soft); color:var(--teal); } .mq .tier.t2{ background:var(--accent-soft); color:var(--accent); }
+  .mq details.ans[open] .ansb{ font-size:15px; }
+  @media print{ .mqbar{ display:none; } .mq{ break-inside:avoid; } details.ans > summary{ display:none; } }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<div class="mobile-bar">
+  <button id="menuBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <div class="title">T1 Question Bank</div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <a class="back-link" href="../index.html">&larr; Foundations of Yoga</a>
+    <div class="brand">
+      <div class="eyebrow">DSCC-16 &#183; Foundations of Yoga</div>
+      <h1>T1 Question Bank</h1>
+    </div>
+    <input class="search" id="search" type="text" placeholder="Search topics&hellip;" autocomplete="off">
+    <nav class="tree" id="tree">
+      <button class="nav-item" data-target="guide"><span class="num">01</span><span>Read this first</span></button>
+      <button class="nav-item" data-target="a"><span class="num">02</span><span>Section A: 2 marks (42)</span></button>
+      <button class="nav-item" data-target="b"><span class="num">03</span><span>Section B: 5 marks (30)</span></button>
+      <button class="nav-item" data-target="c"><span class="num">04</span><span>Section C: 10 marks (13)</span></button>
+    </nav>
+    <div class="sidebar-footer">Foundations of Yoga &middot; Question bank</div>
+  </aside>
+
+  <main id="main">
+<section class="section" id="sec-guide">
+<div class="sec-head"><div class="kicker">00 &#183; Question bank</div><h2>T1 Foundations of Yoga: Question Bank for 2027</h2><p class="dek">85 probable questions with exam-length answers: 42 two-mark, 30 five-mark, 13 ten-mark.</p><div class="blk know" style="margin:16px 0"><p><b>Detailed notes:</b> the topic label on each question links to its full page. Open the <a href="../index.html">T1 index</a> for all topics.</p></div></div>
+<div class="stat-strip"><div class="stat"><div class="v">42</div><div class="k">2 marks (two points)</div></div><div class="stat"><div class="v">30</div><div class="k">5 marks (1 to 1.5 sides)</div></div><div class="stat"><div class="v">13</div><div class="k">10 marks (2 to 2.5 sides)</div></div></div>
+<p><b>Tiers.</b> T1 = core and repeated in 2024/2025; T2 = high-yield syllabus gap; T3 = edge or attribution. "Seen" shows 24 (2024 paper), 25 (2025 paper) and M (the teacher's model paper). Answer T1 first.</p>
+<p><b>Length.</b> The answers are sized for a handwritten A4 side of about 100 words: 2 marks is two points, 5 marks is 1 to 1.5 sides (about 100 to 150 words) and 10 marks is 2 to 2.5 sides (about 200 to 250 words; some run to about 300, so drop the last bullets of each part if you are short of space). Each card shows its own word count. If your handwriting holds more or less per side, scale up or cut down.</p>
+<p><b>10-mark yoga answers</b> follow the teacher's six parts: Introduction, Historical and philosophical background, Structure, Method, Epistemology, Metaphysics.</p>
+<p class="honest"><b>Honest note.</b> Answers come from your class notes and site pages, tagged <span class="src cls">class</span>; textbook points are <span class="src gen">general</span>; items outside your notes are <span class="src add">added</span> (Vedangas, Upavedas, Samskaras, Yoga Vartika and Vedanta Sara authors, Buddhist Triratna, Nyaya-Vaisheshika, the nadi count). Confirm those with your teacher. Where your notes and the teacher's key differ (the japa types), both are shown.</p></section>
+<section class="section" id="sec-a">
+<div class="sec-head"><div class="kicker">02 &#183; Section A</div><h2>Section A: Two-mark questions</h2><p class="dek">Two points each. Answer any 10 in the exam.</p></div>
+<div class="mqbar"><button class="on" data-f="all">All</button><button data-f="m2">2 marks</button><button data-f="m5">5 marks</button><button data-f="m10">10 marks</button><button data-f="T1">T1</button><button data-f="T2">T2</button><button data-f="T3">T3</button><button data-f="reveal">Reveal all</button><button data-f="hide">Hide all</button></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A1 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/vedas-upanishads/notes.html">Veda</a> &#183; seen: 24</span><span class="topic">&#183; ~34 words (target: two points)</span></div>
+<p class="mqt">What is the meaning of Veda?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Veda comes from the root vid, to know: sacred knowledge.</div>
+<ul>
+<li>The four Vedas (Rig, Yajur, Sama, Atharva) are the oldest scriptures and are called shruti.</li>
+<li>Each has four parts: Samhita, Brahmana, Aranyaka and Upanishad.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A2 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/vedas-upanishads/notes.html">Upanishad</a> &#183; seen: 24</span><span class="topic">&#183; ~29 words (target: two points)</span></div>
+<p class="mqt">What is the meaning of Upanishad?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Upa (near) + ni (down) + shad (to sit): sitting near the teacher to receive the highest knowledge.</div>
+<ul>
+<li>It also means destroying ignorance; there are 108 Upanishads, 10 principal.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A3 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/yoga-darshana/notes.html">Yoga Sutra</a> &#183; seen: 24</span><span class="topic">&#183; ~24 words (target: two points)</span></div>
+<p class="mqt">What is yoga according to the Yoga Sutra?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Yogas chitta-vritti-nirodhah (YS 1.2): yoga is the stilling of the movements of the mind.</div>
+<ul>
+<li>Then the seer rests in his own nature (YS 1.3).</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A4 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/meaning-and-history/notes.html">Gita</a> &#183; seen: 24</span><span class="topic">&#183; ~26 words (target: two points)</span></div>
+<p class="mqt">Write two definitions of yoga from the Bhagavad Gita.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Samatvam yoga ucyate (2.48): evenness of mind is yoga.</div>
+<ul>
+<li>Yogah karmasu kaushalam (2.50): yoga is skill in action. (Also 6.23: separation from the union with pain.)</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A5 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-2-structure-epistemology/hatha-yoga/notes.html">Hatha</a> &#183; seen: 24</span><span class="topic">&#183; ~22 words (target: two points)</span></div>
+<p class="mqt">What is the meaning of Ha and Tha?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Ha is the sun (pingala, prana) and Tha is the moon (ida, mind); hatha yoga unites them.</div>
+<ul>
+<li>Their balance opens the sushumna.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A6 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-1-history-development/vedas-upanishads/notes.html">Purushartha</a> &#183; seen: M</span><span class="topic">&#183; ~13 words (target: two points)</span></div>
+<p class="mqt">What is Purushartha? Name the four.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Purushartha are the four aims of human life.</div>
+<ul>
+<li>Dharma, artha, kama and moksha.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A7 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/vedas-upanishads/notes.html">Vedas</a> &#183; seen: 25</span><span class="topic">&#183; ~12 words (target: two points)</span></div>
+<p class="mqt">Name the four Vedas and their Upavedas.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Rig, Yajur, Sama and Atharva Veda.</div>
+<ul>
+<li>Upavedas (general): Ayurveda, Dhanurveda, Gandharvaveda, Sthapatyaveda.</li>
+</ul>
+<p class="honest">The Upaveda pairing varies by text: confirm with the teacher.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A8 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/vedas-upanishads/notes.html">Vedanga</a> &#183; seen: 24</span><span class="topic">&#183; ~27 words (target: two points)</span></div>
+<p class="mqt">Write the names of the Vedangas.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">The six Vedangas: Shiksha, Kalpa, Vyakarana, Nirukta, Chhandas and Jyotisha.</div>
+<ul>
+<li>They are the limbs that help in understanding the Veda (phonetics, ritual, grammar, word origin, metre, astronomy).</li>
+</ul>
+<p class="pts"><span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A9 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-1-history-development/six-darshanas/notes.html">Darshanas</a> &#183; seen: M</span><span class="topic">&#183; ~16 words (target: two points)</span></div>
+<p class="mqt">Name the six darshanas.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Nyaya, Vaisheshika, Samkhya, Yoga, Mimamsa and Vedanta.</div>
+<ul>
+<li>All six accept the authority of the Veda (astika).</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A10 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-1-history-development/buddha-jaina-charvaka/notes.html">Four Noble Truths</a> &#183; seen: M</span><span class="topic">&#183; ~19 words (target: two points)</span></div>
+<p class="mqt">State the Four Noble Truths.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Dukkha (suffering), samudaya (its cause, craving), nirodha (its end) and magga (the path).</div>
+<ul>
+<li>The path is the Eightfold Path.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A11 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/buddha-jaina-charvaka/notes.html">Triratna</a> &#183; seen: 25</span><span class="topic">&#183; ~10 words (target: two points)</span></div>
+<p class="mqt">Name the three jewels (Triratna) of Buddhism.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Buddha, Dharma and Sangha.</div>
+<ul>
+<li>A Buddhist takes refuge in them.</li>
+</ul>
+<p class="honest">General knowledge: not in your notes.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A12 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/buddha-jaina-charvaka/notes.html">Mahavratas</a> &#183; seen: 25</span><span class="topic">&#183; ~19 words (target: two points)</span></div>
+<p class="mqt">Name the Pancha Mahavratas.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Ahimsa, satya, asteya, brahmacharya and aparigraha.</div>
+<ul>
+<li>They are the five great vows of Jainism (also the yamas of Patanjali).</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A13 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/buddha-jaina-charvaka/notes.html">Digambara</a> &#183; seen: 25</span><span class="topic">&#183; ~9 words (target: two points)</span></div>
+<p class="mqt">Which Jain sect holds that women cannot attain liberation in that birth?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">The Digambara sect (sky-clad).</div>
+<ul>
+<li>The Shvetambara (white-clad) sect disagrees.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A14 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-2-structure-epistemology/jnana-yoga/notes.html">Vedanta</a> &#183; seen: 24, M</span><span class="topic">&#183; ~15 words (target: two points)</span></div>
+<p class="mqt">Name the Sadhana Chatushtaya and Shat-sampatti.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Sadhana chatushtaya: viveka, vairagya, shat-sampatti and mumukshutva.</div>
+<ul>
+<li>Shat-sampatti: shama, dama, uparati, titiksha, shraddha and samadhana.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A15 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/yoga-darshana/notes.html">Karma</a> &#183; seen: 24</span><span class="topic">&#183; ~18 words (target: two points)</span></div>
+<p class="mqt">Write the types of karma according to Patanjali.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Four (YS 4.7): shukla, krishna, shukla-krishna and ashukla-akrishna.</div>
+<ul>
+<li>The last belongs to the yogi who acts without desire.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A16 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/vedas-upanishads/notes.html">Samskara</a> &#183; seen: 25</span><span class="topic">&#183; ~17 words (target: two points)</span></div>
+<p class="mqt">Write any three of the sixteen Samskaras, including Nishkramana.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Namakarana (naming), Nishkramana (first outing of the infant) and Annaprashana (first solid food).</div>
+<ul>
+<li>Others: Garbhadhana, Upanayana, Vivaha.</li>
+</ul>
+<p class="honest">General knowledge, not in your notes.</p>
+<p class="pts"><span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A17 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-2-structure-epistemology/bhakti-yoga/notes.html">Navadha Bhakti</a> &#183; seen: M</span><span class="topic">&#183; ~12 words (target: two points)</span></div>
+<p class="mqt">Write the nine forms of Navadha Bhakti.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Shravanam, kirtanam, smaranam, padasevanam, archanam, vandanam, dasyam, sakhyam and atmanivedanam.</div>
+<ul>
+<li>(Bhagavata 7.5.23).</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A18 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-2-structure-epistemology/bhakti-yoga/notes.html">Gita bhakta</a> &#183; seen: 24</span><span class="topic">&#183; ~11 words (target: two points)</span></div>
+<p class="mqt">Name the four devotees in the Gita.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Arta, jijnasu, artharthi and jnani (Gita 7.16).</div>
+<ul>
+<li>The jnani is best.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A19 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-2-structure-epistemology/mantra-yoga/notes.html">Japa</a> &#183; seen: M</span><span class="topic">&#183; ~17 words (target: two points)</span></div>
+<p class="mqt">Write the types of japa.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Vachika (aloud), upamshu (whispered) and manasa (mental).</div>
+<ul>
+<li>The teacher's key also lists vaikhari, manasika, ajapa and likhit.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A20 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-1-history-development/yajnavalkya/notes.html">Yajnavalkya</a> &#183; seen: M</span><span class="topic">&#183; ~11 words (target: two points)</span></div>
+<p class="mqt">Name any two limbs of yoga in Yajnavalkya Smriti.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Pranayama and pratyahara.</div>
+<ul>
+<li>(Also dharana and dhyana, in a six-limbed scheme.)</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A21 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/vedas-upanishads/notes.html">Upanishads</a> &#183; seen: 24</span><span class="topic">&#183; ~11 words (target: two points)</span></div>
+<p class="mqt">Name the major Upanishads.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Isha, Kena, Katha, Prashna, Mundaka, Mandukya, Taittiriya, Aitareya, Chandogya and Brihadaranyaka.</div>
+
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A22 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-1-history-development/meaning-and-history/notes.html">Yoga Bhashya</a></span><span class="topic">&#183; ~6 words (target: two points)</span></div>
+<p class="mqt">Who wrote the Yoga Bhashya?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Vyasa (commentary on the Yoga Sutra).</div>
+
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A23 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/yoga-darshana/notes.html">Yoga Vartika</a> &#183; seen: 25</span><span class="topic">&#183; ~2 words (target: two points)</span></div>
+<p class="mqt">Who wrote the Yoga Vartika?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Vijnana Bhikshu.</div>
+<p class="honest">General knowledge, not in your notes.</p>
+<p class="pts"><span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A24 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-1-history-development/samkhya/notes.html">Samkhya Karika</a> &#183; seen: M</span><span class="topic">&#183; ~1 words (target: two points)</span></div>
+<p class="mqt">Who composed the Samkhya Karika?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Ishvarakrishna.</div>
+
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A25 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/vedanta/notes.html">Vedanta Sara</a> &#183; seen: 25</span><span class="topic">&#183; ~1 words (target: two points)</span></div>
+<p class="mqt">Who composed the Vedanta Sara?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Sadananda.</div>
+<p class="honest">General knowledge, not in your notes.</p>
+<p class="pts"><span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A26 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/buddha-jaina-charvaka/notes.html">Charvaka</a> &#183; seen: 25</span><span class="topic">&#183; ~3 words (target: two points)</span></div>
+<p class="mqt">Whose view is "yavaj jivet sukham jivet"?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">The Charvaka school.</div>
+
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A27 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/buddha-jaina-charvaka/notes.html">Shunyavada</a> &#183; seen: 25</span><span class="topic">&#183; ~6 words (target: two points)</span></div>
+<p class="mqt">Who propagated Shunyavada?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Nagarjuna (Madhyamaka school of Mahayana Buddhism).</div>
+
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A28 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/epics/notes.html">Epics</a> &#183; seen: 25</span><span class="topic">&#183; ~7 words (target: two points)</span></div>
+<p class="mqt">Which epic is known as Chaturvimshati-sahasri Samhita?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">The Valmiki Ramayana, with about 24,000 shlokas.</div>
+
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A29 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/epics/notes.html">Parashara Gita</a> &#183; seen: 25</span><span class="topic">&#183; ~7 words (target: two points)</span></div>
+<p class="mqt">In which Parva is the Parashara Gita?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">The Shanti Parva (Mokshadharma) of the Mahabharata.</div>
+
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A30 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-3-traditional-yogis/dayananda/notes.html">Dayananda</a> &#183; seen: M</span><span class="topic">&#183; ~5 words (target: two points)</span></div>
+<p class="mqt">Who founded the Arya Samaj?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Swami Dayananda Saraswati, in 1875.</div>
+
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A31 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-4-contemporary-yogis/sivananda/notes.html">Sivananda</a> &#183; seen: M</span><span class="topic">&#183; ~5 words (target: two points)</span></div>
+<p class="mqt">Which organisation did Sivananda found?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">The Divine Life Society (1936).</div>
+
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A32 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-4-contemporary-yogis/mahesh-yogi/notes.html">TM</a> &#183; seen: 24</span><span class="topic">&#183; ~3 words (target: two points)</span></div>
+<p class="mqt">Who developed Transcendental Meditation?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Maharishi Mahesh Yogi.</div>
+
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A33 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-4-contemporary-yogis/krishnamacharya/notes.html">Krishnamacharya</a> &#183; seen: 24</span><span class="topic">&#183; ~15 words (target: two points)</span></div>
+<p class="mqt">Who is the father of modern yoga?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">T. Krishnamacharya (1888-1989).</div>
+<ul>
+<li>Some books give the title to Vivekananda: write what your teacher says.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A34 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-4-contemporary-yogis/lahiri/notes.html">Kriya Yoga</a> &#183; seen: M</span><span class="topic">&#183; ~6 words (target: two points)</span></div>
+<p class="mqt">Who revived Kriya Yoga?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Lahiri Mahasaya, initiated by Mahavatar Babaji.</div>
+
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A35 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-4-contemporary-yogis/shriram-sharma/notes.html">Gayatri Pariwar</a></span><span class="topic">&#183; ~8 words (target: two points)</span></div>
+<p class="mqt">Who founded the Gayatri Pariwar?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Pt. Shriram Sharma Acharya (All World Gayatri Pariwar).</div>
+
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A36 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-1-history-development/buddha-jaina-charvaka/notes.html">Mahavira</a> &#183; seen: M</span><span class="topic">&#183; ~1 words (target: two points)</span></div>
+<p class="mqt">Who is the 24th Tirthankara?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Mahavira.</div>
+
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T3"><div class="mqh"><span class="marks-tag">A37 &#183; 2 marks</span><span class="tier t3">T3</span><span class="topic"><a href="../unit-1-history-development/meaning-and-history/notes.html">Asana Pranayama Mudra Bandha</a> &#183; seen: 24</span><span class="topic">&#183; ~9 words (target: two points)</span></div>
+<p class="mqt">Who wrote "Asana Pranayama Mudra Bandha"?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Swami Satyananda Saraswati of the Bihar School of Yoga.</div>
+<p class="honest">Not in your notes by this title; Satyananda appears only under Sivananda's disciples.</p>
+<p class="pts"><span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A38 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-1-history-development/six-darshanas/notes.html">Pramanas</a> &#183; seen: M</span><span class="topic">&#183; ~11 words (target: two points)</span></div>
+<p class="mqt">How many pramanas do Nyaya and Charvaka accept?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Nyaya accepts four (perception, inference, comparison, testimony); Charvaka accepts one (perception).</div>
+
+<p class="pts"><span class="src cls">class</span> <span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A39 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-1-history-development/samkhya/notes.html">Samkhya</a> &#183; seen: M</span><span class="topic">&#183; ~11 words (target: two points)</span></div>
+<p class="mqt">How many tattvas are there in Samkhya?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">25.</div>
+<ul>
+<li>1 evolvent (Prakriti), 7 evolvent-evolutes, 16 evolutes and 1 Purusha.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A40 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-4-contemporary-yogis/lahiri/notes.html">Lahiri</a> &#183; seen: 25</span><span class="topic">&#183; ~3 words (target: two points)</span></div>
+<p class="mqt">In which year was Lahiri Mahasaya born?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">1828 (died 1895).</div>
+
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T3"><div class="mqh"><span class="marks-tag">A41 &#183; 2 marks</span><span class="tier t3">T3</span><span class="topic"><a href="../unit-1-history-development/yajnavalkya/notes.html">Nadis</a> &#183; seen: 25</span><span class="topic">&#183; ~11 words (target: two points)</span></div>
+<p class="mqt">How many nadis are there according to the Yajnavalkya Smriti?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">72,000 is the common figure (Brihadaranyaka tradition; HYP and Goraksha Samhita).</div>
+<p class="honest">The Yajnavalkya figure is not in your notes; texts disagree. Ask your teacher.</p>
+<p class="pts"><span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T3"><div class="mqh"><span class="marks-tag">A42 &#183; 2 marks</span><span class="tier t3">T3</span><span class="topic"><a href="../unit-3-traditional-yogis/vivekananda/notes.html">Vivekananda</a></span><span class="topic">&#183; ~3 words (target: two points)</span></div>
+<p class="mqt">In which year was Vivekananda born?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">1863 (died 1902).</div>
+
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div></section>
+<section class="section" id="sec-b">
+<div class="sec-head"><div class="kicker">03 &#183; Section B</div><h2>Section B: Five-mark questions</h2><p class="dek">1 to 1.5 sides each. Answer any 4.</p></div>
+<div class="mqbar"><button class="on" data-f="all">All</button><button data-f="m2">2 marks</button><button data-f="m5">5 marks</button><button data-f="m10">10 marks</button><button data-f="T1">T1</button><button data-f="T2">T2</button><button data-f="T3">T3</button><button data-f="reveal">Reveal all</button><button data-f="hide">Hide all</button></div>
+<div class="mq" data-m="5" data-t="T1"><div class="mqh"><span class="marks-tag">B1 &#183; 5 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/meaning-and-history/notes.html">Definitions</a> &#183; seen: 25</span><span class="topic">&#183; ~161 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Write ten definitions of Yoga.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Yoga is defined as union, control of the mind, evenness, skill in action and release from sorrow.</div>
+<ul>
+<li>Yoga Yajnavalkya 1.44: union of the jivatman and the paramatman.</li>
+<li>Vyasa on Yoga Sutra 1.1: "yogah samadhih", yoga is samadhi.</li>
+<li>Yoga Sutra 1.2 (Patanjali): yogas chitta-vritti-nirodhah, yoga is stilling the movements of the mind.</li>
+<li>Katha Upanishad II.3.10-11: steady control of the senses; the first Upanishad to use the word yoga.</li>
+<li>Yoga Vasishtha: a skilful method to calm the mind.</li>
+<li>Gita 2.48: samatvam yoga ucyate, evenness of mind is yoga.</li>
+<li>Gita 2.50: yogah karmasu kaushalam, yoga is skill in action.</li>
+<li>Gita 6.23: duhkha-samyoga-viyogam, separation from the union with pain.</li>
+<li>Sri Aurobindo: yoga is a methodical effort towards self-perfection by the development of the hidden powers of our being, and union with the Divine.</li>
+<li>Swami Sivananda: yoga is integration and harmony between thought, word and deed; Swami Kuvalayananda and Satyananda also gave modern definitions.</li>
+</ul>
+<p>Meaning of the word: from yuj (to unite, to contemplate, to control).</p>
+<p class="honest">Quote the exact wording of the modern definitions from your class notes if you can.</p>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B2 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-1-history-development/meaning-and-history/notes.html">Aims and objectives</a></span><span class="topic">&#183; ~134 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain the aims and objectives of Yoga.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">The aim of yoga is health of body and mind and, finally, self-realisation.</div>
+<p>Yoga has a general aim (health and balanced living) and an ultimate aim (liberation). The class notes list nine aims and objectives:</p>
+<ul>
+<li>Health and prevention of disease; therapy for existing ailments.</li>
+<li>Yogic diet: moderate, light, sattvic food.</li>
+<li>Better immunity and resilience.</li>
+<li>Ethics: the yamas and niyamas for self-control and good conduct.</li>
+<li>Support to medicine, as a complement to treatment.</li>
+<li>Personality development: concentration, confidence, calmness.</li>
+<li>Simple living and high thinking.</li>
+<li>Integration of thought, word and deed, the unity of the person.</li>
+<li>Self-realisation: the highest goal, kaivalya or moksha.</li>
+</ul>
+<p>The aims work as a ladder: body (asana), breath (pranayama), mind (dharana, dhyana), and then the Self (samadhi). Patanjali's goal is kaivalya (YS 2.25, 4.34); the Gita's goal is samatva and freedom from sorrow.</p>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B3 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-1-history-development/vedas-upanishads/notes.html">Purushartha</a> &#183; seen: M</span><span class="topic">&#183; ~145 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain Purushartha Chatushtaya and the ashrama system.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Purushartha are the four aims of human life: dharma, artha, kama and moksha, lived through the four ashramas.</div>
+<p>Purushartha means that which a person seeks (purusha + artha).</p>
+<ul>
+<li>Dharma: righteous conduct and duty; it guides the other three.</li>
+<li>Artha: wealth and means of living, earned by right means.</li>
+<li>Kama: legitimate desire and pleasure.</li>
+<li>Moksha: liberation, the final aim.</li>
+</ul>
+<p>The first three belong to worldly life and are kept within dharma; moksha is the highest.</p>
+<p>The four ashramas (stages) give a place to each, with the age bands in your notes:</p>
+<ul>
+<li>Brahmacharya: student life, up to about 24 years; learning and discipline.</li>
+<li>Grihastha: householder, 24 to 48; marriage, work, family (artha and kama within dharma).</li>
+<li>Vanaprastha: forest dweller, 48 to 72; withdrawal and study.</li>
+<li>Sannyasa: renunciation, from 72; a life for moksha.</li>
+</ul>
+<p>Yoga fits the scheme as the means for self-control and the path to moksha.</p>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T1"><div class="mqh"><span class="marks-tag">B4 &#183; 5 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/epics/notes.html">Mahabharata</a> &#183; seen: 25, M</span><span class="topic">&#183; ~122 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain Yoga in the Mahabharata (Shanti Parva and Bhishma Parva).</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">The Mahabharata carries yoga in the Bhagavad Gita (Bhishma Parva) and in the Mokshadharma teaching of the Shanti Parva.</div>
+<ul>
+<li>Bhishma Parva: the Bhagavad Gita is in chapters 23 to 40 (18 chapters). It teaches karma, jnana, bhakti and dhyana yoga: samatva (2.48), skill in action (2.50), nishkama karma (2.47).</li>
+<li>Shanti Parva (Bhishma teaches Yudhishthira): has Rajadharma, Apaddharma and Mokshadharma. In Mokshadharma:</li>
+<li>Yajnavalkya and Janaka, Sulabha and Janaka, Panchashikha and Janaka dialogues;</li>
+<li>Vyasa and Shuka; the Parashara Gita;</li>
+<li>Manki and Jajali-Tuladhara stories on dharma and non-attachment;</li>
+<li>Bhishma speaks on Sankhya and Yoga, two paths to the same goal.</li>
+<li>Bhishma's iccha-mrityu (death at will) on the bed of arrows frames the teaching.</li>
+</ul>
+<p>The epic joins yoga with householder duty: liberation without leaving the world.</p>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B5 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-1-history-development/epics/notes.html">Ramayana</a></span><span class="topic">&#183; ~123 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain Yoga in the Ramayana (Aranya Kanda).</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">The Aranya Kanda shows a forest life of sages, tapas and yoga, with the Rama Gita in its teaching.</div>
+<ul>
+<li>The Aranya Kanda has 75 sargas; the forest (aranya) links to the Aranyakas, the forest texts of the Vedas.</li>
+<li>Rama, Sita and Lakshmana meet Viradha, Sharabhanga (who ends his life by yoga fire), and many sages; Agastya gives Rama weapons and tells him to live at Panchavati.</li>
+<li>Panchavati is the setting of Jatayu, Shurpanakha and Sita's abduction.</li>
+<li>The Rama Gita, from the Adhyatma Ramayana, teaches Jnana, bhakti and the Self.</li>
+</ul>
+<p>Yoga here is tapas, austerity, meditation, devotion and discipline in the forest, along with duty (dharma).</p>
+<p class="honest">The Rama Gita is from the Adhyatma Ramayana, not Valmiki: say so in the exam.</p>
+<ul>
+<li>The sages' hermitages show the life of tapas, ahimsa and truth; Rama himself follows dharma in the forest.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B6 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-1-history-development/yajnavalkya/notes.html">Yajnavalkya Smriti</a></span><span class="topic">&#183; ~129 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain Yoga in the Yajnavalkya Smriti.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">The Yoga Yajnavalkya, taught to Gargi, gives a scheme of kundalini, pranayama, pratyahara, dharana and dhyana.</div>
+<ul>
+<li>Yajnavalkya Smriti is a dharma text of the Gupta period, with three kandas (Achara, Vyavahara, Prayashchitta), about 1,010 slokas; Vijnaneshvara's Mitakshara is the commentary.</li>
+<li>Yoga Yajnavalkya is a dialogue with Gargi (in some recensions Maitreyi). Yoga is union of jivatman and paramatman (1.44).</li>
+<li>Kundalini is aroused through nadi shuddhi.</li>
+<li>Pranayama has about 100 verses.</li>
+<li>Pratyahara has five forms and 18 marma points.</li>
+<li>Dharana is on five chakra bija mantras: lam, vam, ram, yam, ham.</li>
+<li>Dhyana is saguna and nirguna.</li>
+<li>A six-limbed (shadanga) scheme.</li>
+<li>In Yoga Yajnavalkya, yoga and karma are balanced: the same person may be a householder.</li>
+<li>It is a text of the Gupta period tradition, quoted by many later Hatha works.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T1"><div class="mqh"><span class="marks-tag">B7 &#183; 5 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/buddha-jaina-charvaka/notes.html">Ashtangika Marga</a> &#183; seen: 24, 25</span><span class="topic">&#183; ~147 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain the Ashtangika Marga of Buddhism.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">The eightfold path is the fourth noble truth, the way to end suffering, in the groups of wisdom, ethics and concentration.</div>
+<p>The Buddha gave the path in the first sermon at Sarnath as a middle way between indulgence and harsh self-denial.</p>
+<ul>
+<li>Wisdom (prajna): 1. right view, 2. right intention.</li>
+<li>Ethics (sila): 3. right speech, 4. right action, 5. right livelihood.</li>
+<li>Concentration (samadhi): 6. right effort, 7. right mindfulness, 8. right concentration.</li>
+</ul>
+<p>Right view means seeing the four truths; right intention is renunciation, goodwill and harmlessness; right speech is truthful and kind; right action means no killing, stealing or misconduct; right livelihood is earning without harm; right effort prevents bad states and builds good ones; right mindfulness is awareness of body, feelings, mind and mental objects; right concentration is the four jhanas.</p>
+<p>The steps work together, and the goal is nirvana. Effort, mindfulness and concentration match yoga practice.</p>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T1"><div class="mqh"><span class="marks-tag">B8 &#183; 5 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/buddha-jaina-charvaka/notes.html">Triratna</a> &#183; seen: 24, 25</span><span class="topic">&#183; ~113 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Compare the Triratnas of Jainism and Buddhism.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Jain Triratna are right faith, knowledge and conduct; Buddhist Triratna are Buddha, Dharma and Sangha.</div>
+<ul>
+<li>Jain: samyak darshana (faith), samyak jnana (knowledge), samyak charitra (conduct); together they are the path to moksha (Tattvartha Sutra). They are inner qualities of the aspirant.</li>
+<li>Buddhist: Buddha (the awakened one), Dharma (teaching) and Sangha (community). They are the three refuges; a Buddhist takes refuge in them.</li>
+</ul>
+<p>Difference: the Jain jewels are a path of three practices; the Buddhist jewels are three objects of refuge. Jain conduct is built on the five mahavratas; Buddhist conduct is on the eightfold path and five precepts.</p>
+<p>Likeness: both are triple and both aim at release from suffering by one's own effort.</p>
+<p class="honest">The Buddhist Triratna meaning is general knowledge, not in your notes.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T1"><div class="mqh"><span class="marks-tag">B9 &#183; 5 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/buddha-jaina-charvaka/notes.html">Anekantavada</a> &#183; seen: 24</span><span class="topic">&#183; ~122 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain Anekantavada and Syadvada.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Anekantavada is the Jain view that reality has many aspects; Syadvada is its method of speech.</div>
+<ul>
+<li>Anekanta: truth has many sides; a single view is partial.</li>
+<li>Syadvada: "syat", in some respect: every statement is true only from a standpoint, and a full description uses seven forms (saptabhangi).</li>
+<li>Nayavada: study of partial standpoints; each naya gives one aspect.</li>
+<li>Example: the blind men and the elephant, each right in part and wrong if he claims the whole.</li>
+<li>Value: tolerance, non-violence of thought, and respect for other views.</li>
+</ul>
+<p>Kevala jnana alone knows all aspects at once.</p>
+<ul>
+<li>Seven forms (saptabhangi): is, is not, is and is not, is inexpressible, and the combinations.</li>
+<li>Anekantavada is the thought side of ahimsa: refusing to force one view on another.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T1"><div class="mqh"><span class="marks-tag">B10 &#183; 5 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/buddha-jaina-charvaka/notes.html">Jain metaphysics</a> &#183; seen: 25</span><span class="topic">&#183; ~121 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain Jain metaphysics and epistemology.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Jainism is realist and pluralist: many souls and non-soul matter, known by five kinds of knowledge and the doctrine of standpoints.</div>
+<p>Metaphysics:</p>
+<ul>
+<li>Jiva (soul) and ajiva (non-soul).</li>
+<li>Six dravyas: jiva, pudgala, dharma, adharma, akasha, kala.</li>
+<li>Seven tattvas: jiva, ajiva, asrava, bandha, samvara, nirjara, moksha.</li>
+<li>Karma is subtle matter that binds the soul; eight kinds.</li>
+</ul>
+<p>Epistemology:</p>
+<ul>
+<li>Five kinds of knowledge: mati, shruta, avadhi, manahparyaya, kevala.</li>
+<li>Anekantavada, syadvada and nayavada: knowledge by standpoints is partial; kevala is perfect.</li>
+</ul>
+<p>Liberation is the soul freed from karma, shining in its nature.</p>
+<ul>
+<li>Jainism is a realist, dualist and atheist system: the world is real and eternal and has no creator God.</li>
+<li>Soul has infinite knowledge, perception, bliss and power in its pure state; karma hides these.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T1"><div class="mqh"><span class="marks-tag">B11 &#183; 5 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/buddha-jaina-charvaka/notes.html">Charvaka</a> &#183; seen: 25, M</span><span class="topic">&#183; ~111 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain the principles of the Charvaka system.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Charvaka is the materialist school that accepts only perception, denies soul and God, and seeks pleasure.</div>
+<ul>
+<li>Only perception (pratyaksha) is a valid source of knowledge; inference is doubtful.</li>
+<li>Reality is made of four elements: earth, water, fire, air; no akasha.</li>
+<li>Consciousness arises from these, as intoxication arises from fermenting ingredients (the kinva analogy). With death the body ends: no soul, rebirth or karma.</li>
+<li>No God, no heaven or hell; scripture is not authority.</li>
+<li>Ethics: pleasure is the aim (the verse "yavaj jivet sukham jivet", live happily while you live).</li>
+</ul>
+<p>Criticism: other schools say inference is used even to deny inference.</p>
+<ul>
+<li>Result: a purely worldly view with no moral law beyond prudence.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B12 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-1-history-development/six-darshanas/notes.html">Nyaya and Vaisheshika</a></span><span class="topic">&#183; ~103 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Write a short note on Nyaya and Vaisheshika.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Nyaya (Gautama) is the school of logic and Vaisheshika (Kanada) is the school of atoms and categories; they are twin systems.</div>
+<ul>
+<li>Nyaya: founded by Gautama; Nyaya Sutra. Four pramanas: pratyaksha, anumana, upamana, shabda. Sixteen padarthas. Liberation by right knowledge ends suffering. God (Ishvara) is accepted by later Nyaya.</li>
+<li>Vaisheshika: Kanada; Vaisheshika Sutra. Seven padarthas: dravya, guna, karma, samanya, vishesha, samavaya, abhava. Atoms (paramanu) form the world. Two pramanas: perception and inference.</li>
+<li>Together they are called Nyaya-Vaisheshika: realist, pluralist, and they hold that liberation is the end of pain by knowledge of the categories.</li>
+</ul>
+<p class="honest">This item is general knowledge; your notes cover Nyaya and Vaisheshika only briefly.</p>
+<ul>
+<li>Mimamsa and Vedanta add the stress on ritual and knowledge.</li>
+</ul>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T1"><div class="mqh"><span class="marks-tag">B13 &#183; 5 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/samkhya/notes.html">Samkhya and Yoga</a> &#183; seen: 24</span><span class="topic">&#183; ~103 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain the relationship between Samkhya and Yoga.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Samkhya gives the theory and Yoga the practice; both share the dualism of Purusha and Prakriti.</div>
+<ul>
+<li>Both accept Purusha, Prakriti, the three gunas and 25 tattvas, and say that suffering ends when Purusha is seen as separate.</li>
+<li>Samkhya stresses knowledge (viveka); Yoga stresses practice (ashtanga).</li>
+<li>God: classical Samkhya has no Ishvara; Yoga accepts Ishvara, a special Purusha untouched by kleshas (YS 1.23-28).</li>
+<li>Mind: Samkhya speaks of buddhi, ahamkara and manas; Yoga puts these in one chitta.</li>
+<li>Pramanas: both accept three (perception, inference, testimony).</li>
+<li>Goal: kaivalya in both.</li>
+</ul>
+<p>Patanjali builds the Yoga Sutra on Samkhya ideas such as the seer and the seen (2.17).</p>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B14 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-1-history-development/vedanta/notes.html">Brahman and Maya</a> &#183; seen: M</span><span class="topic">&#183; ~118 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain Brahman and Maya in Advaita Vedanta.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Brahman is the one reality; Maya is its power that makes the one seem many.</div>
+<ul>
+<li>Brahman: sat-chit-ananda (being, consciousness, bliss); one, without a second; beyond name and form.</li>
+<li>Maya: the power of Brahman by which the world appears. It has two powers: avarana (veils the truth) and vikshepa (projects the world).</li>
+<li>Vivartavada: the world is an apparent change of Brahman, like a rope seen as a snake (adhyasa, superimposition).</li>
+<li>Three orders of reality: paramarthika (absolute), vyavaharika (empirical) and pratibhasika (illusory).</li>
+<li>The jiva is Brahman limited by avidya; knowledge removes it.</li>
+</ul>
+<p>Mahavakyas: Aham Brahmasmi, Tat tvam asi.</p>
+<ul>
+<li>Brahman is nirguna in itself and saguna as Ishvara when seen through Maya.</li>
+<li>Liberation is knowing the identity of jiva and Brahman.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T1"><div class="mqh"><span class="marks-tag">B15 &#183; 5 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-2-structure-epistemology/bhakti-yoga/notes.html">Bhakta types</a> &#183; seen: 24</span><span class="topic">&#183; ~107 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain the types of bhakta and Bhakti according to the Narada Bhakti Sutra.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Narada defines bhakti as supreme love, and the Gita names four types of devotee.</div>
+<ul>
+<li>Narada Bhakti Sutra has 84 sutras in 5 chapters; bhakti is supreme love for God (2), nectar (3) and greater than karma, jnana and yoga (25).</li>
+<li>Types of bhakti: mukhya (supreme, without desire) and gauni (secondary, with desire).</li>
+<li>Gita 7.16: four devotees: arta (distressed), jijnasu (seeker), artharthi (seeker of gain) and jnani (wise); the jnani is best.</li>
+<li>Eleven forms of attachment (sutra 82): glory, form, worship, remembrance, service, friendship, parental love, lover-beloved love, surrender, absorption and separation.</li>
+<li>Means: giving up attachments, constant worship, hearing and singing God's glory and the grace of saints.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B16 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-2-structure-epistemology/mantra-yoga/notes.html">Mantra Yoga</a> &#183; seen: M</span><span class="topic">&#183; ~107 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain Mantra Yoga and the types of japa.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Mantra yoga is the practice of repeating a sacred sound with awareness to steady the mind.</div>
+<ul>
+<li>Man (to think) + tra (to protect): the mantra protects the one who reflects on it.</li>
+<li>Sound (nada) is the base; Om is the word of Ishvara (YS 1.27-28), to be repeated with its meaning.</li>
+<li>Mantra types: bija (seed), saguna and nirguna-oriented.</li>
+<li>Japa: vachika (spoken), upamshu (whispered) and manasa (mental, the best).</li>
+<li>Practice: guru-given mantra, mala of 108, regular time, faith.</li>
+</ul>
+<p class="honest">The teacher's key lists vaikhari, upamshu, manasika, ajapa and likhit: write both if unsure.</p>
+<ul>
+<li>Mantra is only effective when it is repeated with faith, with the right pronunciation and with understanding.</li>
+<li>Result: concentration, purity of mind and, in the end, absorption in the deity.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T1"><div class="mqh"><span class="marks-tag">B17 &#183; 5 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-2-structure-epistemology/laya-yoga/notes.html">Nadanusandhana</a> &#183; seen: 24</span><span class="topic">&#183; ~119 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain Laya Yoga and the stages of Nadanusandhana.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Laya is the dissolution of the mind; nadanusandhana is the practice of listening to the inner sound (HYP ch. 4).</div>
+<p>Laya yoga dissolves the mind in the object of concentration. Nadanusandhana has four stages:</p>
+<ul>
+<li>Arambha: the Brahma granthi is pierced; bliss; tinkling inner sounds.</li>
+<li>Ghata: prana enters sushumna; the Vishnu granthi is pierced; sound of a kettledrum.</li>
+<li>Parichaya: sound of a drum; the great void; pain, old age and disease overcome.</li>
+<li>Nishpatti: the Rudra granthi is pierced; flute and vina sounds; ends in raja yoga.</li>
+</ul>
+<p>Method: close the ears with the hands, listen within and fix the mind there (4.82).</p>
+<ul>
+<li>Method fixes the mind on nada until the mind is dissolved (laya).</li>
+<li>Fifteen days of practice remove restlessness (4.83).</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B18 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-2-structure-epistemology/comparison/notes.html">Laya and Hatha</a></span><span class="topic">&#183; ~109 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Compare Laya Yoga and Hatha Yoga.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Hatha works with body and prana; Laya works with sound and absorption of the mind.</div>
+<ul>
+<li>Meaning: hatha = ha (sun) + tha (moon); laya = dissolution.</li>
+<li>Starting point: hatha begins with body (shatkarma, asana, pranayama); laya begins with concentration on nada or an object.</li>
+<li>Tools: mudra and bandha for hatha; nada and six methods for laya.</li>
+<li>Goal: hatha prepares for raja yoga; laya leads to absorption (laya is not samadhi itself).</li>
+<li>Texts: HYP, Gheranda Samhita; laya is treated in HYP ch. 4.</li>
+<li>Hatha is for the strong body; laya suits the mind that is already quiet.</li>
+<li>Both stand in the Nath and Hatha texts and lead to raja yoga.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B19 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-2-structure-epistemology/hatha-yoga/notes.html">Hatha Yoga</a> &#183; seen: 24</span><span class="topic">&#183; ~104 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain the meaning and characteristics of Hatha Yoga.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Hatha yoga balances sun and moon energies through body and breath discipline.</div>
+<ul>
+<li>Ha is the sun (pingala, prana) and tha is the moon (ida, mind); union brings sushumna to flow.</li>
+<li>Text: Hatha Yoga Pradipika (Swatmarama): hatha is taught only for raja yoga.</li>
+<li>Ten techniques in the notes, including shatkarma, asana, pranayama, mudra, bandha and nada.</li>
+<li>Characteristics: body-based, step by step, guru-guided, purifying, aimed at kundalini and samadhi.</li>
+<li>Nath lineage: Matsyendranath and Gorakshanath.</li>
+<li>Subtle anatomy: ida, pingala, sushumna; chakras; kundalini at the base of the spine.</li>
+<li>Shatkarma purify the body; mudra and bandha seal prana.</li>
+<li>Another meaning in the notes: hatha as force or effort.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B20 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-3-traditional-yogis/patanjali/notes.html">Patanjali</a></span><span class="topic">&#183; ~123 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Write a note on Patanjali.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Patanjali is the great systematiser of Yoga; he compiled the Yoga Sutra.</div>
+<ul>
+<li>Text: Yoga Sutra, about 195 sutras in four padas: Samadhi, Sadhana, Vibhuti and Kaivalya.</li>
+<li>Gave the definition (1.2), five vrittis, five kleshas and the eight limbs (2.29).</li>
+<li>Described abhyasa and vairagya (1.12), kriya yoga (2.1), Ishvara pranidhana, and the kinds of samadhi.</li>
+<li>Based on Samkhya, but accepts Ishvara.</li>
+<li>Dates are not in your notes; scholars differ widely.</li>
+<li>Eight limbs: yama, niyama, asana, pranayama, pratyahara, dharana, dhyana, samadhi.</li>
+<li>Five vrittis: pramana, viparyaya, vikalpa, nidra, smriti.</li>
+<li>Five kleshas: avidya, asmita, raga, dvesha, abhinivesha.</li>
+<li>Goal: kaivalya, the seer resting in his own nature (YS 2.25, 4.34).</li>
+<li>He is traditionally given as the author of the Yoga Sutra; the Bhashya on it is by Vyasa.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B21 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-3-traditional-yogis/gorakshanath/notes.html">Gorakshanath</a></span><span class="topic">&#183; ~127 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Write a note on Gorakshanath.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Gorakshanath is the great siddha of the Nath tradition and a founder of Hatha Yoga.</div>
+<ul>
+<li>Guru: Matsyendranath; lineage Adinath, Matsyendranath, Gorakshanath.</li>
+<li>Dates uncertain: 11th-12th century CE by historians.</li>
+<li>Nine Nathas include Matsyendranath, Gorakshanath, Jalandharnath, Kanifnath and others.</li>
+<li>Texts: Goraksha Samhita/Shataka, Siddha Siddhanta Paddhati, Viveka Martanda, Yoga Martanda.</li>
+<li>Teaching: practice over theory, guru-disciple chain, prana control, kundalini and the siddha body.</li>
+<li>Teaching: Hatha and the siddha body, a body made pure and deathless by yoga.</li>
+<li>Many legends surround his life: separate history from tradition.</li>
+<li>He shaped the Nath order of yogis and made Hatha a discipline of its own.</li>
+<li>Said to be the guru of many yogis; his name is linked with the Gorakhnath order and Gorakhpur.</li>
+<li>Practices: asana, pranayama, mudra, bandha and nada, always under a guru.</li>
+</ul>
+<p class="honest">Some extra lines here are general knowledge, not from your notes: confirm with your teacher.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B22 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-3-traditional-yogis/vivekananda/notes.html">Vivekananda</a></span><span class="topic">&#183; ~122 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Write a note on Swami Vivekananda.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Vivekananda took Vedanta and yoga to the world and joined the four yogas.</div>
+<ul>
+<li>Born Narendranath Datta (1863), disciple of Ramakrishna; died 1902.</li>
+<li>Chicago, 11 Sept 1893: his address to the Parliament of Religions.</li>
+<li>Ramakrishna Mission (1897); Belur Math (1898).</li>
+<li>Four yogas: karma, bhakti, raja and jnana; books on each.</li>
+<li>Message: serve man as God; strength and fearlessness.</li>
+<li>Books: Raja Yoga, Karma Yoga, Bhakti Yoga and Jnana Yoga.</li>
+<li>He held that the four yogas are four paths to one goal, suited to four temperaments.</li>
+<li>He stressed strength and service over weakness and ritual.</li>
+<li>Date of death: 1902; he spent only 39 years but reshaped Indian religious life.</li>
+<li>Practical Vedanta: Atman is divine in all, so the poor are to be served as God.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B23 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-3-traditional-yogis/aurobindo/notes.html">Aurobindo</a> &#183; seen: M</span><span class="topic">&#183; ~122 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain Sri Aurobindo's Integral Yoga.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Integral Yoga aims at the transformation of human life into divine life by the descent of the supermind.</div>
+<ul>
+<li>Aurobindo Ghosh (1872-1950), freedom fighter, philosopher; no human guru in yoga beyond Lele (three days).</li>
+<li>Integral Yoga is a synthesis of bhakti, karma and jnana.</li>
+<li>Evolution is the reverse of involution: consciousness descends into matter and rises again.</li>
+<li>Ten planes of consciousness; triple transformation: psychic, spiritual, supramental.</li>
+<li>Aurobindo Ashram (1926) with The Mother; Auroville (1968).</li>
+<li>Books: Savitri, The Life Divine, The Synthesis of Yoga, The Human Cycle.</li>
+<li>Triple transformation: the psychic change (the soul comes forward), the spiritual (descent of peace and light) and the supramental (the supermind transforms mind, life and body).</li>
+<li>Life is the platform: this yoga does not reject the world.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B24 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-3-traditional-yogis/ramana/notes.html">Ramana Maharshi</a> &#183; seen: 25</span><span class="topic">&#183; ~104 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain the teaching of Ramana Maharshi.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Ramana taught self-enquiry: "Who am I?"</div>
+<ul>
+<li>Born 30 Dec 1879 at Tiruchuzhi as Venkataraman Iyer; lived at Tiruvannamalai near Arunachala.</li>
+<li>Method: self-enquiry (atma-vichara), tracing the "I"-thought to its source.</li>
+<li>Problem: dehatmabuddhi, the wrong belief that I am the body.</li>
+<li>Called Mouna Guru: he taught through silence.</li>
+<li>Books: Who Am I; Be As You Are; Complete Works.</li>
+<li>His teaching agrees with Advaita Vedanta: the Self alone is real.</li>
+<li>Teaching in short: the Self is eternal and always present; the "I"-thought is the root of all thoughts.</li>
+<li>Silence and happiness are the very nature of the Self.</li>
+<li>Disciples came by silence: he taught by his presence.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B25 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-3-traditional-yogis/dayananda/notes.html">Dayananda</a> &#183; seen: M</span><span class="topic">&#183; ~110 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain the contribution of Swami Dayananda Saraswati.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Dayananda founded the Arya Samaj in 1875 and called people back to the Vedas.</div>
+<ul>
+<li>Born Moolshankar (1824), died 1883.</li>
+<li>Arya Samaj, 1875; motto "Krinvanto Vishvam Aryam".</li>
+<li>Book: Satyarth Prakash.</li>
+<li>Teaching: the Veda alone is authority; against idol worship and caste by birth.</li>
+<li>Upasana yoga: steps of meditation on one God.</li>
+<li>Ten rules of the Arya Samaj.</li>
+<li>Upasana yoga: steps of meditation on one God, with yoga practices.</li>
+<li>Founded Arya Samaj in Bombay in 1875; he stressed education and the status of women.</li>
+<li>Return to the Vedas ("go back to the Vedas").</li>
+<li>Dayananda Anglo-Vedic education followed after him; his follower groups run schools.</li>
+<li>Founding motto: make the whole world noble (Aryan).</li>
+</ul>
+<p class="honest">Some extra lines here are general knowledge, not from your notes: confirm with your teacher.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B26 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-4-contemporary-yogis/lahiri/notes.html">Lahiri and Kriya</a></span><span class="topic">&#183; ~113 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain Lahiri Mahasaya and Kriya Yoga.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Lahiri Mahasaya revived Kriya Yoga for householders.</div>
+<ul>
+<li>Born 1828 in Bengal; died 1895; accountant in the Military Engineering Department.</li>
+<li>Guru: Mahavatar Babaji, met near Ranikhet.</li>
+<li>Kriya Yoga was taught to sincere seekers of any background; Lahiri lived as a householder.</li>
+<li>Disciples: Panchanan Bhattacharya, Yukteswar, and Yogananda (disciple of Yukteswar).</li>
+<li>Kriya Yoga: methods of prana control and meditation passed from the guru in direct initiation; Lahiri did not require renunciation.</li>
+<li>He did not practise idol worship; the focus was self-realisation.</li>
+<li>Yukteswar taught Yogananda, who took Kriya to the West.</li>
+<li>Lahiri's Kriya is a householder's path: balance of work and practice.</li>
+<li>He was a teacher without an institution: seekers of all castes came to him.</li>
+</ul>
+<p class="honest">Some extra lines here are general knowledge, not from your notes: confirm with your teacher.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B27 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-4-contemporary-yogis/krishnamacharya/notes.html">Krishnamacharya</a> &#183; seen: 25</span><span class="topic">&#183; ~97 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain Krishnamacharya and Ashtanga Vinyasa.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Krishnamacharya (1888-1989) is the teacher of modern postural yoga.</div>
+<ul>
+<li>Guru: Ramamohana Brahmachari.</li>
+<li>Sritattvanidhi: 122 asanas; Yoga Makaranda.</li>
+<li>Astanga Vinyasa: asanas linked with breath in sequences.</li>
+<li>Disciples: Pattabhi Jois, B.K.S. Iyengar, Indra Devi and Desikachar.</li>
+<li>Born 1888; he died in 1989 aged about 100.</li>
+<li>Vinyasa means placing the movement with the breath.</li>
+<li>Called the teacher of teachers: his students shaped yoga worldwide.</li>
+<li>He adapted practice to the person (viniyoga).</li>
+<li>Iyengar, Jois, Desikachar and Indra Devi popularised yoga in India and abroad.</li>
+<li>Krishnamacharya taught at the Mysore palace and later in Madras.</li>
+<li>Writings: Yoga Makaranda and Yogasanagalu among others.</li>
+</ul>
+<p class="honest">Some extra lines here are general knowledge, not from your notes: confirm with your teacher.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B28 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-4-contemporary-yogis/sivananda/notes.html">Sivananda</a> &#183; seen: M</span><span class="topic">&#183; ~99 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain Swami Sivananda and the Yoga of Synthesis.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Sivananda joined the paths of yoga into one synthesis of service, devotion, meditation and knowledge.</div>
+<ul>
+<li>Born 1887, died 1963; doctor (MBBS/FRCS) who became a sannyasi.</li>
+<li>Divine Life Society, 1936; Yoga Vedanta Forest Academy, 1948.</li>
+<li>Teaching: serve, love, give, purify, meditate, realise.</li>
+<li>Disciples include Satyananda (Bihar School).</li>
+</ul>
+<p class="honest">Your notes flag a conflict on Sivananda's guru: check your teacher.</p>
+<ul>
+<li>Yoga of Synthesis: karma, bhakti, raja and jnana together.</li>
+<li>Wrote hundreds of books; his teaching reached the world through disciples.</li>
+<li>Sivananda's training academy produced Satyananda, Chidananda and others.</li>
+<li>Sivananda's famous teaching: an ounce of practice is worth tons of theory.</li>
+<li>He ran a charitable dispensary for pilgrims at Rishikesh before founding the Society.</li>
+</ul>
+<p class="honest">Some extra lines here are general knowledge, not from your notes: confirm with your teacher.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B29 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-4-contemporary-yogis/mahesh-yogi/notes.html">Mahesh Yogi</a> &#183; seen: 24</span><span class="topic">&#183; ~104 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Explain Maharishi Mahesh Yogi and Transcendental Meditation.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Mahesh Yogi (1918-2008) taught Transcendental Meditation, a mantra technique, to the world.</div>
+<ul>
+<li>Physicist by background; guru Swami Brahmananda Saraswati.</li>
+<li>TM avoids distracting thoughts and promotes relaxed awareness.</li>
+<li>Learned by mantra diksha from an authorised teacher.</li>
+<li>Books: Science of Being and Art of Living; Love and God.</li>
+<li>He began teaching in India and went abroad in the 1950s.</li>
+<li>TM is a mantra-based, effortless technique, usually 20 minutes twice a day (general).</li>
+<li>It is not open to all: only authorised centres teach it.</li>
+<li>The movement set up universities and centres across the world.</li>
+<li>Not to be confused with Patanjali's raja yoga: TM is a mantra technique.</li>
+</ul>
+<p class="honest">Some extra lines here are general knowledge, not from your notes: confirm with your teacher.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T3"><div class="mqh"><span class="marks-tag">B30 &#183; 5 marks</span><span class="tier t3">T3</span><span class="topic"><a href="../unit-4-contemporary-yogis/shriram-sharma/notes.html">Shriram Sharma</a> &#183; seen: M</span><span class="topic">&#183; ~100 words (target: 1 to 1.5 sides)</span></div>
+<p class="mqt">Write a note on Pt. Shriram Sharma Acharya.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">He founded the All World Gayatri Pariwar and a movement for personal and social change.</div>
+<ul>
+<li>Born 20 Sept 1911 at Anwalkheda, Agra; died 2 June 1990.</li>
+<li>Gayatri sadhana, japa, yajna and character building.</li>
+<li>AWGP; training centre at Shantikunj, Haridwar.</li>
+<li>Central idea: individual transformation leads to family and then social transformation.</li>
+<li>Magazine Akhand Jyoti.</li>
+<li>Gayatri mantra: Om bhur bhuvah svah, tat savitur varenyam, bhargo devasya dhimahi, dhiyo yo nah prachodayat: we meditate upon the divine radiance; may it guide the intellect.</li>
+<li>Yajna as selflessness and collective welfare.</li>
+<li>Yug Nirman Yojana: a plan for a new age by moral and social revival.</li>
+</ul>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div></section>
+<section class="section" id="sec-c">
+<div class="sec-head"><div class="kicker">04 &#183; Section C</div><h2>Section C: Ten-mark questions</h2><p class="dek">2 to 2.5 sides each. Answer any 2.</p></div>
+<div class="mqbar"><button class="on" data-f="all">All</button><button data-f="m2">2 marks</button><button data-f="m5">5 marks</button><button data-f="m10">10 marks</button><button data-f="T1">T1</button><button data-f="T2">T2</button><button data-f="T3">T3</button><button data-f="reveal">Reveal all</button><button data-f="hide">Hide all</button></div>
+<div class="mq" data-m="10" data-t="T1"><div class="mqh"><span class="marks-tag">C1 &#183; 10 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-2-structure-epistemology/bhakti-yoga/notes.html">Bhakti Yoga</a> &#183; seen: 24, M</span><span class="topic">&#183; ~356 words (target: 2 to 2.5 sides)</span></div>
+<p class="mqt">Explain Bhakti Yoga, its types and Navadha Bhakti.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Bhakti Yoga is the path of loving devotion to God; it is practised through the nine forms of Navadha Bhakti and aims at union with the Lord through love.</div>
+<p><b>Introduction</b></p>
+<p>Bhakti (from bhaj, to serve or love) is supreme love for God. Narada defines it as intense love of the Lord (Narada Bhakti Sutra 2), and says it is itself the fruit, so it is greater than karma, jnana and yoga (sutra 25). The Narada Bhakti Sutra has 84 sutras in 5 chapters.</p>
+<p><b>Historical and philosophical background</b></p>
+<p>Seeds are in the Upanishads (Shvetashvatara); the Bhagavad Gita (ch. 7, 9, 12) gives it its classical form, and the Bhagavata Purana develops it. Narada and Shandilya wrote the sutras. Medieval saints such as Kabir, Tulsidas and Surdas carried it to the people. Philosophically it follows the Vedanta schools: the bhakta keeps a relation of love with God.</p>
+<p><b>Structure: types of Bhakti and bhakta</b></p>
+<ul>
+<li>Mukhya (supreme) bhakti is love without any wish; gauni (secondary) bhakti is devotion mixed with desire or the three gunas.</li>
+<li>Gita 7.16 names four devotees: arta (distressed), jijnasu (seeker of knowledge), artharthi (seeker of gain) and jnani (wise); the jnani is best.</li>
+<li>Narada gives eleven forms of attachment (sutra 82): to God's glory, form, worship, remembrance, service, friendship, parental love, lover-beloved love, self-surrender, absorption and the pain of separation.</li>
+</ul>
+<p><b>Method: Navadha Bhakti (Bhagavata 7.5.23)</b></p>
+<ul>
+<li>Shravanam (hearing God's stories), kirtanam (singing His glory), smaranam (remembrance).</li>
+<li>Padasevanam (service of the feet), archanam (worship), vandanam (prayer and bowing).</li>
+<li>Dasyam (service as a servant), sakhyam (friendship) and atmanivedanam (complete self-surrender).</li>
+</ul>
+<p>Other aids are company of saints, giving up attachment to objects and reducing ego.</p>
+<p><b>Epistemology</b></p>
+<p>Knowledge comes through shraddha (faith), shabda (scripture and the word of the guru) and anubhava (direct experience of love). Reason has a small place; trust and feeling lead.</p>
+<p><b>Metaphysics</b></p>
+<p>God is real, personal and the source of all; the soul is His part or servant; the world is His play. The exact relation of soul and God depends on the school (dualist, qualified non-dualist).</p>
+<p><b>Conclusion</b></p>
+<p>Bhakti turns the emotions towards God, dissolves the ego and ends in divine love, which is its own goal.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="10" data-t="T1"><div class="mqh"><span class="marks-tag">C2 &#183; 10 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/buddha-jaina-charvaka/notes.html">Buddhism</a> &#183; seen: 24, 25</span><span class="topic">&#183; ~277 words (target: 2 to 2.5 sides)</span></div>
+<p class="mqt">Explain the Four Noble Truths and the Ashtangika Marga of Buddhism.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">The Buddha taught that life has suffering, suffering has a cause, it can end, and the eightfold path leads to its end (nirvana).</div>
+<p><b>Introduction</b></p>
+<p>Siddhartha Gautama, the Buddha (6th century BCE), gave the Four Noble Truths and the Eightfold Path in his first sermon at Sarnath. His teaching is a practical cure for suffering, like a physician's diagnosis, cause, prognosis and treatment. It is called the middle path, between indulgence and harsh self-denial.</p>
+<p><b>The Four Noble Truths (Arya Satya)</b></p>
+<ul>
+<li>Dukkha: life contains suffering: birth, old age, illness, death, loss, and the unsatisfactory nature of all conditioned things.</li>
+<li>Samudaya: suffering arises from craving (trishna), tied to ignorance and the twelve links (nidanas) of dependent origination.</li>
+<li>Nirodha: suffering can end; this is nirvana, the end of craving.</li>
+<li>Magga: the way to the end is the Eightfold Path.</li>
+</ul>
+<p>Behind these stand three marks of existence: anicca (impermanence), dukkha and anatta (no fixed self).</p>
+<p><b>The Eightfold Path (Ashtangika Marga)</b></p>
+<p>Prajna (wisdom):</p>
+<ul>
+<li>1. Right view (samma ditthi): understanding the four truths.</li>
+<li>2. Right intention: renunciation, goodwill, harmlessness.</li>
+</ul>
+<p>Sila (ethics):</p>
+<ul>
+<li>3. Right speech: truthful, kind, no slander.</li>
+<li>4. Right action: no killing, stealing or sexual misconduct.</li>
+<li>5. Right livelihood: earning without harming others.</li>
+</ul>
+<p>Samadhi (concentration):</p>
+<ul>
+<li>6. Right effort: preventing bad states and building good ones.</li>
+<li>7. Right mindfulness: awareness of body, feelings, mind and mental objects.</li>
+<li>8. Right concentration: the four jhanas.</li>
+</ul>
+<p><b>Yoga link</b></p>
+<p>Sila matches the yamas and niyamas; effort, mindfulness and concentration match pratyahara, dharana, dhyana and samadhi. The five precepts and the four brahmaviharas (maitri, karuna, mudita, upeksha) support the path.</p>
+<p><b>Conclusion</b></p>
+<p>The steps are practised together, not one after another. The goal is nirvana, release from craving and rebirth.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="10" data-t="T1"><div class="mqh"><span class="marks-tag">C3 &#183; 10 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/buddha-jaina-charvaka/notes.html">Buddhism</a> &#183; seen: 25</span><span class="topic">&#183; ~251 words (target: 2 to 2.5 sides)</span></div>
+<p class="mqt">Explain the Triratnas and the core doctrines of Buddhism.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Buddhism rests on the three jewels (Buddha, Dharma, Sangha) and teaches impermanence, no-self, dependent origination, the Four Noble Truths and the middle path.</div>
+<p><b>Introduction</b></p>
+<p>Buddhism arose in the 6th century BCE with the Buddha, who denied a permanent creator and taught release from suffering by one's own effort. The Kalama Sutta asks people to test teachings by experience, not by authority.</p>
+<p><b>The Triratnas (three jewels)</b></p>
+<ul>
+<li>Buddha: the awakened teacher, and the awakened state in everyone.</li>
+<li>Dharma: his teaching and the path.</li>
+<li>Sangha: the community of monks, nuns and followers.</li>
+</ul>
+<p>A Buddhist takes refuge in the three jewels. <i>The meaning of the Buddhist Triratna is general knowledge; the notes give the Jain Triratna in detail.</i></p>
+<p><b>Core doctrines</b></p>
+<ul>
+<li>Four Noble Truths: dukkha, its cause (craving), its end (nirvana) and the path.</li>
+<li>Anicca: everything is impermanent.</li>
+<li>Anatta: there is no unchanging self; a person is a flow of five aggregates.</li>
+<li>Dependent origination (pratityasamutpada): twelve nidanas from ignorance to old age and death, one condition causing the next.</li>
+<li>Karma and rebirth: intentional action brings results.</li>
+<li>Middle path: the Eightfold Path, grouped as sila, samadhi, prajna.</li>
+<li>Five precepts: no killing, stealing, wrong speech, misconduct or intoxicants.</li>
+<li>Brahmaviharas: loving-kindness, compassion, sympathetic joy and equanimity.</li>
+</ul>
+<p><b>Schools</b></p>
+<p>Theravada keeps the early teaching and the arhat ideal. Mahayana stresses the bodhisattva and compassion; from it came Madhyamaka (Nagarjuna), the doctrine of shunyata or Shunyavada, and Yogachara (Vijnanavada), which holds that only consciousness is real.</p>
+<p><b>Conclusion</b></p>
+<p>The jewels give the refuge, and the doctrines give the understanding, that lead to nirvana.</p>
+<p class="honest">The Triratna meaning is general knowledge, not from your notes: confirm with your teacher.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src gen">general</span> <span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="10" data-t="T1"><div class="mqh"><span class="marks-tag">C4 &#183; 10 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-1-history-development/buddha-jaina-charvaka/notes.html">Jainism</a> &#183; seen: 24, 25</span><span class="topic">&#183; ~256 words (target: 2 to 2.5 sides)</span></div>
+<p class="mqt">Explain Jain philosophy: Triratna, Anekantavada, Mahavratas and metaphysics.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Jainism is a path of non-violence to free the soul (jiva) from karmic matter, by right faith, knowledge and conduct, and by the many-sided view of truth.</div>
+<p><b>Introduction</b></p>
+<p>Jainism is taught by 24 Tirthankaras; the last, Mahavira, is the 24th (6th century BCE). Its two sects are Digambara (sky-clad; hold that women cannot attain liberation in that birth) and Shvetambara (white-clad).</p>
+<p><b>Metaphysics</b></p>
+<ul>
+<li>Reality is real and many-sided. There are two classes: jiva (soul, conscious) and ajiva (non-living).</li>
+<li>Six dravyas: jiva, pudgala (matter), dharma, adharma, akasha and kala.</li>
+<li>Seven tattvas: jiva, ajiva, asrava (inflow of karma), bandha (bondage), samvara (stopping), nirjara (shedding) and moksha.</li>
+<li>Karma is subtle matter that sticks to the soul; it is of eight types. Liberation removes it all.</li>
+</ul>
+<p><b>Epistemology</b></p>
+<p>There are five kinds of knowledge: mati, shruta, avadhi, manahparyaya and kevala (perfect knowledge). Knowledge is partial unless it is kevala.</p>
+<p><b>Anekantavada</b></p>
+<p>Truth has many aspects (anekanta). Syadvada says every statement is true in some respect ("syat"), and nayavada studies partial standpoints. The story of the blind men and the elephant shows this. It brings tolerance.</p>
+<p><b>Triratna (three jewels)</b></p>
+<ul>
+<li>Samyak darshana: right faith in the true teacher, scripture and tattvas.</li>
+<li>Samyak jnana: right knowledge of soul and non-soul.</li>
+<li>Samyak charitra: right conduct.</li>
+</ul>
+<p>Together they are the path to moksha (Tattvartha Sutra).</p>
+<p><b>Pancha Mahavratas</b></p>
+<p>Ahimsa (non-violence), satya (truth), asteya (non-stealing), brahmacharya (celibacy) and aparigraha (non-possession). Monks keep them fully (mahavrata), laypeople partly (anuvrata).</p>
+<p><b>Conclusion</b></p>
+<p>Jain ethics make ahimsa the root of all conduct, and the soul shines in its own nature when karma is gone.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="10" data-t="T1"><div class="mqh"><span class="marks-tag">C5 &#183; 10 marks</span><span class="tier t1">T1</span><span class="topic"><a href="../unit-4-contemporary-yogis/sivananda/notes.html">Contemporary Yogis</a> &#183; seen: 25, M</span><span class="topic">&#183; ~215 words (target: 2 to 2.5 sides)</span></div>
+<p class="mqt">Describe the contribution of any two contemporary yogis (Sivananda and Krishnamacharya).</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Sivananda spread yoga as a synthesis of paths through service and institutions; Krishnamacharya revived asana teaching and is called the teacher of modern yoga.</div>
+<p><b>Swami Sivananda Saraswati (1887-1963)</b></p>
+<ul>
+<li>A medical doctor (MBBS, practised in Malaya) who became a sannyasi at Rishikesh.</li>
+<li>Founded the Divine Life Society (1936) and the Yoga Vedanta Forest Academy (1948) for training.</li>
+<li>Taught the Yoga of Synthesis: serve, love, meditate, realise. He joined karma, bhakti, raja and jnana.</li>
+<li>Motto: Serve, Love, Give, Purify, Meditate, Realise. Wrote hundreds of books.</li>
+<li>His disciples include Swami Satyananda, who founded the Bihar School of Yoga (known for Yoga Nidra).</li>
+</ul>
+<p><b>T. Krishnamacharya (1888-1989)</b></p>
+<ul>
+<li>Guru: Ramamohana Brahmachari; scholar of Sanskrit and the darshanas.</li>
+<li>Taught at Mysore; compiled the Sritattvanidhi (122 asanas) and wrote Yoga Makaranda.</li>
+<li>Developed vinyasa, linking breath and movement, which became Astanga Vinyasa.</li>
+<li>Gave yoga to individuals by need (viniyoga).</li>
+<li>His students: K. Pattabhi Jois, B.K.S. Iyengar, Indra Devi and his son T.K.V. Desikachar.</li>
+</ul>
+<p><b>Comparison</b></p>
+<p>Sivananda built a mass organisation and a path for ordinary people; Krishnamacharya trained teachers and shaped postural yoga around the world. Both made yoga available to the householder.</p>
+<ul>
+<li>Sivananda wrote on health and spiritual life for common readers, and his motto was "Be good, do good."</li>
+</ul>
+<p class="honest">Some extra lines here are general knowledge, not from your notes: confirm with your teacher.</p>
+<p><b>Conclusion</b></p>
+<p>Together they made the old paths into living practice for the modern world.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="10" data-t="T2"><div class="mqh"><span class="marks-tag">C6 &#183; 10 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-1-history-development/samkhya/notes.html">Samkhya</a> &#183; seen: M</span><span class="topic">&#183; ~235 words (target: 2 to 2.5 sides)</span></div>
+<p class="mqt">Explain Samkhya: Prakriti, Purusha, Triguna and Pramanas.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Samkhya is a dualist system: eternal Purusha (consciousness) and Prakriti (matter with three gunas); bondage is wrong identification, freedom is discrimination.</div>
+<p><b>Introduction</b></p>
+<p>Samkhya was taught by Kapila. The chief text is the Samkhya Karika of Ishvarakrishna; others are the Samkhya Sutra and Tattva Samasa. It begins with the triple suffering (duhkha-traya): of body and mind, from other beings and from nature.</p>
+<p><b>Historical background</b></p>
+<p>Samkhya ideas appear in the Upanishads and in the Gita and Mahabharata (Bhishma speaks on Sankhya and Yoga). It gave Patanjali his theory.</p>
+<p><b>Structure</b></p>
+<ul>
+<li>Purusha: conscious, a witness, passive, many, eternal, free.</li>
+<li>Prakriti: unconscious, active, one, creative, made of three gunas.</li>
+<li>Triguna: sattva (light, pleasure), rajas (activity, pain) and tamas (inertia, dullness); they balance in Prakriti and, on disturbance, evolve.</li>
+<li>25 tattvas: Prakriti, then mahat or buddhi, ahamkara, mind, five jnanendriyas, five karmendriyas, five tanmatras and five mahabhutas, and Purusha.</li>
+</ul>
+<p><b>Method</b></p>
+<p>Evolution is satkaryavada: the effect already exists in the cause. Contact (samyoga) of Purusha and Prakriti is like a lame man and a blind man together, or a spectator and a dancer. Release comes when viveka (discrimination) shows Purusha as separate: kaivalya.</p>
+<p><b>Epistemology</b></p>
+<p>Three pramanas: pratyaksha (perception), anumana (inference) and shabda (testimony).</p>
+<p><b>Metaphysics</b></p>
+<p>Dualism, with a plurality of Purushas. Proofs of Purusha: things exist for another's use, a controller beyond the gunas, and the need for an enjoyer.</p>
+<p><b>Conclusion</b></p>
+<p>Samkhya gives the map of the person that Yoga uses for practice.</p>
+<p class="honest">Your notes flag a conflict on the evolute count (23 vs 24): check with the teacher.</p>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="10" data-t="T2"><div class="mqh"><span class="marks-tag">C7 &#183; 10 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-1-history-development/six-darshanas/notes.html">Six Darshanas</a></span><span class="topic">&#183; ~219 words (target: 2 to 2.5 sides)</span></div>
+<p class="mqt">Explain the six darshanas on metaphysics, epistemology, ethics and liberation.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Nyaya, Vaisheshika, Samkhya, Yoga, Mimamsa and Vedanta are the six orthodox systems; they differ on reality, knowing and release but accept the Veda.</div>
+<p><b>Introduction</b></p>
+<p>Darshana means "seeing". The six astika (orthodox) schools accept the Veda; Charvaka, Jaina and Buddha are nastika. They pair as Nyaya-Vaisheshika, Samkhya-Yoga and Purva Mimamsa-Vedanta.</p>
+<p><b>Table of views</b></p>
+<ul>
+<li>Nyaya (Gautama): realism; four pramanas (perception, inference, comparison, testimony); liberation is end of suffering by right knowledge.</li>
+<li>Vaisheshika (Kanada): atomism; seven padarthas; the same pramanas as perception and inference; liberation by knowing the padarthas.</li>
+<li>Samkhya (Kapila): dualism of Purusha and Prakriti; three pramanas; liberation is kaivalya through discrimination.</li>
+<li>Yoga (Patanjali): same metaphysics plus Ishvara; three pramanas; ethics by yama and niyama; liberation is kaivalya by the eight limbs.</li>
+<li>Mimamsa (Jaimini): the Veda is eternal; dharma through ritual duty; six pramanas; liberation or svarga by right action.</li>
+<li>Vedanta (Badarayana): Brahman is reality; six pramanas; liberation is knowing Brahman (moksha, jivanmukti).</li>
+</ul>
+<p><b>Common ground</b></p>
+<p>All accept karma, rebirth and moksha as the highest aim; they take suffering as the problem. The notes group the four purusharthas (dharma, artha, kama, moksha) as common goals.</p>
+<p><b>Comparison</b></p>
+<p>Nyaya and Vaisheshika stress logic and nature; Samkhya and Yoga stress the self and discipline; Mimamsa stresses action; Vedanta stresses knowledge.</p>
+<p><b>Conclusion</b></p>
+<p>The six views are different paths to the same end, the end of suffering.</p>
+<p class="honest">Details of Nyaya, Vaisheshika and Mimamsa are general knowledge: your notes cover them only briefly.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="10" data-t="T2"><div class="mqh"><span class="marks-tag">C8 &#183; 10 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-1-history-development/meaning-and-history/notes.html">Meaning and History</a></span><span class="topic">&#183; ~221 words (target: 2 to 2.5 sides)</span></div>
+<p class="mqt">Describe the history, meaning, aims and objectives of Yoga.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Yoga means union or control (from yuj), has a long history from the Vedic age to the modern world, and aims at health, ethics and self-realisation.</div>
+<p><b>Meaning</b></p>
+<p>Yoga comes from yuj: samyoge (to unite), samadhau (to contemplate), samyamane (to control). Definitions: Yoga Yajnavalkya 1.44, union of jivatman and paramatman; Yoga Sutra 1.2, chitta-vritti-nirodhah; Gita 2.48, evenness is yoga; Gita 2.50, skill in action; Gita 6.23, parting from the union with sorrow; Katha Upanishad II.3.10-11, steady holding of the senses (first use of the word yoga in an Upanishad).</p>
+<p><b>History</b></p>
+<ul>
+<li>Origin: Hiranyagarbha is the first teacher; Shiva is Adi Guru (the Pashupati seal is cited).</li>
+<li>Pre-Vedic, Pre-Classical (Vedic and Upanishadic), Classical (Patanjali, Gita), Post-Classical (Hatha texts and Tantra) and Modern periods.</li>
+<li>Patanjali systematised yoga; he did not found it.</li>
+<li>Hatha arose to prepare the body for raja yoga.</li>
+<li>Modern: Vivekananda, Krishnamacharya, Sivananda and others; International Yoga Day is 21 June (proposed 27 Sep 2014, first held 2015).</li>
+</ul>
+<p><b>Aims and objectives</b></p>
+<ul>
+<li>Health and prevention of disease; therapy.</li>
+<li>Yogic diet and a clean lifestyle; immunity.</li>
+<li>Ethics and character; personality development.</li>
+<li>Support to medicine.</li>
+<li>Simple living and high thinking.</li>
+<li>Integration of thought, word and deed.</li>
+<li>Self-realisation as the final aim.</li>
+</ul>
+<p><b>Conclusion</b></p>
+<p>Yoga is both a practical method for health and a path to liberation, and has grown from an oral tradition to a world practice.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="10" data-t="T2"><div class="mqh"><span class="marks-tag">C9 &#183; 10 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-2-structure-epistemology/jnana-yoga/notes.html">Jnana Yoga</a> &#183; seen: 25</span><span class="topic">&#183; ~211 words (target: 2 to 2.5 sides)</span></div>
+<p class="mqt">Explain Jnana Yoga in detail.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Jnana Yoga is the path of knowledge: by discrimination and enquiry the seeker realises that Atman is Brahman.</div>
+<p><b>Introduction</b></p>
+<p>Jnana yoga is the path of knowledge for the intellectual temperament. Its goal is liberation through direct knowing of the Self; ignorance (avidya) is the root of bondage.</p>
+<p><b>Historical and philosophical background</b></p>
+<p>It rests on the Upanishads and the Advaita Vedanta of Shankara. The mahavakyas are: Prajnanam Brahma, Aham Brahmasmi, Tat tvam asi, Ayam Atma Brahma. The Gita (ch. 4 and 13) praises knowledge as the purifier.</p>
+<p><b>Structure</b></p>
+<p>The sadhana chatushtaya (four means):</p>
+<ul>
+<li>Viveka: discrimination of real from unreal.</li>
+<li>Vairagya: dispassion.</li>
+<li>Shat-sampatti: shama, dama, uparati, titiksha, shraddha, samadhana.</li>
+<li>Mumukshutva: intense longing for liberation.</li>
+</ul>
+<p><b>Method</b></p>
+<ul>
+<li>Shravana: listening to the teaching from the guru.</li>
+<li>Manana: reflection.</li>
+<li>Nididhyasana: deep contemplation.</li>
+<li>Neti neti: "not this, not this", negating all that is not the Self.</li>
+</ul>
+<p><b>Epistemology</b></p>
+<p>Knowledge comes from shruti and the guru, and is confirmed by reason and experience. The six pramanas of Vedanta apply: pratyaksha, anumana, upamana, shabda, arthapatti and anupalabdhi.</p>
+<p><b>Metaphysics</b></p>
+<p>Brahman is the one reality (sat-chit-ananda). The world is mithya, due to Maya, and the jiva is Brahman in ignorance. Realisation is jivanmukti while alive, and videhamukti after death.</p>
+<p><b>Conclusion</b></p>
+<p>Jnana yoga ends bondage by knowing the Self; the knower is the known.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="10" data-t="T2"><div class="mqh"><span class="marks-tag">C10 &#183; 10 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-2-structure-epistemology/hatha-yoga/notes.html">Hatha Yoga</a></span><span class="topic">&#183; ~206 words (target: 2 to 2.5 sides)</span></div>
+<p class="mqt">Explain Hatha Yoga in detail.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Hatha Yoga is the discipline of body and breath that balances the sun and moon channels and prepares the mind for raja yoga.</div>
+<p><b>Introduction</b></p>
+<p>Ha means sun and tha means moon (prana and mind, pingala and ida). Hatha yoga unites them. The Hatha Yoga Pradipika (Swatmarama) says hatha is taught "only for raja yoga" (kevalam raja-yogaya).</p>
+<p><b>Historical and philosophical background</b></p>
+<p>It comes from the Nath tradition: Matsyendranath, Gorakshanath; texts include Hatha Yoga Pradipika, Gheranda Samhita, Shiva Samhita and Goraksha Shataka. It arose as a bodily path, as against austere renunciation.</p>
+<p><b>Structure</b></p>
+<p>Ten techniques are in the notes. Four main limbs are: asana, pranayama, mudra and bandha, nadanusandhana; shatkarma (dhauti, basti, neti, trataka, nauli, kapalabhati) cleanse the body. Subtle anatomy: ida, pingala, sushumna; chakras and kundalini.</p>
+<p><b>Method</b></p>
+<p>Purification first (shatkarma), then asana for steadiness, pranayama to move prana into sushumna, mudras and bandhas to seal energy, and nadanusandhana (inner sound) to reach samadhi.</p>
+<p><b>Epistemology</b></p>
+<p>Knowledge is experiential, from the practice and the guru. </p>
+<p><b>Metaphysics</b></p>
+<p>The body is a microcosm; prana and mind are linked and kundalini sleeps at the base. Liberation is the rise of kundalini to the crown (samadhi).</p>
+<p><b>Conclusion</b></p>
+<p>Hatha yoga is the stair to raja yoga: a strong, clean body supports a quiet mind.</p>
+<p class="honest">Your notes mark the epistemology and metaphysics of Hatha as derived: confirm with the teacher.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="10" data-t="T2"><div class="mqh"><span class="marks-tag">C11 &#183; 10 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-2-structure-epistemology/mantra-yoga/notes.html">Mantra and Laya Yoga</a> &#183; seen: 24, M</span><span class="topic">&#183; ~211 words (target: 2 to 2.5 sides)</span></div>
+<p class="mqt">Explain Mantra Yoga and Laya Yoga.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Mantra Yoga steadies the mind by repeating sacred sound; Laya Yoga dissolves the mind in sound or light until it merges in the Self.</div>
+<p><b>Introduction</b></p>
+<p>Mantra comes from man (to think) and tra (to protect): that which protects the mind when repeated. Laya means dissolution.</p>
+<p><b>Mantra Yoga</b></p>
+<ul>
+<li>Basis: sound (nada) is the root of creation; the mantra is the sound form of the deity. Yoga Sutra 1.27-28: Pranava (Om) is the word of Ishvara; repeat it with its meaning.</li>
+<li>Types: bija (seed), saguna (with a form) and nirguna (without form).</li>
+<li>Japa: vachika (aloud), upamshu (whispered) and manasa (mental), the last being best.</li>
+<li>Mala of 108 beads; guru gives the mantra; repeat with faith.</li>
+</ul>
+<p><b>Laya Yoga</b></p>
+<ul>
+<li>Dissolution of the mind in the object of concentration, then in the Self.</li>
+<li>Six methods in the notes, including nada, kundalini and dissolving the senses.</li>
+<li>Nada: inner sound is the aid. Laya is not samadhi but leads to it.</li>
+</ul>
+<p><b>Epistemology and metaphysics</b></p>
+<p>Knowledge is by direct experience of sound and light, guided by the guru; reality is consciousness manifesting as sound, which dissolves back to its source.</p>
+<p><b>Comparison</b></p>
+<p>Mantra works with outward then inward sound; laya goes to deep absorption. Both support meditation.</p>
+<p><b>Conclusion</b></p>
+<p>Both use sound as the bridge from the busy mind to stillness.</p>
+<p class="honest">Your notes give the japa types as vachika, upamshu, manasa; the teacher's key gives vaikhari, upamshu, manasika, ajapa and likhit. Write the teacher's list if the question follows her key.</p>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="10" data-t="T2"><div class="mqh"><span class="marks-tag">C12 &#183; 10 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-3-traditional-yogis/vivekananda/notes.html">Vivekananda</a></span><span class="topic">&#183; ~211 words (target: 2 to 2.5 sides)</span></div>
+<p class="mqt">Describe the life and contribution of Swami Vivekananda.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Vivekananda carried Vedanta and yoga to the world, joined the four yogas, and founded the Ramakrishna Mission to serve the poor.</div>
+<p><b>Life</b></p>
+<p>Born Narendranath Datta (1863), he met Sri Ramakrishna and became his disciple. He died in 1902.</p>
+<p><b>Contribution</b></p>
+<ul>
+<li>Chicago Parliament of Religions, 11 Sept 1893, where he introduced Hinduism to the West.</li>
+<li>Ramakrishna Mission (1897) and Belur Math (1898) for service to the poor, "service to man is service to God".</li>
+<li>Four yogas: karma, bhakti, raja and jnana, as one path for the whole person.</li>
+<li>Books: Raja Yoga, Karma Yoga, Bhakti Yoga and Jnana Yoga.</li>
+<li>Revived Indian pride and the practical Vedanta.</li>
+</ul>
+<p><b>Teaching</b></p>
+<ul>
+<li>Practical Vedanta: the Self is divine in every being, so work is worship and service of the poor is service of God.</li>
+<li>Raja Yoga (1896) made Patanjali's system known in the West; he stressed concentration as the key to knowledge.</li>
+<li>Taught strength and fearlessness: "arise, awake"; he wanted a man-making education.</li>
+<li>Harmony of religions: all paths lead to the same goal.</li>
+</ul>
+<p><b>Position among yogis</b></p>
+<p>He is the bridge between the ancient paths and modern yoga: he put karma, bhakti, jnana and raja yoga together as one whole for the complete development of the person.</p>
+<p class="honest">Some extra lines here are general knowledge, not from your notes: confirm with your teacher.</p>
+<p><b>Conclusion</b></p>
+<p>He made yoga a universal teaching and linked spiritual life with service.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="10" data-t="T2"><div class="mqh"><span class="marks-tag">C13 &#183; 10 marks</span><span class="tier t2">T2</span><span class="topic"><a href="../unit-2-structure-epistemology/comparison/notes.html">Comparison</a></span><span class="topic">&#183; ~253 words (target: 2 to 2.5 sides)</span></div>
+<p class="mqt">Compare Jnana, Bhakti, Karma and Raja Yoga.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">All four lead to one goal by different temperaments: knowledge, love, action and mind control.</div>
+<p><b>Introduction</b></p>
+<p>The four are the main paths for four temperaments: the thinker, the lover, the worker and the experimenter. Vivekananda joined them.</p>
+<p><b>Comparison</b></p>
+<ul>
+<li>Jnana: path of discrimination; means are viveka and the three steps of listening, reflection, contemplation; leads to knowing the Self.</li>
+<li>Bhakti: path of love; means are Navadha bhakti; leads to union with God.</li>
+<li>Karma: path of action without attachment (Gita 2.47, 3.9); works as sacrifice; nishkama karma leads to freedom from karma.</li>
+<li>Raja: path of mind control; eight limbs; leads to kaivalya.</li>
+</ul>
+<p><b>Common aim</b></p>
+<p>All end with the loss of ego and the freedom of the Self.</p>
+<p><b>Comparison table in the six parts</b></p>
+<ul>
+<li>Epistemology: Jnana by shruti, reason and realisation; Bhakti by faith, shabda and experience; Karma by duty and right action understood by the Gita; Raja by perception, inference and testimony (YS 1.7), then samadhi.</li>
+<li>Metaphysics: Jnana is Advaita (Brahman alone); Bhakti follows the Vedanta school of the devotee; Karma holds the Self as the unaffected actor; Raja holds Samkhya dualism with Ishvara.</li>
+<li>Practice: Jnana is study and enquiry; Bhakti is worship and surrender; Karma is selfless work as yajna; Raja is the eight limbs.</li>
+<li>Main obstacle: ignorance, ego-based feeling, desire for fruit, and the movements of the mind respectively.</li>
+<li>Suited to: the intellectual, the emotional, the active and the experimental person.</li>
+</ul>
+<p>They are not rivals. Vivekananda and the Gita (karma, jnana and bhakti together) teach that a balanced person uses all four.</p>
+<p><b>Conclusion</b></p>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div></section>
+  </main>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('mqbar'); if(!bar) return;
+  var btns=bar.querySelectorAll('button');
+  btns.forEach(function(b){ b.addEventListener('click',function(){
+    var f=b.getAttribute('data-f'), cards=document.querySelectorAll('.mq');
+    if(f==='reveal'||f==='hide'){ document.querySelectorAll('.mq details.ans').forEach(function(d){ if(f==='reveal') d.setAttribute('open',''); else d.removeAttribute('open'); }); return; }
+    btns.forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on');
+    cards.forEach(function(c){ c.style.display=(f==='all'||c.getAttribute('data-m')===f)?'':'none'; });
+  }); });
+})();
+</script>
+<script>
+(function(){
+  var bars=document.querySelectorAll('.mqbar');
+  function apply(f){
+    document.querySelectorAll('.mq').forEach(function(q){
+      var show=true;
+      if(f==='m2'||f==='m5'||f==='m10') show=('m'+q.dataset.m)===f;
+      if(f==='T1'||f==='T2'||f==='T3') show=q.dataset.t===f;
+      q.hidden=!show;
+    });
+    if(f==='reveal'||f==='hide'){ document.querySelectorAll('.mq details.ans').forEach(function(d){ d.open=(f==='reveal'); }); return; }
+    bars.forEach(function(b){ b.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x.dataset.f===f); }); });
+  }
+  bars.forEach(function(b){ b.addEventListener('click',function(e){ var t=e.target.closest('button'); if(t) apply(t.dataset.f); }); });
+  var op=[];
+  window.addEventListener('beforeprint',function(){ document.querySelectorAll('.mq details.ans').forEach(function(d){ if(!d.open){d.open=true;op.push(d);} }); });
+  window.addEventListener('afterprint',function(){ op.forEach(function(d){d.open=false;}); op=[]; });
+})();
+</script>
