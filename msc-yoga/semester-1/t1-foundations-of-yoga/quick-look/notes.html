@@ -1,0 +1,311 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Look: Units 1 and 2</title>
+<style>
+  :root{
+    --bg:#f3f1ea; --surface:#ffffff; --surface-2:#ebe7db; --border:#d9d3c2;
+    --ink:#1e231f; --ink-soft:#4d5449; --muted:#7a8072;
+    --accent:#b1502e; --accent-soft:#f0dccd;
+    --teal:#2f6a5e; --teal-soft:#dde9e4;
+    --gold:#a9822c; --gold-soft:#f1e6c9;
+    --code-bg:#eae5d6;
+    --shadow: 0 1px 2px rgba(30,35,31,.06), 0 8px 24px -12px rgba(30,35,31,.18);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#181a16; --surface:#212420; --surface-2:#262924; --border:#3a3d35;
+      --ink:#ece8dd; --ink-soft:#c3c2b5; --muted:#8d9285;
+      --accent:#e0895f; --accent-soft:#3a2a20;
+      --teal:#7fbfae; --teal-soft:#213330;
+      --gold:#d9b862; --gold-soft:#3a3016;
+      --code-bg:#2a2c24;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#181a16; --surface:#212420; --surface-2:#262924; --border:#3a3d35;
+    --ink:#ece8dd; --ink-soft:#c3c2b5; --muted:#8d9285;
+    --accent:#e0895f; --accent-soft:#3a2a20;
+    --teal:#7fbfae; --teal-soft:#213330;
+    --gold:#d9b862; --gold-soft:#3a3016;
+    --code-bg:#2a2c24;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"IBM Plex Sans", -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,h4{ font-family:"Fraunces", Georgia, serif; font-weight:600; text-wrap:balance; margin:0 0 .4em; color:var(--ink); }
+  p{ line-height:1.62; margin:0 0 1em; color:var(--ink-soft); max-width:66ch; }
+  code, .mono{ font-family:"IBM Plex Mono", ui-monospace, monospace; }
+  a{ color:var(--accent); }
+  .app{ display:flex; min-height:100%; }
+  .sidebar{ width:280px; flex-shrink:0; background:var(--surface); border-right:1px solid var(--border); position:sticky; top:0; height:100vh; overflow-y:auto; padding:20px 14px 40px; }
+  .brand{ display:flex; flex-direction:column; gap:2px; padding:6px 10px 18px; border-bottom:1px solid var(--border); margin-bottom:14px; }
+  .back-link{ display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); text-decoration:none; padding:2px 10px 10px; }
+  .back-link:hover{ color:var(--accent); }
+  .brand .eyebrow{ font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--teal); font-weight:600; }
+  .brand h1{ font-size:20px; margin:2px 0 0; }
+  .search{ width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); font-size:13px; font-family:inherit; margin-bottom:14px; }
+  .search:focus{ outline:2px solid var(--accent); outline-offset:1px; }
+  .search::placeholder{ color:var(--muted); }
+  nav.tree{ display:flex; flex-direction:column; gap:2px; }
+  .tree button.nav-item{ all:unset; cursor:pointer; display:flex; align-items:baseline; gap:8px; padding:8px 10px; border-radius:7px; font-size:13.5px; color:var(--ink-soft); line-height:1.35; }
+  .tree button.nav-item .num{ font-family:"IBM Plex Mono", monospace; font-size:11px; color:var(--muted); min-width:16px; }
+  .tree button.nav-item:hover{ background:var(--surface-2); color:var(--ink); }
+  .tree button.nav-item.active{ background:var(--accent-soft); color:var(--accent); font-weight:600; }
+  .tree button.nav-item.active .num{ color:var(--accent); }
+  .tree .nav-item[hidden]{ display:none; }
+  .sidebar-footer{ margin-top:22px; padding-top:14px; border-top:1px solid var(--border); font-size:11.5px; color:var(--muted); line-height:1.5; }
+  main{ flex:1; min-width:0; padding:36px clamp(18px, 5vw, 64px) 100px; }
+  .section{ max-width:760px; margin:0 auto 88px; scroll-margin-top:24px; }
+  .section[hidden]{ display:none; }
+  .kicker{ display:inline-flex; align-items:center; gap:8px; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); font-weight:600; margin-bottom:10px; }
+  .section h2{ font-size:30px; margin-bottom:6px; }
+  .section .dek{ font-size:15px; color:var(--muted); margin-bottom:28px; max-width:60ch; }
+  .card{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px 22px; box-shadow:var(--shadow); margin-bottom:18px; }
+  .card h3{ font-size:16px; margin-bottom:10px; }
+  .card h3 .tag{ display:inline-block; font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:.04em; text-transform:uppercase; background:var(--teal-soft); color:var(--teal); padding:2px 7px; border-radius:5px; margin-right:9px; vertical-align:middle; position:relative; top:-1px; }
+  .dsf{ display:flex; flex-direction:column; gap:10px; }
+  .dsf .row{ display:grid; grid-template-columns:84px 1fr; gap:14px; align-items:start; }
+  .dsf .row .label{ font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--accent); padding-top:2px; }
+  .dsf .row p{ margin:0; font-size:14.5px; }
+  @media (max-width:480px){ .dsf .row{ grid-template-columns:1fr; gap:3px; } }
+  ul.notes{ margin:0 0 1em; padding-left:1.1em; color:var(--ink-soft); font-size:14.5px; line-height:1.6; }
+  ul.notes li{ margin-bottom:5px; }
+  ul.notes ul{ margin-top:5px; }
+  .mal{ color:var(--muted); font-style:italic; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:640px){ .grid2{ grid-template-columns:1fr; } }
+  .stat-strip{ display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 22px; }
+  .stat{ background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; min-width:120px; }
+  .stat .v{ font-family:"IBM Plex Mono", monospace; font-size:17px; font-weight:600; color:var(--ink); }
+  .stat .k{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  th,td{ text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th{ font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  td{ color:var(--ink-soft); }
+  .table-wrap{ overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--surface); box-shadow:var(--shadow); margin-bottom:18px; }
+  .table-wrap table{ margin:0; }
+  .table-wrap th, .table-wrap td{ padding:11px 14px; }
+  .flow{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0 22px; font-size:13.5px; font-family:"IBM Plex Mono", monospace; }
+  .flow .step{ background:var(--teal-soft); color:var(--teal); border-radius:7px; padding:6px 11px; font-weight:600; }
+  .flow .arrow{ color:var(--muted); }
+  figure{ margin:0 0 22px; }
+  figure img{ width:100%; border-radius:12px; border:1px solid var(--border); box-shadow:var(--shadow); display:block; }
+  figcaption{ font-size:12px; color:var(--muted); margin-top:8px; text-align:center; }
+  .figure-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0 0 22px; }
+  .figure-grid figure{ margin:0; }
+  @media (max-width:640px){ .figure-grid{ grid-template-columns:1fr; } }
+  .source-note{ font-size:12px; color:var(--muted); border-top:1px dashed var(--border); padding-top:12px; margin-top:6px; }
+  .layer-nav{ display:flex; gap:4px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:4px; margin-bottom:18px; }
+  .layer-nav button{ all:unset; cursor:pointer; flex:1; text-align:center; padding:9px 6px; border-radius:7px; font-size:12.5px; font-weight:600; color:var(--muted); }
+  .layer-nav button .n{ display:block; font-family:"IBM Plex Mono", monospace; font-size:9.5px; letter-spacing:.05em; text-transform:uppercase; font-weight:500; opacity:.75; margin-bottom:2px; }
+  .layer-nav button.active{ background:var(--surface); color:var(--accent); box-shadow:var(--shadow); }
+  .layer-panel[hidden]{ display:none; }
+  .layer-panel{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px 24px; box-shadow:var(--shadow); margin-bottom:18px; }
+  .layer-panel .story p{ font-size:14.5px; max-width:none; }
+  .layer-panel .story p b{ color:var(--ink); }
+  .analogy{ background:var(--teal-soft); border-radius:9px; padding:12px 15px; font-size:13.5px; color:var(--ink); margin:14px 0; }
+  .analogy b{ display:block; font-family:"IBM Plex Mono", monospace; font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:var(--teal); margin-bottom:4px; }
+  .marks-tag{ display:inline-block; font-family:"IBM Plex Mono", monospace; font-size:10px; text-transform:uppercase; letter-spacing:.04em; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:5px; margin-bottom:12px; }
+  .practice-link{ border-left:3px solid var(--gold); background:var(--gold-soft); border-radius:8px; padding:12px 15px; margin:12px 0; font-size:13.5px; }
+  .practice-link b{ display:block; font-family:"IBM Plex Mono", monospace; font-size:10px; text-transform:uppercase; letter-spacing:.04em; color:var(--gold); margin-bottom:4px; }
+  .recall-strip{ display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:10px; }
+  .recall-card{ background:var(--surface-2); border:1px solid var(--border); border-radius:9px; padding:11px 13px; cursor:pointer; user-select:none; }
+  .recall-card .q{ font-size:12.5px; color:var(--ink); font-weight:600; }
+  .recall-card .a{ font-size:12.5px; color:var(--accent); margin-top:6px; display:none; }
+  .recall-card.flipped .a{ display:block; }
+  .recall-card.flipped .q{ color:var(--muted); font-weight:500; }
+  .recall-hint{ font-size:11.5px; color:var(--muted); margin-bottom:10px; }
+  .mobile-bar{ display:none; position:sticky; top:0; z-index:20; background:var(--surface); border-bottom:1px solid var(--border); padding:12px 16px; padding-top: calc(12px + env(safe-area-inset-top, 0px)); align-items:center; gap:10px; }
+  .mobile-bar button{ all:unset; cursor:pointer; display:flex; flex-direction:column; gap:3px; padding:6px; }
+  .mobile-bar button span{ width:18px; height:2px; background:var(--ink); border-radius:2px; }
+  .mobile-bar .title{ font-family:"Fraunces", serif; font-weight:600; font-size:16px; }
+  @media (max-width: 860px){
+    .sidebar{ position:fixed; left:0; top:0; bottom:0; z-index:30; transform:translateX(-100%); transition:transform .22s ease; width:82vw; max-width:320px; box-shadow:0 0 0 100vmax rgba(0,0,0,0); }
+    .sidebar.open{ transform:translateX(0); box-shadow:0 0 40px rgba(0,0,0,.25); }
+    .mobile-bar{ display:flex; }
+    main{ padding-top:28px; }
+    .scrim{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:25; }
+    .scrim.show{ display:block; }
+  }
+<style>
+  html{ scroll-behavior:smooth; }
+  .tree button.nav-item.done{ }
+  .section{ max-width:900px; margin:0 auto 96px; }
+  .section > .dek{ max-width:64ch; }
+  .sec-head{ border-top:3px solid var(--accent); padding-top:18px; margin-bottom:22px; }
+  h3.sub{ font-size:19px; margin:34px 0 12px; color:var(--ink); }
+  h3.sub .n{ font-family:"IBM Plex Mono", monospace; font-size:11px; color:var(--accent); letter-spacing:.06em; margin-right:8px; }
+  .spread{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:22px; align-items:start; margin:0 0 24px; }
+  .spread.rev{ grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); }
+  .spread.wide{ grid-template-columns:1fr; }
+  @media (max-width:760px){ .spread, .spread.rev{ grid-template-columns:1fr; } }
+  .fig{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px; box-shadow:var(--shadow); margin:0; }
+  .fig svg, .fig img{ width:100%; height:auto; display:block; border:0; box-shadow:none; border-radius:6px; }
+  .fig figcaption{ font-size:12px; color:var(--muted); margin-top:8px; text-align:center; }
+  .fig.photo img{ background:#fff; }
+  ol.key{ list-style:none; counter-reset:k; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
+  ol.key li{ counter-increment:k; position:relative; padding-left:34px; font-size:14px; line-height:1.5; color:var(--ink-soft); }
+  ol.key li::before{ content:counter(k); position:absolute; left:0; top:1px; width:23px; height:23px; border-radius:50%; background:var(--accent); color:#fff; font:600 11.5px/23px "IBM Plex Mono", monospace; text-align:center; }
+  ol.key li b{ color:var(--ink); }
+  ul.plain{ margin:0 0 .9em; padding-left:1.15em; font-size:14.5px; line-height:1.6; color:var(--ink-soft); }
+  ul.plain li{ margin-bottom:4px; } ul.plain li b{ color:var(--ink); }
+  .blk{ border-left:4px solid var(--border); background:var(--surface); border-radius:0 10px 10px 0; padding:13px 17px; margin:0 0 14px; box-shadow:var(--shadow); }
+  .blk > .lbl{ display:block; font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; font-weight:600; margin-bottom:6px; }
+  .blk p{ font-size:14.5px; max-width:none; margin:0 0 .7em; } .blk p:last-child{ margin-bottom:0; }
+  .blk ul.plain:last-child{ margin-bottom:0; }
+  .blk.und{ border-left-color:var(--teal); } .blk.und > .lbl{ color:var(--teal); }
+  .blk.know{ border-left-color:var(--ink-soft); } .blk.know > .lbl{ color:var(--ink-soft); }
+  .blk.mem{ border-left-color:var(--gold); background:var(--gold-soft); } .blk.mem > .lbl{ color:var(--gold); }
+  .blk.conf{ border-left-color:var(--accent); } .blk.conf > .lbl{ color:var(--accent); }
+  .blk.exam{ border-left-color:var(--accent); background:var(--accent-soft); } .blk.exam > .lbl{ color:var(--accent); }
+  .blk.say{ border-left-color:var(--teal); background:var(--teal-soft); } .blk.say > .lbl{ color:var(--teal); }
+  .blk.say p{ font-style:italic; color:var(--ink); }
+  .cols2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; } @media (max-width:760px){ .cols2{ grid-template-columns:1fr; } }
+  details.deeper{ border:1px dashed var(--border); border-radius:10px; padding:0; margin:0 0 16px; background:var(--surface); }
+  details.deeper > summary{ cursor:pointer; padding:11px 16px; font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); font-weight:600; list-style:none; }
+  details.deeper > summary::-webkit-details-marker{ display:none; }
+  details.deeper > summary::before{ content:"+ "; color:var(--accent); }
+  details.deeper[open] > summary::before{ content:"\2212 "; }
+  details.deeper > .inner{ padding:2px 18px 14px; }
+  details.deeper p{ font-size:14px; max-width:none; }
+  .src{ display:inline-block; font-family:"IBM Plex Mono", monospace; font-size:9.5px; letter-spacing:.04em; text-transform:uppercase; padding:1px 6px; border-radius:4px; vertical-align:1px; margin-left:4px; font-weight:600; white-space:nowrap; }
+  .src.cls{ background:var(--teal-soft); color:var(--teal); }
+  .src.gen{ background:var(--gold-soft); color:var(--gold); }
+  .honest{ font-size:13px; color:var(--muted); border:1px dashed var(--border); border-radius:9px; padding:10px 14px; margin:0 0 16px; line-height:1.55; }
+  .honest b{ color:var(--ink-soft); }
+  .chk{ list-style:none; padding:0; margin:0; }
+  .chk li{ position:relative; padding-left:26px; margin-bottom:5px; font-size:14px; color:var(--ink); line-height:1.5; }
+  .chk li::before{ content:""; position:absolute; left:2px; top:3px; width:13px; height:13px; border:2px solid var(--accent); border-radius:3px; }
+  /* svg helpers */
+  svg .t{ font-family:"IBM Plex Sans", sans-serif; font-size:12px; fill:var(--ink); }
+  svg .tb{ font-weight:600; } svg .ts{ font-size:10.5px; fill:var(--ink-soft); } svg .tm{ fill:var(--muted); font-size:10.5px; }
+  svg .tc{ text-anchor:middle; } svg .te{ text-anchor:end; }
+  svg .ln{ stroke:var(--ink-soft); stroke-width:1.5; fill:none; stroke-linecap:round; }
+  svg .lnt{ stroke:var(--muted); stroke-width:1; fill:none; stroke-dasharray:3 3; }
+  svg .fa{ fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.5; }
+  svg .ft{ fill:var(--teal-soft); stroke:var(--teal); stroke-width:1.5; }
+  svg .fg{ fill:var(--gold-soft); stroke:var(--gold); stroke-width:1.5; }
+  svg .fs{ fill:var(--surface-2); stroke:var(--border); stroke-width:1.5; }
+  svg .fw{ fill:var(--surface); stroke:var(--ink-soft); stroke-width:1.5; }
+  svg .ca{ stroke:var(--accent); stroke-width:2.2; fill:none; } svg .ct{ stroke:var(--teal); stroke-width:2.2; fill:none; }
+  svg .bd circle{ fill:var(--accent); } svg .bd text{ fill:#fff; font:600 11px "IBM Plex Mono", monospace; text-anchor:middle; }
+  svg .pt{ fill:var(--accent); }
+  .cmp td:first-child{ font-weight:600; color:var(--ink); white-space:nowrap; }
+  .cmp td.in{ background:var(--teal-soft); } .cmp td.out{ background:var(--accent-soft); }
+  .src-foot{ font-size:12px; color:var(--muted); border-top:1px dashed var(--border); padding-top:12px; margin-top:6px; }
+  .hide-sm-print{ }
+  @media print{
+    @page{ size:A4; margin:12mm; }
+    body{ background:#fff; }
+    .sidebar, .mobile-bar, .scrim{ display:none !important; }
+    main{ padding:0; } .section{ max-width:none; margin:0 0 10mm; }
+    .blk, .fig, .spread, .table-wrap{ break-inside:avoid; box-shadow:none; }
+    details.deeper > summary{ color:#000; }
+    .recall-card .a{ display:block; } .recall-card{ break-inside:avoid; }
+    h2, h3.sub{ break-after:avoid; }
+  }
+
+  .src.add{ background:var(--accent-soft); color:var(--accent); }
+  .sk{ font-family:"Fraunces",Georgia,serif; font-style:italic; color:var(--ink); }
+  .flow{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:0 0 12px; }
+  .flow span{ background:var(--teal-soft); color:var(--teal); border-radius:8px; padding:5px 10px; font-size:13px; font-weight:600; }
+  .flow i{ color:var(--muted); font-style:normal; }
+  .mq{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:0 0 16px; }
+  .mq .mqh{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+  .mq .topic{ font-size:11px; color:var(--muted); }
+  .mq .mqt{ font-weight:600; color:var(--ink); margin:0 0 10px; max-width:none; }
+  .mq details.ans > summary{ cursor:pointer; list-style:none; display:inline-block; padding:6px 12px; border-radius:8px; background:var(--teal-soft); color:var(--teal); font-size:13px; font-weight:600; }
+  .mq details.ans > summary::-webkit-details-marker{ display:none; }
+  .mq details.ans[open] > summary{ background:var(--surface-2); color:var(--muted); }
+  .mq .ansb{ margin-top:12px; border-top:1px dashed var(--border); padding-top:10px; }
+  .mq .ansb p{ margin:0 0 8px; }
+  .mq .ansb ul,.mq .ansb ol{ color:var(--ink-soft); line-height:1.6; margin:0 0 12px; padding-left:22px; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<div class="mobile-bar">
+  <button id="menuBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <div class="title">Quick Look: Units 1 and 2</div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <a class="back-link" href="../index.html">&larr; Foundations of Yoga</a>
+    <div class="brand">
+      <div class="eyebrow">Foundations of Yoga &middot; Units 1 and 2</div>
+      <h1>Quick Look</h1>
+    </div>
+    <input class="search" id="search" type="text" placeholder="Search topics&hellip;" autocomplete="off">
+    <nav class="tree" id="tree"><button class="nav-item" data-target="overview"><span class="num">01</span><span>Overview</span></button><button class="nav-item" data-target="meaning"><span class="num">02</span><span>Meaning and History</span></button><button class="nav-item" data-target="vedas"><span class="num">03</span><span>Vedas and Purusharthas</span></button><button class="nav-item" data-target="epics"><span class="num">04</span><span>Epics</span></button><button class="nav-item" data-target="yajna"><span class="num">05</span><span>Yajnavalkya</span></button><button class="nav-item" data-target="darshanas"><span class="num">06</span><span>Six Darshanas</span></button><button class="nav-item" data-target="nastika"><span class="num">07</span><span>Buddha, Jaina, Charvaka</span></button><button class="nav-item" data-target="paths"><span class="num">08</span><span>Eight Paths</span></button><button class="nav-item" data-target="facts"><span class="num">09</span><span>Key Facts per Path</span></button><button class="nav-item" data-target="flags"><span class="num">10</span><span>Flags</span></button></nav>
+    <div class="sidebar-footer">
+      Sources: your Unit 1 and Unit 2 notes pages
+    </div>
+  </aside>
+
+  <main id="main"><section class="section" id="sec-overview"><div class="sec-head"><div class="kicker">01 &middot; Overview</div><h2>Quick Look: Units 1 and 2</h2><p class="dek">The important items of Unit 1 and Unit 2 on one page.</p></div><div class="stat-strip"><div class="stat"><div class="v">6</div><div class="k">Unit 1 topics</div></div><div class="stat"><div class="v">6</div><div class="k">darshanas</div></div><div class="stat"><div class="v">3</div><div class="k">nastika schools</div></div><div class="stat"><div class="v">8</div><div class="k">yoga paths in Unit 2</div></div><div class="stat"><div class="v">4</div><div class="k">purusharthas</div></div></div><div class="blk und"><span class="lbl">How to use this page</span><p>This is a map, not a replacement. Every row comes from your own notes pages, which hold the full explanation. Use it to see Unit 1 and Unit 2 together, then open the full page when a row is not clear. Items from our chat that are not in your notes are tagged <span class="src add">added in chat</span> so you can confirm them with your teacher before the exam.</p></div><div class="blk know"><span class="lbl">Unit 1 syllabus, in order</span><ul class="plain"><li>History, meaning, definitions, aims and objectives of yoga</li><li>Vedas, Upanishads, Purushartha Chatushtaya</li><li>Yoga in the Ramayana (Aranya Kanda) and Mahabharata (Shanti and Bhishma Parva)</li><li>Yajnavalkya Smriti: kundalini, pranayama, pratyahara, dhyana, dharana</li><li>Shad-darshanas: epistemology, metaphysics, ethics, liberation</li><li>Thoughts of Buddha, Jaina, Charvaka</li></ul></div><div class="blk know"><span class="lbl">Unit 2 syllabus, in order</span><ul class="plain"><li>Raja, Jnana, Bhakti, Karma Yoga</li><li>Hatha, Mantra, Laya, Kundalini Yoga</li><li>Teacher&rsquo;s answer format for each: introduction, historical and philosophical background, structure, method, epistemology, metaphysics</li></ul></div></section><section class="section" id="sec-meaning"><div class="sec-head"><div class="kicker">02 &middot; Unit 1</div><h2>Meaning, Definitions, Aims and History</h2><p class="dek">Yoga as a word, the key definitions, the ten aims and the five periods.</p></div><div class="blk know"><span class="lbl">Meaning of the word</span><ul class="plain"><li>From the root <b>yuj</b>: to unite, to contemplate, to control. <span class="src cls">Meaning notes</span></li><li>Shiva (Pashupati seal) is the Adi Guru. The Katha Upanishad is the first Vedic text to use the word yoga. <span class="src cls">Meaning notes</span></li><li>Patanjali is not the founder of yoga; he systematised it. <span class="src cls">History notes</span></li></ul></div><h3 class="sub"><span class="n">2A</span>Important definitions</h3><div class="table-wrap"><table><tr><th>Source</th><th>Definition</th><th>Meaning</th></tr><tr><td>Yoga Yajnavalkya 1.44</td><td>Samyogo yoga ityukto jivatma-paramatmanoh</td><td>Union of jivatman and paramatman (Advaita view)</td></tr><tr><td>Vyasa on YS 1.1</td><td>Yogah samadhih</td><td>Yoga is samadhi: absorption in supreme consciousness</td></tr><tr><td>Katha Upanishad II.3.10-11</td><td>Tam yogam iti manyante sthiram indriya-dharanam</td><td>Steady control of the senses; first Vedic use of the word</td></tr><tr><td>Bhagavad Gita 2.48</td><td>Samatvam yoga ucyate</td><td>Equanimity in success and failure</td></tr><tr><td>Bhagavad Gita 2.50</td><td>Yogah karmasu kaushalam</td><td>Skill in action</td></tr><tr><td>Bhagavad Gita 6.23</td><td>Duhkha-samyoga-viyogam yoga-samjnitam</td><td>Disconnection from union with pain</td></tr><tr><td>Yoga Sutra 1.2</td><td>Yogash citta-vritti-nirodhah</td><td>Stilling the fluctuations of the mind</td></tr></table></div><p><span class="src cls">Meaning notes</span> <span class="src add">Sanskrit wording added by me from the standard verses; check spelling against your text</span></p><h3 class="sub"><span class="n">2B</span>Ten aims of yoga</h3><div class="blk know"><span class="lbl">From your notes</span><ul class="plain"><li>Body health and physical ability</li><li>Therapy for psychosomatic and lifestyle diseases and for mental stress</li><li>Yogic food and vegetarianism</li><li>Immunity</li><li>Moral and ethical values</li><li>Support for medical treatment</li><li>Personality development (physical, mental, emotional, social, spiritual)</li><li>Simple living, high thinking</li><li>Integration of thoughts, words and deeds</li><li>Ultimate aim: Self-realisation, Atman and Brahman seen as one</li></ul></div><div class="blk mem"><span class="lbl">Memory aid</span><p>Body, therapy, diet, immunity, ethics, medicine support, personality, simple living, integration, Self-realisation. <span class="src add">made-up aid</span></p></div><h3 class="sub"><span class="n">2C</span>Five periods of yoga history</h3><div class="table-wrap"><table><tr><th>Period</th><th>Approximate date</th><th>Evidence</th></tr><tr><td>1. Pre-Vedic</td><td>Shamanism ~25,000 BCE; Indus Valley ~3300 BCE</td><td>Pashupati seal, seated figures</td></tr><tr><td>2. Pre-Classical (Vedic)</td><td>~1750 BCE to ~500 BCE</td><td>Vedas, Upanishads, Jainism, Buddhism, Tantra</td></tr><tr><td>3. Classical</td><td>~500 BCE</td><td>Yoga Sutra of Patanjali</td></tr><tr><td>4. Post-Classical</td><td>From 10 CE</td><td>Nath, Hatha and Tantric texts</td></tr><tr><td>5. Modern</td><td>From ~1800 CE</td><td>Teachers from Vivekananda onwards</td></tr></table></div><p><span class="src cls">History notes</span> Dates are traditional; scholars differ.</p><div class="recall-hint">Flip to test yourself</div><div class="recall-strip"><div class="recall-card"><div class="q">Root of the word yoga?</div><div class="a">yuj: to unite, contemplate, control</div></div><div class="recall-card"><div class="q">Adi Guru?</div><div class="a">Shiva (Pashupati seal)</div></div><div class="recall-card"><div class="q">First text to use the word yoga?</div><div class="a">Katha Upanishad</div></div><div class="recall-card"><div class="q">International Day of Yoga?</div><div class="a">21 June, first in 2015</div></div></div></section><section class="section" id="sec-vedas"><div class="sec-head"><div class="kicker">03 &middot; Unit 1</div><h2>Vedas, Upanishads and Purushartha Chatushtaya</h2><p class="dek">The scripture base of yoga and the four aims of life.</p></div><div class="table-wrap"><table><tr><th>Veda</th><th>Content</th></tr><tr><td>Rigveda</td><td>Chanting and mantras</td></tr><tr><td>Yajurveda</td><td>Yajnas and rituals (Shukla and Krishna)</td></tr><tr><td>Samaveda</td><td>Songs</td></tr><tr><td>Atharvaveda</td><td>Daily life, healing, spells</td></tr></table></div><div class="blk know"><span class="lbl">Know this</span><ul class="plain"><li>Four parts of each Veda: <b>Samhita, Brahmana, Aranyaka, Upanishad</b>. Samhita + Brahmana + Aranyaka = karma kanda; Upanishads = jnana kanda. <span class="src cls">class</span></li><li>Upanishad: upa (near) + ni + shad (sit): sitting near the teacher. 108 Upanishads, 10 principal. <span class="src cls">class</span></li><li>The ten: Isha, Kena, Katha, Prashna, Mundaka, Mandukya, Taittiriya, Aitareya, Chandogya, Brihadaranyaka. <span class="src cls">class</span></li><li>20 Yoga Upanishads (hatha, mantra, laya, raja): Yoga Kundalini, Yogatattva, Yogashikha, Yogachudamani, Tejobindu and others. <span class="src cls">History notes</span></li><li>The Vedas are Shruti (heard) and traditionally authorless (apaurusheya). <span class="src gen">general</span></li></ul></div><h3 class="sub"><span class="n">3A</span>Purushartha chatushtaya and ashramas</h3><div class="blk know"><span class="lbl">Four aims of life</span><p>Dharma (right living), artha (wealth), kama (desire, enjoyment), moksha (liberation). <span class="src cls">class</span></p></div><div class="table-wrap"><table><tr><th>Ashrama</th><th>Age (class note)</th><th>Where the Veda speaks of it</th></tr><tr><td>Brahmacharya (student)</td><td>up to 24</td><td>Samhita</td></tr><tr><td>Grihastha (householder)</td><td>24-48</td><td>Brahmana</td></tr><tr><td>Vanaprastha (retired)</td><td>48-72</td><td>Aranyaka</td></tr><tr><td>Sannyasa</td><td>from 72</td><td>Upanishads</td></tr></table></div><p><span class="src cls">class</span> Age bands are from your class note; many books give 25-year bands, so use your teacher&rsquo;s numbers.</p><div class="blk know"><span class="lbl">Links</span><ul class="plain"><li>Moksha is the final aim; the first three are pursued within the world. <span class="src gen">general</span></li><li>Charvaka accepts only artha and kama. <span class="src cls">BJC notes</span></li></ul></div><div class="recall-hint">Flip to test yourself</div><div class="recall-strip"><div class="recall-card"><div class="q">Four parts of a Veda?</div><div class="a">Samhita, Brahmana, Aranyaka, Upanishad</div></div><div class="recall-card"><div class="q">Four purusharthas?</div><div class="a">Dharma, artha, kama, moksha</div></div><div class="recall-card"><div class="q">Four ashramas?</div><div class="a">Brahmacharya, grihastha, vanaprastha, sannyasa</div></div></div></section><section class="section" id="sec-epics"><div class="sec-head"><div class="kicker">04 &middot; Unit 1</div><h2>Yoga in the Ramayana and Mahabharata</h2><p class="dek">Aranya Kanda, the Rama Gita, the Gita and Shanti Parva.</p></div><h3 class="sub"><span class="n">4A</span>Ramayana: Aranya Kanda</h3><div class="blk know"><span class="lbl">Facts</span><ul class="plain"><li>Seven kandas; 75 sargas in Aranya Kanda. Aranya (forest) = the setting of the Aranyakas. <span class="src cls">Aranya Kanda notes</span></li><li>Source of the Rama Gita: Adhyatma Ramayana. <span class="src cls">Aranya Kanda notes</span></li></ul></div><div class="table-wrap"><table><tr><th>Episode (sargas)</th><th>Yogic meaning</th></tr><tr><td>Viradha (2-4)</td><td>Release from the demon body is moksha through grace</td></tr><tr><td>Sharabhanga (5)</td><td>Willed, conscious exit (utkranti)</td></tr><tr><td>The sages (6-8)</td><td>Dharma-samrakshana: pravritti and nivritti support each other</td></tr><tr><td>Agastya&rsquo;s ashrama (11-13)</td><td>Tapas, mitahara, indriya-nigraha; karma yoga needs jnana</td></tr><tr><td>Panchavati, Jatayu (13-14)</td><td>Selfless duty: karma yoga and devotion</td></tr></table></div><h3 class="sub"><span class="n">4B</span>Rama Gita and Bhagavad Gita</h3><div class="table-wrap"><table><tr><th>Point</th><th>Rama Gita</th><th>Bhagavad Gita</th></tr><tr><td>Speaker, listener</td><td>Rama to Lakshmana</td><td>Krishna to Arjuna</td></tr><tr><td>Setting</td><td>Forest exile or palace</td><td>Kurukshetra</td></tr><tr><td>Yogas</td><td>Karma, Jnana, Bhakti</td><td>Same, plus fuller Dhyana Yoga</td></tr><tr><td>Status</td><td>Later, within Adhyatma Ramayana</td><td>Independent classic in the Mahabharata</td></tr></table></div><h3 class="sub"><span class="n">4C</span>Mahabharata: Bhishma Parva and Shanti Parva</h3><div class="blk know"><span class="lbl">Facts</span><ul class="plain"><li>The Gita is in Bhishma Parva (Book 6), chapters 23-40; 18 chapters. <span class="src cls">Mahabharata notes</span></li><li>Gita chapters to know: 2 Sankhya Yoga (most important), 3 Karma Yoga, 4 Jnana Karma Sanyasa, 5 Karma Sanyasa, 6 Dhyana, 12 Bhakti, 13 Kshetra-Kshetrajna. <span class="src cls">Mahabharata notes</span></li><li>Shanti Parva is Book 12, the longest. Three sub-parvas: Rajadharma, Apaddharma, Mokshadharma. <span class="src cls">Mahabharata notes</span></li><li>Bhishma&rsquo;s boon from Shantanu: iccha-mrityu (death at will). <span class="src cls">Mahabharata notes</span></li><li>Mokshadharma teaches shila as the foundation: yama-type and niyama-type virtues practised universally. <span class="src cls">Mahabharata notes</span></li></ul></div><div class="recall-hint">Flip to test yourself</div><div class="recall-strip"><div class="recall-card"><div class="q">In which Parva is the Gita?</div><div class="a">Bhishma Parva (Book 6), chapters 23-40</div></div><div class="recall-card"><div class="q">Three sub-parvas of Shanti Parva?</div><div class="a">Rajadharma, Apaddharma, Mokshadharma</div></div><div class="recall-card"><div class="q">Source of the Rama Gita?</div><div class="a">Adhyatma Ramayana</div></div><div class="recall-card"><div class="q">Which Gita chapter is Sankhya Yoga?</div><div class="a">Chapter 2</div></div></div></section><section class="section" id="sec-yajna"><div class="sec-head"><div class="kicker">05 &middot; Unit 1</div><h2>Yajnavalkya Smriti and Yoga Yajnavalkya</h2><p class="dek">The Smriti and the yoga treatise attached to the sage&rsquo;s name.</p></div><div class="table-wrap"><table><tr><th>Item</th><th>Facts</th></tr><tr><td>Smriti date</td><td>Gupta period, about 3rd-5th century CE</td></tr><tr><td>Three kandas</td><td>Achara, Vyavahara, Prayashchitta</td></tr><tr><td>Commentary</td><td>Mitakshara of Vijnaneshvara</td></tr><tr><td>Yoga Yajnavalkya addressed to</td><td>Gargi (in some recensions Maitreyi)</td></tr><tr><td>Yoga Yajnavalkya 1.44</td><td>Yoga = union of jivatman and paramatman</td></tr></table></div><h3 class="sub"><span class="n">5A</span>What the Yoga Yajnavalkya teaches</h3><div class="table-wrap"><table><tr><th>Topic</th><th>Teaching</th></tr><tr><td>Kundalini</td><td>Coiled latent energy; awakening is a natural extension of pranayama and nadi-shodhana</td></tr><tr><td>Pranayama</td><td>About a hundred verses; puraka, kumbhaka, rechaka; ujjayi, bhastrika, alternate nostril</td></tr><tr><td>Pratyahara</td><td>Withdrawal of senses; five forms; 18 marma points</td></tr><tr><td>Dharana</td><td>Trataka, japa, visualisation; five chakras with seed syllables lam, vam, ram, yam, ham</td></tr><tr><td>Dhyana</td><td>Saguna (symbol) and nirguna (oneness of jivatman and paramatman)</td></tr></table></div><h3 class="sub"><span class="n">5B</span>Compared with Patanjali</h3><div class="table-wrap"><table><tr><th>Point</th><th>Patanjali</th><th>Yoga Yajnavalkya</th></tr><tr><td>Yamas and niyamas</td><td>Five each</td><td>Ten each in places</td></tr><tr><td>Kundalini</td><td>Not mentioned</td><td>Developed doctrine</td></tr><tr><td>Pranayama</td><td>Defined briefly</td><td>About a hundred verses</td></tr><tr><td>Role</td><td>Classical system</td><td>Bridge to Hatha Yoga</td></tr></table></div><p><span class="src cls">Yajnavalkya notes</span></p></section><section class="section" id="sec-darshanas"><div class="sec-head"><div class="kicker">06 &middot; Unit 1</div><h2>Shad-Darshanas on Four Areas</h2><p class="dek">Epistemology, metaphysics, ethics and liberation, side by side.</p></div><div class="table-wrap"><table><tr><th>Darshana</th><th>Epistemology</th><th>Metaphysics</th><th>Ethics</th><th>Liberation</th></tr><tr><td>Samkhya</td><td>Pratyaksha, anumana, shabda</td><td>Purusha and Prakriti; 25 tattvas</td><td>Duhkha-traya (problem), viveka-jnana (means)</td><td>Kaivalya by discrimination</td></tr><tr><td>Yoga</td><td>Pratyaksha, anumana, agama (YS 1.7)</td><td>Samkhya base plus Ishvara</td><td>Yama, niyama</td><td>Kaivalya; citta-vritti-nirodha</td></tr><tr><td>Vedanta</td><td>Six pramanas (Advaita); Shruti key</td><td>Brahman, Atman, avidya</td><td>Sadhana chatushtaya</td><td>Moksha by Brahma-jnana</td></tr><tr><td>Nyaya</td><td>Four pramanas <span class="src gen">general</span></td><td>Realism; padarthas <span class="src gen">general</span></td><td>Not in your notes</td><td>Freedom by right knowledge <span class="src gen">general</span></td></tr><tr><td>Vaisheshika</td><td>Perception and inference <span class="src gen">general</span></td><td>Atomism; seven padarthas <span class="src gen">general</span></td><td>Not in your notes</td><td>Knowledge of categories <span class="src gen">general</span></td></tr><tr><td>Mimamsa</td><td>Six pramanas; Veda authoritative <span class="src gen">general</span></td><td>Eternal Veda; dharma as ritual duty <span class="src gen">general</span></td><td>Dharma through Vedic action <span class="src gen">general</span></td><td>Svarga, later moksha <span class="src gen">general</span></td></tr></table></div><h3 class="sub"><span class="n">6A</span>Key contrasts</h3><div class="table-wrap"><table><tr><th>Pair</th><th>Contrast</th></tr><tr><td>Samkhya vs Yoga</td><td>Both dualist; Yoga adds Ishvara and a practical method</td></tr><tr><td>Yoga vs Advaita</td><td>Plural purushas vs one Brahman; kaivalya vs moksha</td></tr><tr><td>Samkhya vs Vedanta</td><td>Two realities vs non-dual Brahman</td></tr></table></div><h3 class="sub"><span class="n">6B</span>Samkhya in one table</h3><div class="table-wrap"><table><tr><th>Item</th><th>Fact</th></tr><tr><td>Founder</td><td>Kapila</td></tr><tr><td>Texts</td><td>Samkhya Sutra, Tattva Samasa, Samkhya Karika</td></tr><tr><td>Starting point</td><td>Duhkha-traya: adhyatmika, adhibhautika, adhidaivika</td></tr><tr><td>Gunas</td><td>Sattva, rajas, tamas</td></tr><tr><td>Tattvas</td><td>25: Prakriti, mahat, ahamkara, manas, 5+5+5+5, Purusha</td></tr><tr><td>Causation</td><td>Satkaryavada (effect pre-exists in cause)</td></tr><tr><td>Analogy</td><td>Dancer (Prakriti) and spectator (Purusha)</td></tr></table></div><div class="blk exam"><span class="lbl">Remember</span><ul class="plain"><li>Mind, intellect and ego belong to Prakriti, not Purusha. <span class="src cls">Samkhya notes</span></li><li>Yoga Sutra: about 195 sutras in four padas: Samadhi, Sadhana, Vibhuti, Kaivalya. <span class="src cls">Darshana notes</span></li><li>Mahavrata: the yamas made universal, not limited by birth, place, time or circumstance. <span class="src cls">Darshana notes</span></li><li>Vedanta: Brahman real, world mithya, jiva is Brahman. Prasthanatraya: Upanishads, Brahma Sutras, Gita. Mahavakyas: Prajnanam Brahma, Aham Brahmasmi, Tat tvam asi, Ayam Atma Brahma. <span class="src cls">Vedanta notes</span></li><li>Five koshas: annamaya, pranamaya, manomaya, vijnanamaya, anandamaya. Turiya: the fourth state. <span class="src cls">Vedanta notes</span></li></ul></div><div class="blk conf"><span class="lbl">Confirm with your teacher</span><p>Nyaya, Vaisheshika and Mimamsa rows are general knowledge (<span class="src gen">general</span>); your notes have no dedicated pages for them.</p></div></section><section class="section" id="sec-nastika"><div class="sec-head"><div class="kicker">07 &middot; Unit 1</div><h2>Buddha, Jaina and Charvaka</h2><p class="dek">The three nastika schools: rejecting Vedic authority, differing on soul, karma and God.</p></div><div class="blk know"><span class="lbl">Terms</span><p>Buddhist terms are given in Sanskrit with the Pali form in brackets on first mention: <i>arya satya</i> (ariya sacca), <i>ashtangika marga</i> (atthangika magga), <i>nirvana</i> (nibbana), <i>duhkha</i> (dukkha), <i>anitya</i> (anicca), <i>anatman</i> (anatta). <span class="src add">added in chat</span></p></div><div class="table-wrap"><table><tr><th>Feature</th><th>Buddhism</th><th>Jainism</th><th>Charvaka</th></tr><tr><td>Vedic authority</td><td>Rejected</td><td>Rejected</td><td>Rejected</td></tr><tr><td>God</td><td>No creator God</td><td>No creator God</td><td>No God</td></tr><tr><td>Soul</td><td>No permanent self (anatman)</td><td>Many eternal souls (jiva)</td><td>No soul apart from the body</td></tr><tr><td>Karma and rebirth</td><td>Accepted (no permanent self)</td><td>Accepted (karma as subtle matter)</td><td>Rejected</td></tr><tr><td>Means of knowledge</td><td>Perception, inference (later logicians)</td><td>Pratyaksha and paroksha; syadvada</td><td>Perception only</td></tr><tr><td>Reality</td><td>Impermanent, interdependent</td><td>Plural, real substances; many-sided</td><td>Four elements only</td></tr><tr><td>Goal</td><td>Nirvana</td><td>Moksha (kaivalya)</td><td>Worldly pleasure</td></tr><tr><td>Path</td><td>Eightfold path</td><td>Triratna; five great vows</td><td>None; enjoy life</td></tr><tr><td>Source</td><td>Gautama Buddha; Tripitaka</td><td>Mahavira; Agamas</td><td>Brihaspati (traditional); known from opponents</td></tr></table></div><h3 class="sub"><span class="n">7A</span>Buddhism</h3><div class="table-wrap"><table><tr><th>Noble truth</th><th>Meaning</th></tr><tr><td>1. Duhkha</td><td>Life involves suffering and unsatisfactoriness</td></tr><tr><td>2. Samudaya</td><td>Cause: craving (trishna) rooted in ignorance (avidya)</td></tr><tr><td>3. Nirodha</td><td>Cessation: nirvana, the end of craving</td></tr><tr><td>4. Marga</td><td>The path: Ashtangika marga</td></tr></table></div><div class="blk know"><span class="lbl">Facts</span><ul class="plain"><li>Eightfold path = prajna (wisdom: right view, right intention) + shila (conduct: right speech, action, livelihood) + samadhi (concentration: right effort, mindfulness, concentration). The factors are interdependent, not a ladder. <span class="src cls">BJC notes</span> <span class="src add">the 2 + 3 + 3 grouping and the spelling are from our chat; check the count against your notes</span></li><li>Three marks: anitya, duhkha, anatman. Five skandhas. Dependent origination (pratitya-samutpada). <span class="src cls">BJC notes</span></li><li>Tripitaka: Vinaya, Sutra, Abhidharma. Three jewels: Buddha, Dharma, Sangha. Schools: Theravada, Mahayana, Vajrayana. <span class="src cls">BJC notes</span></li><li>Nirvana: extinguishing greed, hatred and delusion, ending rebirth. <span class="src cls">BJC notes</span></li></ul></div><div class="blk mem"><span class="lbl">Memory aid</span><p><b>VISA, Let Every Mind Calm</b>: View, Intention, Speech, Action, Livelihood, Effort, Mindfulness, Concentration. <span class="src add">made-up aid</span></p></div><h3 class="sub"><span class="n">7B</span>Jainism</h3><div class="blk know"><span class="lbl">Facts</span><ul class="plain"><li>Mahavira is the 24th Tirthankara. Five mahavratas: ahimsa, satya, asteya, brahmacharya, aparigraha. <span class="src cls">BJC notes</span></li><li>Seven tattvas; triratna (three jewels): samyag-darshana, samyag-jnana, samyak-charitra. <span class="src cls">BJC notes</span> <span class="src add">the names of the seven tattvas and the three jewels are from our chat</span></li><li>Epistemology: five kinds of knowledge; anekantavada (many-sided reality), syadvada, nayavada. <span class="src cls">BJC notes</span></li><li>Karma is subtle matter that sticks to the soul; samvara stops new karma, nirjara sheds old karma. <span class="src add">added in chat</span></li><li>Sects: Svetambara and Digambara. <span class="src add">added in chat</span></li></ul></div><h3 class="sub"><span class="n">7C</span>Charvaka</h3><div class="blk know"><span class="lbl">Facts</span><ul class="plain"><li>Also called Lokayata. Only perception is valid; four elements (earth, water, fire, air). <span class="src cls">BJC notes</span></li><li>Consciousness arises from the combination of elements, like the intoxicating power from fermenting ingredients (kinvadibhyo madashaktivat). <span class="src add">added in chat</span></li><li>No soul, karma, rebirth or liberation beyond death; pleasure is the goal. <span class="src cls">BJC notes</span></li><li>Known mainly through opponents; Brihaspati Sutra is lost. <span class="src cls">BJC notes</span></li></ul></div><h3 class="sub"><span class="n">7D</span>Four-step medical model across schools <span class="src add">added in chat</span></h3><div class="table-wrap"><table><tr><th>Step</th><th>Buddhism</th><th>Jainism</th><th>Charvaka</th></tr><tr><td>Disease</td><td>Duhkha</td><td>Bondage (bandha)</td><td>Ordinary pain only</td></tr><tr><td>Cause</td><td>Craving, rooted in ignorance</td><td>Karma influx (asrava)</td><td>Natural, no deeper cause</td></tr><tr><td>Health</td><td>Nirvana</td><td>Moksha</td><td>A pleasant life</td></tr><tr><td>Medicine</td><td>Eightfold path</td><td>Samvara and nirjara by the three jewels</td><td>Worldly means</td></tr></table></div><p><span class="src add">added in chat</span> This is our own study device, not your teacher&rsquo;s format. Use it to connect the schools, and use the six-part answer format in the exam.</p><div class="recall-hint">Flip to test yourself</div><div class="recall-strip"><div class="recall-card"><div class="q">What does nastika mean here?</div><div class="a">Rejecting Vedic authority, not simply atheist</div></div><div class="recall-card"><div class="q">Three marks of existence?</div><div class="a">Anitya, duhkha, anatman</div></div><div class="recall-card"><div class="q">Jain mahavratas?</div><div class="a">Ahimsa, satya, asteya, brahmacharya, aparigraha</div></div><div class="recall-card"><div class="q">Which school accepts only perception?</div><div class="a">Charvaka</div></div></div></section><section class="section" id="sec-paths"><div class="sec-head"><div class="kicker">08 &middot; Unit 2</div><h2>Eight Yoga Paths Compared</h2><p class="dek">One row per path in your teacher&rsquo;s six parts.</p></div><div class="table-wrap"><table><tr><th>Path</th><th>Meaning</th><th>Background</th><th>Structure</th><th>Method</th><th>Epistemology</th><th>Metaphysics</th></tr><tr><td>Raja</td><td>Citta-vritti-nirodha (YS 1.2)</td><td>Patanjali; Yoga Darshana</td><td>8 limbs; 5 vrittis; 5 kleshas</td><td>Ashtanga yoga; abhyasa-vairagya</td><td>Pratyaksha, anumana, agama</td><td>Purusha, Prakriti, Ishvara; kaivalya</td></tr><tr><td>Jnana</td><td>Path of knowledge: Who am I?</td><td>Upanishads, Gita, Vedanta</td><td>Viveka, vairagya, shat-sampatti, mumukshutva</td><td>Shravana, manana, nididhyasana; neti neti</td><td>Pratyaksha, anumana, shabda; Shruti for Brahman</td><td>Atman = Brahman; avidya; moksha</td></tr><tr><td>Karma</td><td>Duty without attachment to fruits</td><td>Vedic roots; Bhagavad Gita</td><td>Dharma, nishkama karma, samatva; 3 karma types</td><td>Gita 2.47, 2.48, 2.50, 3.9; yajna; arpita and prasada buddhi</td><td>Ethical-practical; purifies the mind</td><td>Atman, Prakriti, Ishvara; attachment binds</td></tr><tr><td>Bhakti</td><td>Supreme love of God</td><td>Narada Bhakti Sutra; saints</td><td>Mukhya and gauni; 11 forms</td><td>Loving service, hearing and singing, qualities of the bhakta</td><td>Derived (flagged)</td><td>Derived (flagged)</td></tr><tr><td>Hatha</td><td>Ha-tha: sun and moon</td><td>Nath yogis; Gorakshanath; HYP</td><td>10 techniques; nadis</td><td>Shatkarma to samadhi</td><td>Derived (flagged)</td><td>Derived (flagged)</td></tr><tr><td>Mantra</td><td>Sound that frees the mind</td><td>Vedas, Upanishads, Tantra</td><td>Types, japa, mala</td><td>Om, japa + artha-bhavana, nada</td><td>Shabda from the guru</td><td>Shabda, nada, Om, Shakti</td></tr><tr><td>Laya</td><td>Dissolution, absorption</td><td>Hatha, Nada, Tantra; not fixed</td><td>Concentration to laya to samadhi</td><td>Nada, mantra, breath, meditation, kundalini</td><td>Contemplative; experience</td><td>Citta, prana, nada, kundalini</td></tr><tr><td>Kundalini</td><td>Awakening dormant energy</td><td>Goraksha Shataka to Sat-Chakra-Nirupana</td><td>Nadis, 7 chakras, 3 granthis</td><td>Mulabandha, kumbhakas, bandhas, shaktipat</td><td>Embodied verification under a guru</td><td>Shakti and Shiva</td></tr></table></div><p><span class="src cls">Comparison page</span></p><h3 class="sub"><span class="n">8A</span>Which path does what?</h3><div class="table-wrap"><table><tr><th>Question</th><th>Answer</th></tr><tr><td>Closest to Samkhya?</td><td>Raja (Purusha-Prakriti base)</td></tr><tr><td>Stresses shabda?</td><td>Jnana (Shruti) and Mantra (guru)</td></tr><tr><td>Needs a guru most?</td><td>Kundalini (shaktipat)</td></tr><tr><td>Prepares for Raja?</td><td>Hatha (HYP: kevalam raja-yogaya hatha-vidya upadishyate)</td></tr><tr><td>Purifies the mind?</td><td>Karma (chitta-shuddhi)</td></tr><tr><td>Bhakti and Mantra overlap?</td><td>Same mantra, different attitude</td></tr></table></div><h3 class="sub"><span class="n">8B</span>The same disease, different cause <span class="src add">added in chat</span></h3><div class="table-wrap"><table><tr><th>Path</th><th>Cause of suffering</th><th>Health</th><th>Medicine</th></tr><tr><td>Karma</td><td>Attachment to fruits; doership</td><td>Purified, even mind</td><td>Nishkama karma offered to Ishvara</td></tr><tr><td>Jnana</td><td>Avidya acting as adhyasa (superimposition)</td><td>Direct knowledge of the Self</td><td>Shravana, manana, nididhyasana</td></tr><tr><td>Bhakti</td><td>Wrong relationship: ego and mine</td><td>Prema (supreme love)</td><td>Nine forms and the means of Narada</td></tr></table></div><p><span class="src add">added in chat</span> In every path the disease is suffering; only the cause, and so the cure, changes. Raja, Hatha, Mantra, Laya and Kundalini are not covered by this device yet.</p></section><section class="section" id="sec-facts"><div class="sec-head"><div class="kicker">09 &middot; Unit 2</div><h2>Key Facts for Each Path</h2><p class="dek">The recall items from each path page.</p></div><h3 class="sub"><span class="n">9A</span>Raja Yoga</h3><div class="table-wrap"><table><tr><th>Item</th><th>Fact</th></tr><tr><td>Definition</td><td>Yogash citta-vritti-nirodhah (YS 1.2)</td></tr><tr><td>Four padas</td><td>Samadhi, Sadhana, Vibhuti, Kaivalya</td></tr><tr><td>Five vrittis</td><td>Pramana, viparyaya, vikalpa, nidra, smriti</td></tr><tr><td>Five kleshas</td><td>Avidya, asmita, raga, dvesha, abhinivesha</td></tr><tr><td>Pramanas</td><td>Pratyaksha, anumana, agama (YS 1.7)</td></tr><tr><td>Kriya yoga</td><td>Tapas, svadhyaya, Ishvara-pranidhana (YS 2.1)</td></tr><tr><td>Eight limbs</td><td>Yama, niyama, asana, pranayama, pratyahara, dharana, dhyana, samadhi (YS 2.29)</td></tr><tr><td>Samyama</td><td>Dharana, dhyana, samadhi on one object (YS 3.4)</td></tr><tr><td>Asana</td><td>Sthira-sukham asanam (YS 2.46)</td></tr><tr><td>Karma types (YS 4.7)</td><td>Krishna, shukla, shukla-krishna, ashukla-akrishna</td></tr><tr><td>Ishvara</td><td>Purusha-vishesha, untouched by klesha and karma (YS 1.24)</td></tr><tr><td>Kaivalya</td><td>Complete freedom of Purusha from Prakriti</td></tr></table></div><p><span class="src cls">Raja notes</span></p><h3 class="sub"><span class="n">9B</span>Jnana Yoga</h3><div class="blk know"><span class="lbl">Facts</span><ul class="plain"><li>Sadhana chatushtaya: viveka (discrimination), vairagya (dispassion), shat-sampatti, mumukshutva (intense desire for liberation). <span class="src cls">Jnana notes</span></li><li>Shat-sampatti: shama, dama, uparati, titiksha, shraddha, samadhana. <span class="src cls">Jnana notes</span></li><li>Method: shravana, manana, nididhyasana; neti neti. <span class="src cls">Jnana notes</span></li><li>Mahavakyas: Prajnanam Brahma, Aham Brahmasmi, Tat tvam asi, Ayam Atma Brahma. <span class="src cls">Vedanta notes</span></li><li>Pramanas: your Jnana notes list three; your Vedanta notes list six for Advaita. Use your teacher&rsquo;s count. <span class="src cls">Jnana notes</span></li></ul></div><h3 class="sub"><span class="n">9C</span>Karma Yoga</h3><div class="blk know"><span class="lbl">Facts</span><ul class="plain"><li>Duty without attachment to fruits, offered to the Divine, with equanimity. <span class="src cls">Karma notes</span></li><li>Key verses: Gita 2.47, 2.48 (samatvam yoga ucyate), 2.50 (yogah karmasu kaushalam), 3.9 (yajna). <span class="src cls">Karma notes</span></li><li>Svadharma: one&rsquo;s own duty. Samatva: equanimity in success and failure. <span class="src cls">Karma notes</span></li><li>Sanchita, prarabdha, agami (general karma yoga) versus the four karma types of YS 4.7: use the one the question asks for. <span class="src cls">Karma notes</span></li></ul></div><h3 class="sub"><span class="n">9D</span>Bhakti Yoga</h3><div class="blk know"><span class="lbl">Facts</span><ul class="plain"><li>Narada is the Devarshi; Narada Bhakti Sutra has 84 sutras in 5 chapters (your notes are OCR scans, so confirm). <span class="src cls">Bhakti notes</span></li><li>Eleven forms (Narada): guna-mahatmya, rupa, puja, smarana, dasya, sakhya, vatsalya, kanta, atma-nivedana, tanmayata, parama-viraha. <span class="src add">added in chat</span></li><li>Nine forms (Prahlada, Bhagavata 7.5.23-24): shravana, kirtana, smarana, pada-sevana, arcana, vandana, dasya, sakhya, atma-nivedana. <span class="src add">added in chat</span></li><li>Your notes list the eleven and the nine separately: learn both with their source. <span class="src cls">Bhakti notes</span></li><li>Surdas wrote Sur Sagar. <span class="src cls">Bhakti notes</span></li></ul></div><div class="blk mem"><span class="lbl">Memory aid for the eleven</span><p><i>Good Roads Pass Silent Dark Streams, Very Kindly; All Travellers Vanish</i> (G R P S, D S V K, A T V). <span class="src add">made-up aid</span></p></div><h3 class="sub"><span class="n">9E</span>Hatha, Mantra, Laya, Kundalini</h3><div class="table-wrap"><table><tr><th>Path</th><th>Facts</th></tr><tr><td>Hatha</td><td>Hatha Yoga Pradipika by Svatmarama; key verse kevalam raja-yogaya hatha-vidya upadishyate; ha = sun (pingala), tha = moon (ida); nadis ida, pingala, sushumna</td></tr><tr><td>Mantra</td><td>Mantra = man (mind) + tra (protect or free); japa = repetition; bija mantras Om, Hrim, Shrim, Krim; key verse tajjapas tad-artha-bhavanam (YS 1.28)</td></tr><tr><td>Laya</td><td>Laya = dissolution or absorption; sources HYP, Gheranda Samhita (also Shiva Samhita, Yogatattva Upanishad); nada = subtle inner sound; laya is not samadhi</td></tr><tr><td>Kundalini</td><td>Earliest datable text Goraksha Shataka (11th-12th century); nadis, 7 chakras, 3 granthis; four kumbhakas: suryabheda, ujjayi, shitali, bhastrika; shaktipat; Sat-Chakra-Nirupana</td></tr></table></div><p><span class="src cls">Path notes</span> The seven chakra names are general knowledge, not in your assignment.</p></section><section class="section" id="sec-flags"><div class="sec-head"><div class="kicker">10 &middot; Checks</div><h2>Flags to Confirm</h2><p class="dek">What to check before the exam.</p></div><div class="blk conf"><span class="lbl">From your notes pages</span><ul class="plain"><li>Dates in the history, Buddha and Mahavira notes are traditional and approximate.</li><li>The Bhakti and Hatha notes are OCR scans or short; confirm sutra counts and Sanskrit.</li><li>Nyaya, Vaisheshika and Mimamsa rows are general knowledge.</li><li>Jnana pramana count: three (Jnana notes) or six (Vedanta notes).</li></ul></div><div class="blk conf"><span class="lbl">Added in chat, not in your notes</span><ul class="plain"><li>The four-step medical model (disease, cause, health, medicine) across the paths and schools.</li><li>Sanskrit forms for Buddhist terms with the Pali in brackets.</li><li>Jain karma-as-matter details, samvara and nirjara, Svetambara and Digambara.</li><li>The Charvaka fermentation analogy.</li><li>The Narada and Prahlada lists and the three mnemonics (marked made-up).</li><li>Confirm each with your teacher or textbook before writing it in an exam answer.</li></ul></div><p><span class="src add">added in chat</span></p></section></main>
+</div>
+
+<script>
+(function(){
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.section'));
+  var navItems = Array.prototype.slice.call(document.querySelectorAll('.nav-item'));
+  var sidebar = document.getElementById('sidebar');
+  var scrim = document.getElementById('scrim');
+  var menuBtn = document.getElementById('menuBtn');
+  var searchEl = document.getElementById('search');
+
+  function setActive(id){
+    navItems.forEach(function(b){ b.classList.toggle('active', b.dataset.target === id); });
+  }
+  function closeSidebar(){ if (window.innerWidth <= 860){ sidebar.classList.remove('open'); scrim.classList.remove('show'); } }
+  function openSidebar(){ sidebar.classList.add('open'); scrim.classList.add('show'); }
+
+  navItems.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById('sec-' + btn.dataset.target);
+      if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      try { history.replaceState(null, '', '#' + btn.dataset.target); } catch(e){}
+      setActive(btn.dataset.target);
+      closeSidebar();
+    });
+  });
+  menuBtn.addEventListener('click', openSidebar);
+  scrim.addEventListener('click', closeSidebar);
+
+  searchEl.addEventListener('input', function(){
+    var q = searchEl.value.trim().toLowerCase();
+    navItems.forEach(function(btn){
+      btn.hidden = q.length > 0 && btn.textContent.toLowerCase().indexOf(q) === -1;
+    });
+  });
+
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) setActive(e.target.id.replace('sec-','')); });
+    }, {rootMargin:'-20% 0px -70% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('.recall-card')).forEach(function(card){
+    card.addEventListener('click', function(){ card.classList.toggle('flipped'); });
+  });
+
+  var hash = (location.hash || '').replace('#','');
+  if (hash && document.getElementById('sec-' + hash)){
+    document.getElementById('sec-' + hash).scrollIntoView();
+    setActive(hash);
+  } else { setActive('overview'); }
+
+  var opened = [];
+  window.addEventListener('beforeprint', function(){
+    Array.prototype.slice.call(document.querySelectorAll('details.deeper')).forEach(function(d){ if (!d.open){ d.open = true; opened.push(d); } });
+  });
+  window.addEventListener('afterprint', function(){ opened.forEach(function(d){ d.open = false; }); opened = []; });
+})();
+</script>
