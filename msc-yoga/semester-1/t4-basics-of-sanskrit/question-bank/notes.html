@@ -1,0 +1,667 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T4 Question Bank for 2027</title>
+<style>
+  :root{
+    --bg:#f3f1ea; --surface:#ffffff; --surface-2:#ebe7db; --border:#d9d3c2;
+    --ink:#1e231f; --ink-soft:#4d5449; --muted:#7a8072;
+    --accent:#b1502e; --accent-soft:#f0dccd;
+    --teal:#2f6a5e; --teal-soft:#dde9e4;
+    --gold:#a9822c; --gold-soft:#f1e6c9;
+    --code-bg:#eae5d6;
+    --shadow: 0 1px 2px rgba(30,35,31,.06), 0 8px 24px -12px rgba(30,35,31,.18);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#181a16; --surface:#212420; --surface-2:#262924; --border:#3a3d35;
+      --ink:#ece8dd; --ink-soft:#c3c2b5; --muted:#8d9285;
+      --accent:#e0895f; --accent-soft:#3a2a20;
+      --teal:#7fbfae; --teal-soft:#213330;
+      --gold:#d9b862; --gold-soft:#3a3016;
+      --code-bg:#2a2c24;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#181a16; --surface:#212420; --surface-2:#262924; --border:#3a3d35;
+    --ink:#ece8dd; --ink-soft:#c3c2b5; --muted:#8d9285;
+    --accent:#e0895f; --accent-soft:#3a2a20;
+    --teal:#7fbfae; --teal-soft:#213330;
+    --gold:#d9b862; --gold-soft:#3a3016;
+    --code-bg:#2a2c24;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"IBM Plex Sans", -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,h4{ font-family:"Fraunces", Georgia, serif; font-weight:600; text-wrap:balance; margin:0 0 .4em; color:var(--ink); }
+  p{ line-height:1.62; margin:0 0 1em; color:var(--ink-soft); max-width:66ch; }
+  code, .mono{ font-family:"IBM Plex Mono", ui-monospace, monospace; }
+  a{ color:var(--accent); }
+  .app{ display:flex; min-height:100%; }
+  .sidebar{ width:280px; flex-shrink:0; background:var(--surface); border-right:1px solid var(--border); position:sticky; top:0; height:100vh; overflow-y:auto; padding:20px 14px 40px; }
+  .brand{ display:flex; flex-direction:column; gap:2px; padding:6px 10px 18px; border-bottom:1px solid var(--border); margin-bottom:14px; }
+  .back-link{ display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); text-decoration:none; padding:2px 10px 10px; }
+  .back-link:hover{ color:var(--accent); }
+  .brand .eyebrow{ font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--teal); font-weight:600; }
+  .brand h1{ font-size:20px; margin:2px 0 0; }
+  .search{ width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); font-size:13px; font-family:inherit; margin-bottom:14px; }
+  .search:focus{ outline:2px solid var(--accent); outline-offset:1px; }
+  .search::placeholder{ color:var(--muted); }
+  nav.tree{ display:flex; flex-direction:column; gap:2px; }
+  .tree button.nav-item{ all:unset; cursor:pointer; display:flex; align-items:baseline; gap:8px; padding:8px 10px; border-radius:7px; font-size:13.5px; color:var(--ink-soft); line-height:1.35; }
+  .tree button.nav-item .num{ font-family:"IBM Plex Mono", monospace; font-size:11px; color:var(--muted); min-width:16px; }
+  .tree button.nav-item:hover{ background:var(--surface-2); color:var(--ink); }
+  .tree button.nav-item.active{ background:var(--accent-soft); color:var(--accent); font-weight:600; }
+  .tree button.nav-item.active .num{ color:var(--accent); }
+  .tree .nav-item[hidden]{ display:none; }
+  .sidebar-footer{ margin-top:22px; padding-top:14px; border-top:1px solid var(--border); font-size:11.5px; color:var(--muted); line-height:1.5; }
+  main{ flex:1; min-width:0; padding:36px clamp(18px, 5vw, 64px) 100px; }
+  .section{ max-width:760px; margin:0 auto 88px; scroll-margin-top:24px; }
+  .section[hidden]{ display:none; }
+  .kicker{ display:inline-flex; align-items:center; gap:8px; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); font-weight:600; margin-bottom:10px; }
+  .section h2{ font-size:30px; margin-bottom:6px; }
+  .section .dek{ font-size:15px; color:var(--muted); margin-bottom:28px; max-width:60ch; }
+  .card{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px 22px; box-shadow:var(--shadow); margin-bottom:18px; }
+  .card h3{ font-size:16px; margin-bottom:10px; }
+  .card h3 .tag{ display:inline-block; font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:.04em; text-transform:uppercase; background:var(--teal-soft); color:var(--teal); padding:2px 7px; border-radius:5px; margin-right:9px; vertical-align:middle; position:relative; top:-1px; }
+  .dsf{ display:flex; flex-direction:column; gap:10px; }
+  .dsf .row{ display:grid; grid-template-columns:84px 1fr; gap:14px; align-items:start; }
+  .dsf .row .label{ font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--accent); padding-top:2px; }
+  .dsf .row p{ margin:0; font-size:14.5px; }
+  @media (max-width:480px){ .dsf .row{ grid-template-columns:1fr; gap:3px; } }
+  ul.notes{ margin:0 0 1em; padding-left:1.1em; color:var(--ink-soft); font-size:14.5px; line-height:1.6; }
+  ul.notes li{ margin-bottom:5px; }
+  ul.notes ul{ margin-top:5px; }
+  .mal{ color:var(--muted); font-style:italic; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:640px){ .grid2{ grid-template-columns:1fr; } }
+  .stat-strip{ display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 22px; }
+  .stat{ background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; min-width:120px; }
+  .stat .v{ font-family:"IBM Plex Mono", monospace; font-size:17px; font-weight:600; color:var(--ink); }
+  .stat .k{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  th,td{ text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th{ font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  td{ color:var(--ink-soft); }
+  .table-wrap{ overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--surface); box-shadow:var(--shadow); margin-bottom:18px; }
+  .table-wrap table{ margin:0; }
+  .table-wrap th, .table-wrap td{ padding:11px 14px; }
+  .flow{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0 22px; font-size:13.5px; font-family:"IBM Plex Mono", monospace; }
+  .flow .step{ background:var(--teal-soft); color:var(--teal); border-radius:7px; padding:6px 11px; font-weight:600; }
+  .flow .arrow{ color:var(--muted); }
+  figure{ margin:0 0 22px; }
+  figure img{ width:100%; border-radius:12px; border:1px solid var(--border); box-shadow:var(--shadow); display:block; }
+  figcaption{ font-size:12px; color:var(--muted); margin-top:8px; text-align:center; }
+  .figure-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0 0 22px; }
+  .figure-grid figure{ margin:0; }
+  @media (max-width:640px){ .figure-grid{ grid-template-columns:1fr; } }
+  .source-note{ font-size:12px; color:var(--muted); border-top:1px dashed var(--border); padding-top:12px; margin-top:6px; }
+  .layer-nav{ display:flex; gap:4px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:4px; margin-bottom:18px; }
+  .layer-nav button{ all:unset; cursor:pointer; flex:1; text-align:center; padding:9px 6px; border-radius:7px; font-size:12.5px; font-weight:600; color:var(--muted); }
+  .layer-nav button .n{ display:block; font-family:"IBM Plex Mono", monospace; font-size:9.5px; letter-spacing:.05em; text-transform:uppercase; font-weight:500; opacity:.75; margin-bottom:2px; }
+  .layer-nav button.active{ background:var(--surface); color:var(--accent); box-shadow:var(--shadow); }
+  .layer-panel[hidden]{ display:none; }
+  .layer-panel{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px 24px; box-shadow:var(--shadow); margin-bottom:18px; }
+  .layer-panel .story p{ font-size:14.5px; max-width:none; }
+  .layer-panel .story p b{ color:var(--ink); }
+  .analogy{ background:var(--teal-soft); border-radius:9px; padding:12px 15px; font-size:13.5px; color:var(--ink); margin:14px 0; }
+  .analogy b{ display:block; font-family:"IBM Plex Mono", monospace; font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:var(--teal); margin-bottom:4px; }
+  .marks-tag{ display:inline-block; font-family:"IBM Plex Mono", monospace; font-size:10px; text-transform:uppercase; letter-spacing:.04em; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:5px; margin-bottom:12px; }
+  .practice-link{ border-left:3px solid var(--gold); background:var(--gold-soft); border-radius:8px; padding:12px 15px; margin:12px 0; font-size:13.5px; }
+  .practice-link b{ display:block; font-family:"IBM Plex Mono", monospace; font-size:10px; text-transform:uppercase; letter-spacing:.04em; color:var(--gold); margin-bottom:4px; }
+  .recall-strip{ display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:10px; }
+  .recall-card{ background:var(--surface-2); border:1px solid var(--border); border-radius:9px; padding:11px 13px; cursor:pointer; user-select:none; }
+  .recall-card .q{ font-size:12.5px; color:var(--ink); font-weight:600; }
+  .recall-card .a{ font-size:12.5px; color:var(--accent); margin-top:6px; display:none; }
+  .recall-card.flipped .a{ display:block; }
+  .recall-card.flipped .q{ color:var(--muted); font-weight:500; }
+  .recall-hint{ font-size:11.5px; color:var(--muted); margin-bottom:10px; }
+  .mobile-bar{ display:none; position:sticky; top:0; z-index:20; background:var(--surface); border-bottom:1px solid var(--border); padding:12px 16px; padding-top: calc(12px + env(safe-area-inset-top, 0px)); align-items:center; gap:10px; }
+  .mobile-bar button{ all:unset; cursor:pointer; display:flex; flex-direction:column; gap:3px; padding:6px; }
+  .mobile-bar button span{ width:18px; height:2px; background:var(--ink); border-radius:2px; }
+  .mobile-bar .title{ font-family:"Fraunces", serif; font-weight:600; font-size:16px; }
+  @media (max-width: 860px){
+    .sidebar{ position:fixed; left:0; top:0; bottom:0; z-index:30; transform:translateX(-100%); transition:transform .22s ease; width:82vw; max-width:320px; box-shadow:0 0 0 100vmax rgba(0,0,0,0); }
+    .sidebar.open{ transform:translateX(0); box-shadow:0 0 40px rgba(0,0,0,.25); }
+    .mobile-bar{ display:flex; }
+    main{ padding-top:28px; }
+    .scrim{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:25; }
+    .scrim.show{ display:block; }
+  }
+<style>
+  html{ scroll-behavior:smooth; }
+  .tree button.nav-item.done{ }
+  .section{ max-width:900px; margin:0 auto 96px; }
+  .section > .dek{ max-width:64ch; }
+  .sec-head{ border-top:3px solid var(--accent); padding-top:18px; margin-bottom:22px; }
+  h3.sub{ font-size:19px; margin:34px 0 12px; color:var(--ink); }
+  h3.sub .n{ font-family:"IBM Plex Mono", monospace; font-size:11px; color:var(--accent); letter-spacing:.06em; margin-right:8px; }
+  .spread{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:22px; align-items:start; margin:0 0 24px; }
+  .spread.rev{ grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); }
+  .spread.wide{ grid-template-columns:1fr; }
+  @media (max-width:760px){ .spread, .spread.rev{ grid-template-columns:1fr; } }
+  .fig{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px; box-shadow:var(--shadow); margin:0; }
+  .fig svg, .fig img{ width:100%; height:auto; display:block; border:0; box-shadow:none; border-radius:6px; }
+  .fig figcaption{ font-size:12px; color:var(--muted); margin-top:8px; text-align:center; }
+  .fig.photo img{ background:#fff; }
+  ol.key{ list-style:none; counter-reset:k; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
+  ol.key li{ counter-increment:k; position:relative; padding-left:34px; font-size:14px; line-height:1.5; color:var(--ink-soft); }
+  ol.key li::before{ content:counter(k); position:absolute; left:0; top:1px; width:23px; height:23px; border-radius:50%; background:var(--accent); color:#fff; font:600 11.5px/23px "IBM Plex Mono", monospace; text-align:center; }
+  ol.key li b{ color:var(--ink); }
+  ul.plain{ margin:0 0 .9em; padding-left:1.15em; font-size:14.5px; line-height:1.6; color:var(--ink-soft); }
+  ul.plain li{ margin-bottom:4px; } ul.plain li b{ color:var(--ink); }
+  .blk{ border-left:4px solid var(--border); background:var(--surface); border-radius:0 10px 10px 0; padding:13px 17px; margin:0 0 14px; box-shadow:var(--shadow); }
+  .blk > .lbl{ display:block; font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; font-weight:600; margin-bottom:6px; }
+  .blk p{ font-size:14.5px; max-width:none; margin:0 0 .7em; } .blk p:last-child{ margin-bottom:0; }
+  .blk ul.plain:last-child{ margin-bottom:0; }
+  .blk.und{ border-left-color:var(--teal); } .blk.und > .lbl{ color:var(--teal); }
+  .blk.know{ border-left-color:var(--ink-soft); } .blk.know > .lbl{ color:var(--ink-soft); }
+  .blk.mem{ border-left-color:var(--gold); background:var(--gold-soft); } .blk.mem > .lbl{ color:var(--gold); }
+  .blk.conf{ border-left-color:var(--accent); } .blk.conf > .lbl{ color:var(--accent); }
+  .blk.exam{ border-left-color:var(--accent); background:var(--accent-soft); } .blk.exam > .lbl{ color:var(--accent); }
+  .blk.say{ border-left-color:var(--teal); background:var(--teal-soft); } .blk.say > .lbl{ color:var(--teal); }
+  .blk.say p{ font-style:italic; color:var(--ink); }
+  .cols2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; } @media (max-width:760px){ .cols2{ grid-template-columns:1fr; } }
+  details.deeper{ border:1px dashed var(--border); border-radius:10px; padding:0; margin:0 0 16px; background:var(--surface); }
+  details.deeper > summary{ cursor:pointer; padding:11px 16px; font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); font-weight:600; list-style:none; }
+  details.deeper > summary::-webkit-details-marker{ display:none; }
+  details.deeper > summary::before{ content:"+ "; color:var(--accent); }
+  details.deeper[open] > summary::before{ content:"\2212 "; }
+  details.deeper > .inner{ padding:2px 18px 14px; }
+  details.deeper p{ font-size:14px; max-width:none; }
+  .src{ display:inline-block; font-family:"IBM Plex Mono", monospace; font-size:9.5px; letter-spacing:.04em; text-transform:uppercase; padding:1px 6px; border-radius:4px; vertical-align:1px; margin-left:4px; font-weight:600; white-space:nowrap; }
+  .src.cls{ background:var(--teal-soft); color:var(--teal); }
+  .src.gen{ background:var(--gold-soft); color:var(--gold); }
+  .honest{ font-size:13px; color:var(--muted); border:1px dashed var(--border); border-radius:9px; padding:10px 14px; margin:0 0 16px; line-height:1.55; }
+  .honest b{ color:var(--ink-soft); }
+  .chk{ list-style:none; padding:0; margin:0; }
+  .chk li{ position:relative; padding-left:26px; margin-bottom:5px; font-size:14px; color:var(--ink); line-height:1.5; }
+  .chk li::before{ content:""; position:absolute; left:2px; top:3px; width:13px; height:13px; border:2px solid var(--accent); border-radius:3px; }
+  /* svg helpers */
+  svg .t{ font-family:"IBM Plex Sans", sans-serif; font-size:12px; fill:var(--ink); }
+  svg .tb{ font-weight:600; } svg .ts{ font-size:10.5px; fill:var(--ink-soft); } svg .tm{ fill:var(--muted); font-size:10.5px; }
+  svg .tc{ text-anchor:middle; } svg .te{ text-anchor:end; }
+  svg .ln{ stroke:var(--ink-soft); stroke-width:1.5; fill:none; stroke-linecap:round; }
+  svg .lnt{ stroke:var(--muted); stroke-width:1; fill:none; stroke-dasharray:3 3; }
+  svg .fa{ fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.5; }
+  svg .ft{ fill:var(--teal-soft); stroke:var(--teal); stroke-width:1.5; }
+  svg .fg{ fill:var(--gold-soft); stroke:var(--gold); stroke-width:1.5; }
+  svg .fs{ fill:var(--surface-2); stroke:var(--border); stroke-width:1.5; }
+  svg .fw{ fill:var(--surface); stroke:var(--ink-soft); stroke-width:1.5; }
+  svg .ca{ stroke:var(--accent); stroke-width:2.2; fill:none; } svg .ct{ stroke:var(--teal); stroke-width:2.2; fill:none; }
+  svg .bd circle{ fill:var(--accent); } svg .bd text{ fill:#fff; font:600 11px "IBM Plex Mono", monospace; text-anchor:middle; }
+  svg .pt{ fill:var(--accent); }
+  .cmp td:first-child{ font-weight:600; color:var(--ink); white-space:nowrap; }
+  .cmp td.in{ background:var(--teal-soft); } .cmp td.out{ background:var(--accent-soft); }
+  .src-foot{ font-size:12px; color:var(--muted); border-top:1px dashed var(--border); padding-top:12px; margin-top:6px; }
+  .hide-sm-print{ }
+  @media print{
+    @page{ size:A4; margin:12mm; }
+    body{ background:#fff; }
+    .sidebar, .mobile-bar, .scrim{ display:none !important; }
+    main{ padding:0; } .section{ max-width:none; margin:0 0 10mm; }
+    .blk, .fig, .spread, .table-wrap{ break-inside:avoid; box-shadow:none; }
+    details.deeper > summary{ color:#000; }
+    .recall-card .a{ display:block; } .recall-card{ break-inside:avoid; }
+    h2, h3.sub{ break-after:avoid; }
+  }
+
+  .src.add{ background:var(--accent-soft); color:var(--accent); }
+  .mq{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:0 0 14px; }
+  .mq .mqh{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+  .mq .marks-tag{ margin-bottom:0; }
+  .mq .topic{ font-size:11px; color:var(--muted); }
+  .mq .mqt{ font-weight:600; color:var(--ink); margin:0 0 10px; max-width:none; }
+  .mq details.ans > summary{ cursor:pointer; list-style:none; display:inline-block; padding:6px 12px; border-radius:8px; background:var(--teal-soft); color:var(--teal); font-size:13px; font-weight:600; }
+  .mq details.ans > summary::-webkit-details-marker{ display:none; }
+  .mq details.ans[open] > summary{ background:var(--surface-2); color:var(--muted); }
+  .mq .ansb{ margin-top:12px; border-top:1px dashed var(--border); padding-top:10px; }
+  .mq .ansb ul,.mq .ansb ol{ color:var(--ink-soft); line-height:1.6; margin:0 0 10px; padding-left:22px; }
+  .mq .ansb p{ margin:0 0 8px; }
+  .mq .ansb .pts{ font-size:12.5px; color:var(--muted); }
+  .mq .ansb .pts b{ color:var(--teal); }
+  .mq .ansb .hi{ background:var(--teal-soft); border-radius:8px; padding:8px 12px; margin:0 0 10px; color:var(--ink); }
+  .mqbar{ display:flex; gap:8px; flex-wrap:wrap; margin:0 0 16px; position:sticky; top:0; z-index:5; background:var(--bg); padding:8px 0; }
+  .mqbar button{ font:inherit; font-size:13px; padding:6px 12px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--ink-soft); cursor:pointer; }
+  .mqbar button.on{ background:var(--accent); color:#fff; border-color:var(--accent); }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+.tier{ font-family:"IBM Plex Mono", monospace; font-size:10px; padding:2px 7px; border-radius:5px; border:1px solid var(--border); color:var(--ink-soft); background:var(--surface-2); }
+.tier.t1{ background:var(--accent-soft); color:var(--accent); border-color:transparent; }
+.tier.t2{ background:var(--teal-soft); color:var(--teal); border-color:transparent; }
+.mq .ansb table{ margin:0 0 10px; }
+.mq .ansb td, .mq .ansb th{ vertical-align:top; overflow-wrap:anywhere; }
+.mq .ansb{ overflow-x:auto; }
+.ys td:first-child{ white-space:nowrap; }
+</style>
+<div class="mobile-bar">
+  <button id="menuBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <div class="title">Question Bank for 2027</div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <a class="back-link" href="../index.html">&larr; T4 &middot; Basics of Sanskrit</a>
+    <div class="brand">
+      <div class="eyebrow">Basics of Sanskrit</div>
+      <h1>Question Bank for 2027</h1>
+    </div>
+    <input class="search" id="search" type="text" placeholder="Search topics&hellip;" autocomplete="off">
+    <nav class="tree" id="tree">
+      <button class="nav-item" data-target="guide"><span class="num">01</span><span>Read this first &amp; paper map</span></button>
+      <button class="nav-item" data-target="a"><span class="num">02</span><span>Section A &middot; 2 marks</span></button>
+      <button class="nav-item" data-target="b"><span class="num">03</span><span>Section B &middot; 5 marks</span></button>
+      <button class="nav-item" data-target="c"><span class="num">04</span><span>Section C &middot; 10 marks</span></button>
+    </nav>
+    <div class="sidebar-footer">Probable 2027 questions with exam-length answers. Tags: class, general, added (confirm with teacher)</div>
+  </aside>
+
+  <main id="main">
+<section class="section" id="sec-guide">
+<div class="sec-head"><div class="kicker">00 &#183; Question bank</div><h2>Basics of Sanskrit: Question Bank for 2027</h2><p class="dek">45 probable questions with exam-length answers: 24 two-mark, 13 five-mark, 8 ten-mark.</p></div>
+<div class="stat-strip"><div class="stat"><div class="v">24</div><div class="k">2 marks</div></div><div class="stat"><div class="v">13</div><div class="k">5 marks</div></div><div class="stat"><div class="v">8</div><div class="k">10 marks</div></div></div><p>This page is built from your <b>Basics of Sanskrit exam sheet (DSCC-19), Dec 21, 2026</b>. The sheet predicts a 2027 paper in the same pattern as 2024 and 2025: Section A 13 questions (any 10 × 2), Section B 6 (any 4 × 5), Section C 3 (any 2 × 10), 60 marks, 2 hours. The sheet says about 60% of the topics repeat from year to year. It is a prediction, not an official paper.</p><p><b>Tiers.</b> <b>T1</b> = a question in the sheet’s practice paper (22 questions: do these first). <b>T2</b> = the sheet’s “more possible questions”. Each answer is sized for the exam: two points for 2 marks, about 100 to 150 words for 5, and ten items or three to four parts for 10.</p><div class="table-wrap"><table><tr><th>Sample paper Q</th><th>Topic</th><th>Card</th></tr><tr><td>A1 to A13 (Q1 to 13)</td><td>pra, halanta, samyuktakshara, atra, nipata, vibhakti, sampradana, sandhi in YS 1.1, savarnadirgha, pratipadartha, tatha, upasargas, avyayas</td><td>A1 to A13</td></tr><tr><td>B1 to B6 (Q14 to 19)</td><td>varnas, vruddhi and guna, avyaya, 7 vibhaktis, karaka, 10 upasarga examples</td><td>B1 to B6</td></tr><tr><td>C1 to C3 (Q20 to 22)</td><td>10 Ashtanga sutras, a Hatha Pradipika sloka (matha lakshana), samasa</td><td>C1 to C3</td></tr></table></div><p><b>What to prepare first.</b> (1) Ten Ashtanga sūtras (C1) and the Samādhi Pāda ten (C4), written in order. (2) The haṭha verse HYP 1.12 with anvaya, pratipadārtha and bhāva (C2). (3) The five Section B topics: varṇas, upasargas, avyaya, sandhi, vibhakti with karaka. (4) The two-mark facts in Section A. The sheet also says to skip the Sandhi or Samāsa Section C question if you must choose; this page has both ready.</p><p class="honest"><b>Honest note.</b> The answers come from your class notes (<span class="src cls">class</span>), standard Sanskrit grammar (<span class="src gen">general</span>) and a few items outside your notes (<span class="src add">added</span>). I corrected several things in the sheet, which writes its Roman text without marks and has some slips: kavi + indra is <b>kavīndra</b> (long ī); “ekam + eka = ekaika” is wrong, so I used other vṛddhi examples; sūtras 2.30 and 2.32 end in <b>yamāḥ</b> and <b>niyamāḥ</b> (plural); 2.28 reads <b>āviveka-khyāteḥ</b>; and the sheet counts 13 vowels where your class counts 15 (this page follows the class count). Samāsa was taught only as an introduction (Chapter 15), so the type-by-type lines come from the chapter PDF in your notes folder. “NamaRoopas” comes only from the sheet. Check every sūtra and verse against your own books before the exam.</p></section>
+<section class="section" id="sec-a">
+<div class="sec-head"><div class="kicker">01 &#183; Section A</div><h2>Section A: Two-mark questions (answer any 10)</h2><p class="dek">Two points each.</p></div>
+<div class="mqbar" id="mqbar"><button class="on" data-f="all">All</button><button data-f="2">2 marks</button><button data-f="5">5 marks</button><button data-f="10">10 marks</button><button data-f="T1">T1</button><button data-f="T2">T2</button><button data-f="reveal">Reveal all</button><button data-f="hide">Hide all</button></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A1 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic">Upasarga</span><span class="topic">&middot; sample paper Q1</span></div>
+<p class="mqt">Does ‘pra’ is Upasarga or Avyaya?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">‘pra’ (प्र) is an upasarga: a prefix that goes before a verb or noun.</div>
+<p>It means forward or forth: pra + gacchati = pragacchati (goes forth); pra + āṇa = prāṇa. Because an upasarga never changes its form it also counts among the avyayas, but its specific name is upasarga.</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A2 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic">Halanta</span><span class="topic">&middot; sample paper Q2</span></div>
+<p class="mqt">What is the meaning of ‘Halanta Word’? Give an example.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">A word that ends in a consonant (hal). Hal = consonants, anta = end.</div>
+<p>Examples: marut (wind), vāc (speech), rājan (king). The opposite is an ajanta word, which ends in a vowel: rāma, hari, guru.</p>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A3 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic">Samyuktakshara</span><span class="topic">&middot; sample paper Q3</span></div>
+<p class="mqt">Write 2 Samyuktakshara in Roman transliteration.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">kṣa (क्ष) in kṣetra, and jña (ज्ञ) in jñāna.</div>
+<p>A saṃyuktākṣara is two or more consonants joined with no vowel between them. Others: tra (त्र) in mitra, sva (स्व) in svādhyāya, tya (त्य) in satya, dhya (ध्य) in dhyāna. Class examples: kka, mma.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A4 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic">Avyaya</span><span class="topic">&middot; sample paper Q4</span></div>
+<p class="mqt">What is the meaning of ‘Atra’? Write an example.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">atra (अत्र) means here, in this place.</div>
+<p>Example: saḥ atra tiṣṭhati (he stays here). It is an avyaya: it never changes. Its pairs are tatra (there), yatra (where), anyatra (elsewhere), sarvatra (everywhere).</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A5 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic">Nipata</span><span class="topic">&middot; sample paper Q5</span></div>
+<p class="mqt">Write 2 examples for Nipata.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">ca (and) and na (not).</div>
+<p>A nipāta is an indeclinable particle. Examples: rāmaḥ ca kṛṣṇaḥ ca (Rāma and Kṛṣṇa); saḥ na gacchati (he does not go). More: eva (only), api (also), iti (thus), vai (indeed).</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A6 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic">Vibhakti</span><span class="topic">&middot; sample paper Q6</span></div>
+<p class="mqt">How many ‘Vibhaktis’ are in Sanskrit? Note them.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Seven, plus sambodhana (the vocative, counted as the eighth).</div>
+<p>1 prathamā, 2 dvitīyā, 3 tṛtīyā, 4 caturthī, 5 pañcamī, 6 ṣaṣṭhī, 7 saptamī. Rāma forms: rāmaḥ, rāmam, rāmeṇa, rāmāya, rāmāt, rāmasya, rāme, he rāma.</p>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A7 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic">Karaka</span><span class="topic">&middot; sample paper Q7</span></div>
+<p class="mqt">Which vibhakti is used for ‘Sampradana’ karaka?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Caturthī, the fourth case (dative).</div>
+<p>Sampradāna is the receiver: bālāya phalaṃ dadāti (he gives the fruit to the boy). The word “for” or “to” goes with the fourth case: rāmāya (to or for Rāma).</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A8 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic">Sandhi</span><span class="topic">&middot; sample paper Q8</span></div>
+<p class="mqt">Write the ‘Sandhi’ in 1st Sutra of Yogasutram (1st Pada).</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">atha yogānuśāsanam: yoga + anuśāsanam = yogānuśāsanam.</div>
+<p>The last a of yoga meets the first a of anuśāsanam, and the two become one long ā. This is <b>savarṇadīrgha sandhi</b> (a/ā + a/ā = ā).</p>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A9 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic">Savarnadirgha</span><span class="topic">&middot; sample paper Q9</span></div>
+<p class="mqt">Write an example for ‘Savarnadirgha Sandhi’.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">yoga + anuśāsanam = yogānuśāsanam (a + a = ā).</div>
+<p>Rule: two similar vowels become one long vowel. Others: vidyā + ālaya = vidyālaya; kavi + indra = kavīndra (i + i = ī); guru + upadeśa = gurūpadeśa (u + u = ū).</p>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A10 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic">Sloka</span><span class="topic">&middot; sample paper Q10</span></div>
+<p class="mqt">What is Pratipadartha in a sloka?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">The word-by-word meaning of the verse.</div>
+<p>Each word of the verse is taken in turn and given its meaning: surājye = in a well-ruled kingdom, dhārmike = righteous. Pratipadārtha comes after the anvaya (prose order) and before the bhāva (overall meaning).</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A11 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic">Avyaya</span><span class="topic">&middot; sample paper Q11</span></div>
+<p class="mqt">Give an example for ‘Tatha’.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">tathā (तथा) means so, thus, also; it pairs with yathā (as).</div>
+<p>Example: yathā rājā tathā prajā (as the king, so the people). Tathā + eva = tathaiva (vṛddhi sandhi).</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A12 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic">Upasarga</span><span class="topic">&middot; sample paper Q12</span></div>
+<p class="mqt">Write two Upasargas and their use.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">pra (forward) and sam (together, fully).</div>
+<p>An upasarga is put before a verb or noun and changes, strengthens or reverses its meaning. pra + gacchati = pragacchati (goes forth); sam + yoga = saṃyoga (union). Others: vi (apart), ud (up), ni (down).</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T1"><div class="mqh"><span class="marks-tag">A13 &#183; 2 marks</span><span class="tier t1">T1</span><span class="topic">Avyaya</span><span class="topic">&middot; sample paper Q13</span></div>
+<p class="mqt">Note 4 Avyayas.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">ca (and), eva (only), api (also), na (not).</div>
+<p>Also: atha (now), iti (thus), tadā (then), atra (here), anyatra (elsewhere). An avyaya is a word that never changes with gender, number or case.</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A14 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic">Avyaya</span></div>
+<p class="mqt">Write the meanings of: kadā, yadā, tadā, sadā, sarvadā, ekadā.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Words of time: kadā = when?, yadā = when, tadā = then, sadā = always, sarvadā = always, ekadā = once.</div>
+<p>Examples: kadā āgacchati? (when does he come?); yadā āgacchati tadā paśyāmi (when he comes, I see); sadā satyaṃ vadati (he always speaks the truth); ekadā rājā āsīt (once there was a king).</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A15 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic">Avyaya</span></div>
+<p class="mqt">Write the meanings of: atra, tatra, yatra, kutra, iti, ca, eva, vai.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">atra = here, tatra = there, yatra = where, kutra = where?; iti = thus, ca = and, eva = only, vai = indeed.</div>
+<p>Examples: yatra yogaḥ tatra śāntiḥ (where there is yoga, there is peace); kutra gacchasi? (where are you going?); gacchāmi iti saḥ uktavān (“I go,” he said); saḥ vai yogī (he is indeed a yogi). All are avyayas.</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A16 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic">Upasarga</span></div>
+<p class="mqt">Does ‘pari’, ‘ut’, ‘api’ or ‘na’ is Upasarga or Avyaya?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">pari, ut and api are upasargas (all three are in the list of 22). na is an avyaya (a nipāta), not an upasarga.</div>
+<p>Examples: pari + ṇāma = pariṇāma; ut + thāna = utthāna; api + dhāna = apidhāna. api is also used as a nipāta meaning “also”. na means “not”: saḥ na gacchati. Every upasarga is an avyaya, but not every avyaya is an upasarga.</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A17 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic">Varna</span></div>
+<p class="mqt">What is a Hrasva vowel? What is a Dirgha vowel?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Hrasva = short vowel (1 mātrā): a i u ṛ ḷ. Dīrgha = long vowel (2 mātrās): ā ī ū ṝ, and e ai o au.</div>
+<p>A third kind is pluta, a prolonged vowel of 3 mātrās. A mātrā is the time of one short sound.</p>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A18 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic">Karaka</span></div>
+<p class="mqt">Which vibhakti is used for Karta, Karma, Apadana, Adhikarana?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Kartā: prathamā. Karma: dvitīyā. Apādāna: pañcamī. Adhikaraṇa: saptamī.</div>
+<p>The other two: karaṇa takes tṛtīyā and sampradāna takes caturthī. Examples: bālaḥ pustakaṃ paṭhati (kartā, karma); vṛkṣāt patati (apādāna); gṛhe tiṣṭhati (adhikaraṇa).</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A19 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic">Karaka</span></div>
+<p class="mqt">How many Upasargas are there? How many Karakas? Name them.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">22 upasargas and 6 karakas.</div>
+<p>Upasargas: pra, parā, apa, sam, anu, ava, nis, nir, dus, dur, vi, ā, ni, adhi, api, ati, su, ut, abhi, prati, pari, upa. Karakas: kartā, karma, karaṇa, sampradāna, apādāna, adhikaraṇa.</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A20 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic">Sloka</span></div>
+<p class="mqt">What is Padaccheda?</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Splitting the joined words of a verse into separate words (padas).</div>
+<p>Example: yogānuśāsanam = yoga + anuśāsanam. It is the first job before anvaya and pratipadārtha. Padaccheda is the same idea as viccheda (separation): gati-vicchedaḥ in Yoga Sūtra 2.49 means a break in the flow of breath.</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A21 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic">Sandhi</span></div>
+<p class="mqt">Write the Sandhi in sutra 1.2 of the Yogasutram.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">yogaḥ + citta = yogaś citta: the visarga (ḥ) before c becomes ś.</div>
+<p>The ḥ is a changed s, and s meeting the ca-series becomes ś. This is the idea behind <b>ścutva sandhi</b> (Chapter 13).</p>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A22 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic">Sandhi</span></div>
+<p class="mqt">Write the Sandhi in sutra 1.3 of the Yogasutram.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">svarūpe + avasthānam = svarūpe ’vasthānam: the final e stays and the a that follows is dropped (marked ’).</div>
+<p>In tadā draṣṭuḥ svarūpe ’vasthānam, the word svarūpe ends in e and avasthānam begins with a. This is <b>pūrvarūpa</b>: the first vowel stays. The mark ’ is the avagraha for the dropped a.</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A23 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic">Sandhi</span></div>
+<p class="mqt">Write 2 examples of Guna, Vruddhi or Savarnadirgha Sandhi from the Yogasutram.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Guṇa: svādhyāya + īśvara = svādhyāyeśvara (2.1). Savarṇadīrgha: yoga + anuśāsanam = yogānuśāsanam (1.1).</div>
+<p>More savarṇadīrgha: tasya + api = tasyāpi (1.51). For vṛddhi use a safe example you know from class: gaṅgā + oghaḥ = gaṅgaughaḥ, or sadā + eva = sadaiva.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="2" data-t="T2"><div class="mqh"><span class="marks-tag">A24 &#183; 2 marks</span><span class="tier t2">T2</span><span class="topic">Avyaya</span></div>
+<p class="mqt">Write the meaning of: api, tadā, anyatra, adya, yathā, atha, eva.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">api = also; tadā = then; anyatra = elsewhere; adya = today; yathā = as; atha = now; eva = only.</div>
+<table><tr><th>Word</th><th>Meaning</th><th>Example</th></tr><tr><td>api</td><td>also, even</td><td>saḥ api gacchati</td></tr><tr><td>tadā</td><td>then</td><td>tadā draṣṭuḥ svarūpe ’vasthānam</td></tr><tr><td>anyatra</td><td>elsewhere</td><td>anyatra gacchati</td></tr><tr><td>adya</td><td>today</td><td>adya paṭhāmi</td></tr><tr><td>yathā</td><td>as, just as</td><td>yathā rājā tathā prajā</td></tr><tr><td>atha</td><td>now (a beginning)</td><td>atha yogānuśāsanam</td></tr><tr><td>eva</td><td>only, indeed</td><td>tvam eva</td></tr></table>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+</section>
+<section class="section" id="sec-b">
+<div class="sec-head"><div class="kicker">02 &#183; Section B</div><h2>Section B: Five-mark questions (answer any 4)</h2><p class="dek">Definition, types or rule, then at least three examples.</p></div>
+<div class="mq" data-m="5" data-t="T1"><div class="mqh"><span class="marks-tag">B1 &#183; 5 marks</span><span class="tier t1">T1</span><span class="topic">Varna</span><span class="topic">&middot; sample paper Q14</span></div>
+<p class="mqt">Note about the classification of Varnas.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Varṇa means a letter. The Devanagari varṇamālā has 15 vowels and 33 consonants.</div>
+<table><tr><th>Group</th><th>Letters</th></tr><tr><td>Vowels (svara), 15</td><td>a ā i ī u ū ṛ ṝ ḷ e ai o au, plus aṃ (anusvāra) and aḥ (visarga). By length: hrasva (short), dīrgha (long), pluta (prolonged). Aṃ and aḥ are ayogavāha.</td></tr><tr><td>Consonants (vyañjana), 33</td><td>Five vargas (25, sparśa): ka-varga k kh g gh ṅ; ca-varga c ch j jh ñ; ṭa-varga ṭ ṭh ḍ ḍh ṇ; ta-varga t th d dh n; pa-varga p ph b bh m. Antastha: y r l v. Ūṣman: ś ṣ s h.</td></tr><tr><td>Mṛduvyañjana</td><td>the last 8: y r l v ś ṣ s h</td></tr><tr><td>By form</td><td>pūrṇākṣara (consonant with a vowel), ardhākṣara (pure consonant, halanta), saṃyuktākṣara (joined consonants: kṣa, tra, kka)</td></tr></table><p>Place of production: kaṇṭhya (throat), tālavya (palate), mūrdhanya (cerebral), dantya (teeth), oṣṭhya (lips). The T4 sheet counts 13 vowels; your class count is 15, so use the class count and your teacher’s terms.</p>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T1"><div class="mqh"><span class="marks-tag">B2 &#183; 5 marks</span><span class="tier t1">T1</span><span class="topic">Sandhi</span><span class="topic">&middot; sample paper Q15</span></div>
+<p class="mqt">Describe the Vruddhi Sandhi and Guna Sandhi with examples.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Both join a or ā with a different vowel. Guṇa gives e, o, ar; vṛddhi gives ai, au.</div>
+<table><tr><th>Sandhi</th><th>Rule</th><th>Examples</th></tr><tr><td>Guṇa (ād guṇaḥ 6.1.87)</td><td>a/ā + i/ī = e; a/ā + u/ū = o; a/ā + ṛ = ar</td><td>rāma + īśvara = rāmeśvara; mahā + indra = mahendra; sūrya + udaya = sūryodaya; mahā + ṛṣi = maharṣi; svādhyāya + īśvara = svādhyāyeśvara</td></tr><tr><td>Vṛddhi (vṛddhir eci 6.1.88)</td><td>a/ā + e/ai = ai; a/ā + o/au = au</td><td>tathā + eva = tathaiva; sadā + eva = sadaiva; mahā + auṣadhi = mahauṣadhi; gaṅgā + oghaḥ = gaṅgaughaḥ</td></tr></table><p>Both are vowel (svara) sandhis. Class note: do not memorise the sūtras word for word; know the rule and the examples.</p>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T1"><div class="mqh"><span class="marks-tag">B3 &#183; 5 marks</span><span class="tier t1">T1</span><span class="topic">Avyaya</span><span class="topic">&middot; sample paper Q16</span></div>
+<p class="mqt">What is meant by Avyaya? Give 5 examples.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">An avyaya is an indeclinable word: it has the same form in every gender, number and case (a = not, vyaya = change).</div>
+<table><tr><th>Avyaya</th><th>Meaning</th><th>Example</th></tr><tr><td>ca</td><td>and</td><td>rāmaḥ ca lakṣmaṇaḥ ca</td></tr><tr><td>api</td><td>also</td><td>saḥ api gacchati</td></tr><tr><td>eva</td><td>only, indeed</td><td>tvam eva</td></tr><tr><td>na</td><td>not</td><td>saḥ na gacchati</td></tr><tr><td>atha</td><td>now</td><td>atha yogānuśāsanam</td></tr><tr><td>iti</td><td>thus</td><td>gacchāmi iti saḥ uktavān</td></tr></table><p>Kinds: upasarga (pra, vi), nipāta (ca, eva, na), adverbs (atra, tatra, sadā) and conjunctions. Marks: definition (2), five examples (3).</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T1"><div class="mqh"><span class="marks-tag">B4 &#183; 5 marks</span><span class="tier t1">T1</span><span class="topic">Vibhakti</span><span class="topic">&middot; sample paper Q17</span></div>
+<p class="mqt">Discuss the 7 Vibhaktis and explain with an example for each vibhakti.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Vibhakti means case: the ending that shows a noun’s relation to the verb. There are seven, plus the vocative.</div>
+<table><tr><th>Vibhakti</th><th>Karaka or meaning</th><th>Example</th></tr><tr><td>1 Prathamā</td><td>kartā (doer)</td><td>rāmaḥ gacchati (Rāma goes)</td></tr><tr><td>2 Dvitīyā</td><td>karma (object)</td><td>rāmam paśyati (sees Rāma)</td></tr><tr><td>3 Tṛtīyā</td><td>karaṇa (by, with)</td><td>rāmeṇa kṛtam (done by Rāma)</td></tr><tr><td>4 Caturthī</td><td>sampradāna (to, for)</td><td>rāmāya dadāti (gives to Rāma)</td></tr><tr><td>5 Pañcamī</td><td>apādāna (from)</td><td>rāmāt āgacchati (comes from Rāma)</td></tr><tr><td>6 Ṣaṣṭhī</td><td>sambandha (of)</td><td>rāmasya gṛham (Rāma’s house)</td></tr><tr><td>7 Saptamī</td><td>adhikaraṇa (in, on)</td><td>rāme vasati (lives in Rāma)</td></tr><tr><td>Sambodhana</td><td>calling</td><td>he rāma (O Rāma)</td></tr></table><p>Each has three numbers (eka, dvi, bahu): 7 × 3 = 21 sup endings. Full table of rāma forms: see the <a href="../vibhakti-practice/notes.html">Rāma practice page</a>. Sambandha (ṣaṣṭhī) is a vibhakti but not a karaka, because it does not connect to the verb.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T1"><div class="mqh"><span class="marks-tag">B5 &#183; 5 marks</span><span class="tier t1">T1</span><span class="topic">Karaka</span><span class="topic">&middot; sample paper Q18</span></div>
+<p class="mqt">Discuss about the Karaka and its usage in Sanskrit.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">A karaka is the relation of a noun to the verb (kriyānvayi kārakam). It tells who does what, to whom, with what, from where and where.</div>
+<table><tr><th>Karaka</th><th>Vibhakti</th><th>Meaning</th><th>Example</th></tr><tr><td>kartā</td><td>prathamā</td><td>doer</td><td>bālaḥ paṭhati</td></tr><tr><td>karma</td><td>dvitīyā</td><td>object</td><td>bālaḥ pustakaṃ paṭhati</td></tr><tr><td>karaṇa</td><td>tṛtīyā</td><td>instrument</td><td>hastena likhati</td></tr><tr><td>sampradāna</td><td>caturthī</td><td>receiver</td><td>bālāya phalaṃ dadāti</td></tr><tr><td>apādāna</td><td>pañcamī</td><td>separation</td><td>vṛkṣāt patati</td></tr><tr><td>adhikaraṇa</td><td>saptamī</td><td>place or time</td><td>gṛhe tiṣṭhati</td></tr></table><p>Usage: the case ending tells the karaka, so word order can change without changing the meaning. Marks: meaning (1), six karakas (4).</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T1"><div class="mqh"><span class="marks-tag">B6 &#183; 5 marks</span><span class="tier t1">T1</span><span class="topic">Upasarga</span><span class="topic">&middot; sample paper Q19</span></div>
+<p class="mqt">Upasargas give special meaning to a verb: give 10 examples to prove it.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">The same verb takes a new meaning with each upasarga.</div>
+<table><tr><th>Verb</th><th>With upasarga</th><th>Meaning</th></tr><tr><td>gam (go)</td><td>ā-gacchati</td><td>comes</td></tr><tr><td>gam</td><td>pra-gacchati</td><td>goes forth</td></tr><tr><td>gam</td><td>sam-gacchati</td><td>meets</td></tr><tr><td>gam</td><td>upa-gacchati</td><td>approaches</td></tr><tr><td>hṛ (take)</td><td>pra-harati</td><td>strikes</td></tr><tr><td>hṛ</td><td>vi-harati</td><td>roams</td></tr><tr><td>hṛ</td><td>ā-harati</td><td>brings</td></tr><tr><td>hṛ</td><td>sam-harati</td><td>withdraws</td></tr><tr><td>tṝ (cross)</td><td>ava-tarati</td><td>descends</td></tr><tr><td>tṝ</td><td>ut-tarati</td><td>rises, crosses over</td></tr></table><p>Upasargas change (vi-harati), strengthen (pra) or reverse (ava-tarati against ut-tarati) the meaning of the verb. Marks: idea (1), ten examples (4).</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B7 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic">Subanta</span></div>
+<p class="mqt">Write a note on Subantas or Tinantas.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">A subanta is a word that ends in a sup case ending: a noun, pronoun or adjective. A tiṅanta is a verb, ending in tiṅ.</div>
+<p>There are 21 sup endings (7 cases × 3 numbers). Subantas are sorted by gender and by their last letter (ajanta or halanta): rāmaḥ, rāmam, rāmeṇa. Tiṅantas are verb forms: gacchati, paṭhati. Together they make a pada: suptiṅantaṃ padam.</p>
+<p class="pts"><span class="src cls">class</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B8 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic">Sandhi</span></div>
+<p class="mqt">Describe the Savarnadirgha Sandhi.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Rule: akaḥ savarṇe dīrghaḥ (Pāṇini 6.1.101). A simple vowel followed by a similar vowel, both become one long vowel.</div>
+<table><tr><th>Combination</th><th>Result</th><th>Example</th></tr><tr><td>a/ā + a/ā</td><td>ā</td><td>yoga + anuśāsanam = yogānuśāsanam</td></tr><tr><td>i/ī + i/ī</td><td>ī</td><td>kavi + indra = kavīndra</td></tr><tr><td>u/ū + u/ū</td><td>ū</td><td>guru + upadeśa = gurūpadeśa</td></tr><tr><td>ṛ + ṛ</td><td>ṝ</td><td>pitṛ + ṛṇam = pitṝṇam</td></tr></table><p>In the Yoga Sūtra: tasya + api = tasyāpi (1.51).</p>
+<p class="pts"><span class="src cls">class</span> <span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B9 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic">NamaRoopas</span></div>
+<p class="mqt">Write a note on NamaRoopas.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Nāma-rūpa means name and form: the two aspects by which every object is known and described.</div>
+<p>Nāma is the name (the word that points to a thing) and rūpa is the form (its shape and qualities). In grammar, a noun gives the nāma and the pratipadika with its endings gives the forms. This answer comes from your exam sheet; the sheet does not link it to a chapter, so confirm with your teacher what she means by it.</p>
+<p class="pts"><span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B10 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic">Nipata</span></div>
+<p class="mqt">Write a note on Nipata with examples.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">A nipāta is an indeclinable particle that has no case ending and no change of form.</div>
+<table><tr><th>Nipāta</th><th>Meaning</th><th>Example</th></tr><tr><td>ca</td><td>and</td><td>rāmaḥ ca kṛṣṇaḥ ca</td></tr><tr><td>vā</td><td>or</td><td>rāmaḥ vā kṛṣṇaḥ vā</td></tr><tr><td>eva</td><td>only</td><td>tvam eva</td></tr><tr><td>api</td><td>also</td><td>saḥ api</td></tr><tr><td>iti</td><td>thus</td><td>gacchāmi iti</td></tr><tr><td>na</td><td>not</td><td>na gacchati</td></tr><tr><td>vai</td><td>indeed</td><td>saḥ vai yogī</td></tr></table><p>Nipātas are a kind of avyaya, along with upasargas and adverbs.</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B11 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic">Upasarga</span></div>
+<p class="mqt">Give 3 examples each for: sam, vi, su, pra, anu, abhi.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Sam = together, fully; vi = apart, special; su = good, well; pra = forward; anu = after, along; abhi = towards.</div>
+<table><tr><th>Prefix</th><th>Examples (meaning)</th></tr><tr><td>sam</td><td>samādhi (absorption), saṃyama (control), saṃyoga (union)</td></tr><tr><td>vi</td><td>viveka (discrimination), viyoga (separation), vijñāna (special knowledge)</td></tr><tr><td>su</td><td>sukha (comfort), subhāṣita (well said), sujana (good person)</td></tr><tr><td>pra</td><td>prāṇa (life breath), pragacchati (goes forth), prakāśa (light)</td></tr><tr><td>anu</td><td>anubhava (experience), anuśāsana (teaching), anusaraṇa (following)</td></tr><tr><td>abhi</td><td>abhyāsa (practice), abhimukha (facing), abhiyoga (effort)</td></tr></table>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B12 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic">Samasa</span></div>
+<p class="mqt">Write a note on Samasa with one example for each type.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Samāsa joins two or more words into one compound word with one meaning. The syllabus has six types.</div>
+<table><tr><th>Type</th><th>Dominant part</th><th>Example and vigraha</th></tr><tr><td>Tatpuruṣa</td><td>last word</td><td>rājapuruṣaḥ = rājñaḥ puruṣaḥ (king’s man)</td></tr><tr><td>Karmadhāraya</td><td>last word; first describes it</td><td>nīlotpalam = nīlam utpalam (blue lotus)</td></tr><tr><td>Dvigu</td><td>last word; first is a number</td><td>tribhuvanam = trayāṇāṃ bhuvanānāṃ samāhāraḥ (the three worlds)</td></tr><tr><td>Dvandva</td><td>all words</td><td>rāmalakṣmaṇau = rāmaḥ ca lakṣmaṇaḥ ca</td></tr><tr><td>Bahuvrīhi</td><td>a third, outside thing</td><td>pītāmbaraḥ = pītāni ambarāṇi yasya saḥ (one who has yellow cloth: Viṣṇu)</td></tr><tr><td>Avyayībhāva</td><td>first word (an avyaya)</td><td>upanadī = nadyāḥ samīpam (near the river)</td></tr></table><p>Note: the teacher will teach each type separately; the one-line meanings here come from the chapter PDF in your notes folder. See the <a href="../unit-1-devanagari-varnamala/notes.html#sam">Chapter 15 section</a>.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="5" data-t="T2"><div class="mqh"><span class="marks-tag">B13 &#183; 5 marks</span><span class="tier t2">T2</span><span class="topic">Sandhi</span></div>
+<p class="mqt">Explain Visarga Sandhi or Vyanjana Sandhi with examples.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Vyañjana sandhi is the joining of consonants; visarga sandhi is the change of a visarga (ḥ). The ḥ is a changed s (or r).</div>
+<table><tr><th>Kind</th><th>Rule</th><th>Examples</th></tr><tr><td>Ścutva (Ch 13)</td><td>s or ta-series meeting ś or ca-series becomes ś or ca-series (either order)</td><td>rāmas + śete = rāmaśśete; sat + cit = saccit; ud + jvalaḥ = ujjvalaḥ</td></tr><tr><td>Ṣṭutva (Ch 14)</td><td>s or ta-series meeting ṣ or ṭa-series becomes ṣ or ṭa-series</td><td>dhanus + ṭaṅkāraḥ = dhanuṣṭaṅkāraḥ; ud + ḍayanam = uḍḍayanam; rāmas + ṣaṣṭhaḥ = rāmaṣṣaṣṭhaḥ</td></tr><tr><td>Visarga</td><td>ḥ before c becomes ś; before t becomes s; aḥ before a soft sound becomes o</td><td>yogaḥ + citta = yogaś citta; saḥ + api = so ’pi; rāmaḥ + tatra = rāmas tatra</td></tr></table><p>Visarga sandhi has not been taught as a separate class yet, so those three lines are standard grammar.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src gen">general</span></p>
+</div></details></div>
+</section>
+<section class="section" id="sec-c">
+<div class="sec-head"><div class="kicker">03 &#183; Section C</div><h2>Section C: Ten-mark questions (answer any 2)</h2><p class="dek">Yoga Sūtras in Roman, a haṭha verse, and a long note.</p></div>
+<div class="mq" data-m="10" data-t="T1"><div class="mqh"><span class="marks-tag">C1 &#183; 10 marks</span><span class="tier t1">T1</span><span class="topic">Yoga Sutra</span><span class="topic">&middot; sample paper Q20</span></div>
+<p class="mqt">Note 10 Yogasutras in Roman transliteration regarding Ashtanga Yoga.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Ten sūtras on the eight limbs, in the order of the text (Pāda 2 then Pāda 3).</div>
+<table class="ys"><tr><th>No.</th><th>Sūtra (IAST)</th><th>Meaning</th></tr><tr><td>2.28</td><td>yogāṅgānuṣṭhānād aśuddhikṣaye jñānadīptir āviveka-khyāteḥ</td><td>By practising the limbs of yoga the impurity wears away and the light of knowledge rises up to discriminative knowledge</td></tr><tr><td>2.29</td><td>yama-niyamāsana-prāṇāyāma-pratyāhāra-dhāraṇā-dhyāna-samādhayo ’ṣṭāvaṅgāni</td><td>The eight limbs: yama, niyama, āsana, prāṇāyāma, pratyāhāra, dhāraṇā, dhyāna, samādhi</td></tr><tr><td>2.30</td><td>ahiṃsā-satyāsteya-brahmacaryāparigrahā yamāḥ</td><td>The yamas: non-harming, truth, non-stealing, continence, non-possession</td></tr><tr><td>2.32</td><td>śauca-santoṣa-tapaḥ-svādhyāyeśvara-praṇidhānāni niyamāḥ</td><td>The niyamas: purity, contentment, austerity, self-study, surrender to Īśvara</td></tr><tr><td>2.46</td><td>sthira-sukham āsanam</td><td>Posture is steady and comfortable</td></tr><tr><td>2.49</td><td>tasmin sati śvāsa-praśvāsayor gati-vicchedaḥ prāṇāyāmaḥ</td><td>Prāṇāyāma is the break in the flow of inhalation and exhalation</td></tr><tr><td>2.54</td><td>sva-viṣayāsamprayoge cittasya svarūpānukāra ivendriyāṇāṃ pratyāhāraḥ</td><td>Pratyāhāra: the senses, not meeting their objects, follow the nature of the mind</td></tr><tr><td>3.1</td><td>deśa-bandhaś cittasya dhāraṇā</td><td>Dhāraṇā is binding the mind to one place</td></tr><tr><td>3.2</td><td>tatra pratyayaikatānatā dhyānam</td><td>Dhyāna is the unbroken flow of one idea there</td></tr><tr><td>3.3</td><td>tad evārtha-mātra-nirbhāsaṃ svarūpa-śūnyam iva samādhiḥ</td><td>Samādhi is that same state, shining as the object only, as if empty of its own form</td></tr></table><p>Write the number before each sūtra and keep the book’s order. Marks: 1 mark per sūtra. The exam sheet chose these ten (asked in 2025); spelling here follows IAST, so check each against your Yoga Sūtra book. Two corrections to the sheet: 2.30 ends in yamāḥ (plural) and 2.32 in niyamāḥ (plural); 2.28 reads āviveka-khyāteḥ.</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="10" data-t="T1"><div class="mqh"><span class="marks-tag">C2 &#183; 10 marks</span><span class="tier t1">T1</span><span class="topic">Hatha Pradipika</span><span class="topic">&middot; sample paper Q21</span></div>
+<p class="mqt">Take a sloka from Hatha Pradipika and explain the Anvaya, Pratipadartha, Bhava etc.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Verse (HYP 1.12, Maṭha-lakṣaṇa): the ideal place for a haṭha yogi to live and practise.</div>
+<p><b>Verse:</b> सुराज्ये धार्मिके देशे सुभिक्षे निरुपद्रवे । धनुःप्रमाणपर्यन्तं शिलाग्निजलवर्जिते । एकान्ते मठिकामध्ये स्थातव्यं हठयोगिना ॥</p><p><i>surājye dhārmike deśe subhikṣe nirupadrave | dhanuḥ-pramāṇa-paryantaṃ śilāgni-jala-varjite | ekānte maṭhikā-madhye sthātavyaṃ haṭhayoginā ||</i></p><p><b>A Anvaya (prose order):</b> haṭhayoginā surājye dhārmike subhikṣe nirupadrave deśe, śilā-agni-jala-varjite, dhanuḥ-pramāṇa-paryantam ekānte maṭhikā-madhye sthātavyam.</p><table><tr><th>Word</th><th>Meaning</th></tr><tr><td>surājye</td><td>in a well-ruled kingdom</td></tr><tr><td>dhārmike</td><td>righteous</td></tr><tr><td>deśe</td><td>in a region</td></tr><tr><td>subhikṣe</td><td>with plentiful food</td></tr><tr><td>nirupadrave</td><td>free from disturbance</td></tr><tr><td>dhanuḥ-pramāṇa-paryantam</td><td>up to the length of a bow</td></tr><tr><td>śilā-agni-jala-varjite</td><td>free of rocks, fire and water</td></tr><tr><td>ekānte</td><td>in solitude</td></tr><tr><td>maṭhikā-madhye</td><td>inside a small hut</td></tr><tr><td>sthātavyam</td><td>should stay</td></tr><tr><td>haṭhayoginā</td><td>by the haṭha yogi</td></tr></table><p><b>C Bhāva:</b> A haṭha yogi should live alone in a small hut, in a land that is well ruled, righteous, rich in food and free of trouble, with no rocks, fire or water within a bow’s length of the hut.</p><p><b>Next verse (1.13):</b> describes the hut itself: a small door, no cracks or holes, neither too high nor too low, smeared with cow dung, clean and free of insects, with a pavilion, a raised platform and a well outside, and a wall around it.</p><p>Marks: verse (1), anvaya (2), pratipadārtha (3), translation (2), bhāva (2). The T4 question paper page has another worked example (HYP 1.1).</p><p><b>Check:</b> copy the verse exactly from your textbook and check whether your edition numbers it 1.12.</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="10" data-t="T1"><div class="mqh"><span class="marks-tag">C3 &#183; 10 marks</span><span class="tier t1">T1</span><span class="topic">Samasa</span><span class="topic">&middot; sample paper Q22</span></div>
+<p class="mqt">Write the variations and use of Samasa.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Samāsa joins two or more words into one compound word (samasta-pada) with one unified meaning. There are six types, and its use is to make speech short and tight.</div>
+<p><b>Introduction.</b> Sandhi blends sounds where words meet; samāsa joins whole words. Each word drops its own case ending, they fuse so nothing can be put between them, and one ending is added at the end. This is ekārthībhāva (one meaning). The words must be connected in meaning (sāmarthya: samarthaḥ padavidhiḥ 2.1.1). The first word is the pūrva-pada, the last the uttara-pada. The words standing apart are vyasta-pada (rājñaḥ puruṣaḥ); the compound is samasta-pada (rājapuruṣaḥ).</p><p><b>A Variations (types).</b> Which part is dominant (prādhānya) decides the type.</p><table><tr><th>Type</th><th>Rule in short</th><th>Example</th></tr><tr><td>Tatpuruṣa</td><td>last word dominant</td><td>rājapuruṣaḥ (rājñaḥ puruṣaḥ)</td></tr><tr><td>Karmadhāraya</td><td>both in the same case; first describes the second</td><td>nīlotpalam, śuklapaṭaḥ</td></tr><tr><td>Dvigu</td><td>first word is a number</td><td>tribhuvanam, pañcavaṭī</td></tr><tr><td>Dvandva</td><td>words joined by “and”</td><td>rāmalakṣmaṇau</td></tr><tr><td>Bahuvrīhi</td><td>meaning is a third thing outside</td><td>pītāmbaraḥ (Viṣṇu), cakrapāṇiḥ</td></tr><tr><td>Avyayībhāva</td><td>first word an avyaya</td><td>upanadī, pratidinam, yathāśakti</td></tr></table><p><b>B Vigraha.</b> Opening a compound back up is vigraha. Laukika vigraha is the everyday phrase (rājñaḥ puruṣaḥ). Alaukika vigraha is the technical formula (rājan + ṅas + puruṣa + su): the endings are deleted (2.4.71), the n of rājan drops, and one new ending is added: rājapuruṣaḥ.</p><p><b>C Use.</b> Samāsa packs a whole phrase into one word. It keeps verses short and fits the metre, and the Yoga Sūtra is full of it: citta-vṛtti-nirodhaḥ (1.2) = cittasya vṛttīnāṃ nirodhaḥ (stilling of the movements of the mind). Reading yoga texts needs splitting the compounds.</p><p>Marks: introduction (2), six types with examples (5), vigraha (1), use (2).</p><p><b>Note:</b> your teacher has so far taught only the introduction (Chapter 15). The type-by-type rules in the table come from the chapter PDF in your notes folder; each type will have its own class.</p>
+<p class="pts"><span class="src cls">class</span> <span class="src add">added</span></p>
+</div></details></div>
+<div class="mq" data-m="10" data-t="T2"><div class="mqh"><span class="marks-tag">C4 &#183; 10 marks</span><span class="tier t2">T2</span><span class="topic">Yoga Sutra</span></div>
+<p class="mqt">Note 10 Yogasutras of Samadhi Pada in Roman transliteration as per the sequence.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">The first ten sūtras of the Samādhi Pāda, in order (asked in 2024).</div>
+<table class="ys"><tr><th>No.</th><th>Sūtra (IAST)</th><th>Meaning</th></tr><tr><td>1.1</td><td>atha yogānuśāsanam</td><td>Now, the teaching of yoga</td></tr><tr><td>1.2</td><td>yogaś citta-vṛtti-nirodhaḥ</td><td>Yoga is the stilling of the mind’s movements</td></tr><tr><td>1.3</td><td>tadā draṣṭuḥ svarūpe ’vasthānam</td><td>Then the seer rests in his own nature</td></tr><tr><td>1.4</td><td>vṛtti-sārūpyam itaratra</td><td>Otherwise he takes the form of the movements</td></tr><tr><td>1.5</td><td>vṛttayaḥ pañcatayyaḥ kliṣṭākliṣṭāḥ</td><td>The movements are five, painful or not painful</td></tr><tr><td>1.6</td><td>pramāṇa-viparyaya-vikalpa-nidrā-smṛtayaḥ</td><td>Right knowledge, error, imagination, sleep, memory</td></tr><tr><td>1.7</td><td>pratyakṣānumānāgamāḥ pramāṇāni</td><td>Right knowledge: perception, inference, testimony</td></tr><tr><td>1.8</td><td>viparyayo mithyā-jñānam atad-rūpa-pratiṣṭham</td><td>Error: false knowledge not resting on the real form</td></tr><tr><td>1.9</td><td>śabda-jñānānupātī vastu-śūnyo vikalpaḥ</td><td>Imagination: follows words, has no real object</td></tr><tr><td>1.10</td><td>abhāva-pratyayālambanā vṛttir nidrā</td><td>Sleep: the movement based on the sense of absence</td></tr></table><p>Same set as the 2024 paper. Practise writing it on the <a href="../unit-3-yoga-sutras/notes.html">Yoga Sūtra writing practice page</a>.</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="10" data-t="T2"><div class="mqh"><span class="marks-tag">C5 &#183; 10 marks</span><span class="tier t2">T2</span><span class="topic">Yoga Sutra</span></div>
+<p class="mqt">Note 10 Yogasutras on Yama and Niyama.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Sūtras 2.30 to 2.42, ten of them, in order.</div>
+<table class="ys"><tr><th>No.</th><th>Sūtra (IAST)</th><th>Meaning</th></tr><tr><td>2.30</td><td>ahiṃsā-satyāsteya-brahmacaryāparigrahā yamāḥ</td><td>The yamas</td></tr><tr><td>2.31</td><td>jāti-deśa-kāla-samayānavacchinnāḥ sārvabhaumā mahāvratam</td><td>Universal, unlimited by birth, place, time or situation: the great vow</td></tr><tr><td>2.32</td><td>śauca-santoṣa-tapaḥ-svādhyāyeśvara-praṇidhānāni niyamāḥ</td><td>The niyamas</td></tr><tr><td>2.35</td><td>ahiṃsā-pratiṣṭhāyāṃ tat-sannidhau vaira-tyāgaḥ</td><td>In the presence of one firm in non-harming, enmity is dropped</td></tr><tr><td>2.36</td><td>satya-pratiṣṭhāyāṃ kriyā-phalāśrayatvam</td><td>Firm in truth, his word bears fruit</td></tr><tr><td>2.37</td><td>asteya-pratiṣṭhāyāṃ sarva-ratnopasthānam</td><td>Firm in non-stealing, all wealth comes near</td></tr><tr><td>2.38</td><td>brahmacarya-pratiṣṭhāyāṃ vīrya-lābhaḥ</td><td>Firm in continence, vigour is gained</td></tr><tr><td>2.39</td><td>aparigraha-sthairye janma-kathantā-sambodhaḥ</td><td>Firm in non-possession, knowledge of the how of birth</td></tr><tr><td>2.40</td><td>śaucāt svāṅga-jugupsā parair asaṃsargaḥ</td><td>From purity, distaste for one’s own body and no contact with others</td></tr><tr><td>2.42</td><td>santoṣād anuttamaḥ sukha-lābhaḥ</td><td>From contentment, unsurpassed happiness</td></tr></table><p>Check spelling and numbering against your book; the exam sheet only names the topic.</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="10" data-t="T2"><div class="mqh"><span class="marks-tag">C6 &#183; 10 marks</span><span class="tier t2">T2</span><span class="topic">Yoga Sutra</span></div>
+<p class="mqt">Note 10 Yogasutras on Asana and Pranayama.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Sūtras 2.46 to 2.55: posture, breath and withdrawal of the senses.</div>
+<table class="ys"><tr><th>No.</th><th>Sūtra (IAST)</th><th>Meaning</th></tr><tr><td>2.46</td><td>sthira-sukham āsanam</td><td>Posture is steady and comfortable</td></tr><tr><td>2.47</td><td>prayatna-śaithilyānanta-samāpattibhyām</td><td>By relaxing effort and resting the mind on the infinite</td></tr><tr><td>2.48</td><td>tato dvandvānabhighātaḥ</td><td>From it, no disturbance from the pairs of opposites</td></tr><tr><td>2.49</td><td>tasmin sati śvāsa-praśvāsayor gati-vicchedaḥ prāṇāyāmaḥ</td><td>Prāṇāyāma: the break in the flow of breath</td></tr><tr><td>2.50</td><td>bāhyābhyantara-stambha-vṛttir deśa-kāla-saṅkhyābhiḥ paridṛṣṭo dīrgha-sūkṣmaḥ</td><td>Outer, inner and held breath, measured by place, time and count, long and fine</td></tr><tr><td>2.51</td><td>bāhyābhyantara-viṣayākṣepī caturthaḥ</td><td>The fourth goes beyond the outer and inner</td></tr><tr><td>2.52</td><td>tataḥ kṣīyate prakāśāvaraṇam</td><td>From it the covering of the light wears away</td></tr><tr><td>2.53</td><td>dhāraṇāsu ca yogyatā manasaḥ</td><td>And the mind becomes fit for dhāraṇā</td></tr><tr><td>2.54</td><td>sva-viṣayāsamprayoge cittasya svarūpānukāra ivendriyāṇāṃ pratyāhāraḥ</td><td>Pratyāhāra</td></tr><tr><td>2.55</td><td>tataḥ paramā vaśyatendriyāṇām</td><td>From it, the highest control of the senses</td></tr></table><p>Check spelling and numbering against your book.</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="10" data-t="T2"><div class="mqh"><span class="marks-tag">C7 &#183; 10 marks</span><span class="tier t2">T2</span><span class="topic">Sandhi</span></div>
+<p class="mqt">Discuss the use and variations of Sandhis.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Sandhi (joining) is the change of sounds when two words or parts meet. It is compulsory inside a word and in a compound, and optional between words in a sentence.</div>
+<table><tr><th>Kind</th><th>What meets</th><th>Types and examples</th></tr><tr><td>Svara (ac) sandhi</td><td>vowel + vowel</td><td>Savarṇadīrgha (yoga + anuśāsanam = yogānuśāsanam); Guṇa (svādhyāya + īśvara = svādhyāyeśvara); Vṛddhi (sadā + eva = sadaiva); Ayādi (ne + anam = nayanam)</td></tr><tr><td>Vyañjana (hal) sandhi</td><td>consonant + consonant</td><td>Ścutva (sat + cit = saccit); Ṣṭutva (dhanus + ṭaṅkāraḥ = dhanuṣṭaṅkāraḥ); anusvāra (sam + yoga = saṃyoga)</td></tr><tr><td>Visarga sandhi</td><td>visarga + any sound</td><td>saḥ + api = so ’pi; yogaḥ + citta = yogaś citta</td></tr></table><p><b>Use.</b> It makes speech smooth, it shapes the verse, and the Yoga Sūtra and Haṭha Pradīpikā are full of it (yogānuśāsanam, tasyāpi, svarūpe ’vasthānam). To give the padaccheda, anvaya and pratipadārtha you must first split the sandhi (viccheda). Marks: introduction (2), kinds with examples (6), use (2).</p>
+<p class="pts"><span class="src cls">class</span> <span class="src gen">general</span></p>
+</div></details></div>
+<div class="mq" data-m="10" data-t="T2"><div class="mqh"><span class="marks-tag">C8 &#183; 10 marks</span><span class="tier t2">T2</span><span class="topic">Hatha Pradipika</span></div>
+<p class="mqt">Write a sloka of Hatha Pradipika on Asana or Pranayama and explain Anvaya, Pratipadartha, Bhava.</p>
+<details class="ans"><summary>Tap to reveal answer</summary><div class="ansb">
+<div class="hi">Two short verses to keep ready: on āsana (the first limb) and on prāṇāyāma (HYP 2.2).</div>
+<p><b>Āsana.</b> हठस्य प्रथमाङ्गत्वादासनं पूर्वमुच्यते । कुर्यात्तदासनं स्थैर्यमारोग्यं चाङ्गलाघवम् ॥<br><i>haṭhasya prathamāṅgatvād āsanaṃ pūrvam ucyate | kuryāt tad āsanaṃ sthairyam ārogyaṃ cāṅga-lāghavam ||</i></p><p>Anvaya: haṭhasya prathamāṅgatvāt āsanaṃ pūrvam ucyate; tat āsanaṃ kuryāt (yataḥ) sthairyam ārogyam aṅga-lāghavam (bhavati). Words: prathama-aṅgatvāt = because it is the first limb; pūrvam = first; ucyate = is said; sthairyam = steadiness; ārogyam = health; aṅga-lāghavam = lightness of the body. Bhāva: āsana is taught first because it is the first limb of haṭha yoga; it gives steadiness, health and a light body. (Some editions number it 1.17, others 1.19.)</p><p><b>Prāṇāyāma, HYP 2.2.</b> चले वाते चलं चित्तं निश्चले निश्चलं भवेत् । योगी स्थाणुत्वमाप्नोति ततो वायुं निरोधयेत् ॥<br><i>cale vāte calaṃ cittaṃ niścale niścalaṃ bhavet | yogī sthāṇutvam āpnoti tato vāyuṃ nirodhayet ||</i></p><p>Anvaya: vāte cale cittaṃ calam; niścale (vāte) niścalaṃ bhavet; yogī sthāṇutvam āpnoti; tataḥ vāyuṃ nirodhayet. Words: vāte = when the breath; cale = moves; cittam = mind; niścale = when steady; sthāṇutvam = steadiness like a post; nirodhayet = should restrain. Bhāva: when the breath moves the mind moves, when the breath is still the mind is still; so the yogi gains steadiness and should control the breath.</p><p><b>Check:</b> copy both verses from your textbook and confirm the numbers.</p>
+<p class="pts"><span class="src gen">general</span></p>
+</div></details></div>
+</section>
+<script>
+(function(){
+  var bar=document.getElementById('mqbar'); if(!bar) return;
+  var btns=bar.querySelectorAll('button');
+  btns.forEach(function(b){ b.addEventListener('click',function(){
+    var f=b.getAttribute('data-f'), cards=document.querySelectorAll('.mq');
+    if(f==='reveal'||f==='hide'){ document.querySelectorAll('.mq details.ans').forEach(function(d){ if(f==='reveal') d.setAttribute('open',''); else d.removeAttribute('open'); }); return; }
+    btns.forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on');
+    cards.forEach(function(c){ c.style.display=(f==='all'||c.getAttribute('data-m')===f||c.getAttribute('data-t')===f)?'':'none'; });
+  }); });
+})();
+</script>
+</main>
+</div>
+
+<script>
+(function(){
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.section'));
+  var navItems = Array.prototype.slice.call(document.querySelectorAll('.nav-item'));
+  var sidebar = document.getElementById('sidebar');
+  var scrim = document.getElementById('scrim');
+  var menuBtn = document.getElementById('menuBtn');
+  var searchEl = document.getElementById('search');
+
+  function setActive(id){
+    navItems.forEach(function(b){ b.classList.toggle('active', b.dataset.target === id); });
+  }
+  function closeSidebar(){ if (window.innerWidth <= 860){ sidebar.classList.remove('open'); scrim.classList.remove('show'); } }
+  function openSidebar(){ sidebar.classList.add('open'); scrim.classList.add('show'); }
+
+  navItems.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById('sec-' + btn.dataset.target);
+      if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      try { history.replaceState(null, '', '#' + btn.dataset.target); } catch(e){}
+      setActive(btn.dataset.target);
+      closeSidebar();
+    });
+  });
+  menuBtn.addEventListener('click', openSidebar);
+  scrim.addEventListener('click', closeSidebar);
+
+  searchEl.addEventListener('input', function(){
+    var q = searchEl.value.trim().toLowerCase();
+    navItems.forEach(function(btn){
+      btn.hidden = q.length > 0 && btn.textContent.toLowerCase().indexOf(q) === -1;
+    });
+  });
+
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) setActive(e.target.id.replace('sec-','')); });
+    }, {rootMargin:'-20% 0px -70% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('.recall-card')).forEach(function(card){
+    card.addEventListener('click', function(){ card.classList.toggle('flipped'); });
+  });
+
+  var hash = (location.hash || '').replace('#','');
+  if (hash && document.getElementById('sec-' + hash)){
+    document.getElementById('sec-' + hash).scrollIntoView();
+    setActive(hash);
+  } else { setActive('overview'); }
+
+  var opened = [];
+  window.addEventListener('beforeprint', function(){
+    Array.prototype.slice.call(document.querySelectorAll('details.deeper')).forEach(function(d){ if (!d.open){ d.open = true; opened.push(d); } });
+  });
+  window.addEventListener('afterprint', function(){ opened.forEach(function(d){ d.open = false; }); opened = []; });
+})();
+</script>
