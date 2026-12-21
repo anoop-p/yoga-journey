@@ -1,0 +1,420 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T4 Practice: Rāma in the Seven Cases</title>
+<style>
+  :root{
+    --bg:#f3f1ea; --surface:#ffffff; --surface-2:#ebe7db; --border:#d9d3c2;
+    --ink:#1e231f; --ink-soft:#4d5449; --muted:#7a8072;
+    --accent:#b1502e; --accent-soft:#f0dccd;
+    --teal:#2f6a5e; --teal-soft:#dde9e4;
+    --gold:#a9822c; --gold-soft:#f1e6c9;
+    --code-bg:#eae5d6;
+    --shadow: 0 1px 2px rgba(30,35,31,.06), 0 8px 24px -12px rgba(30,35,31,.18);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#181a16; --surface:#212420; --surface-2:#262924; --border:#3a3d35;
+      --ink:#ece8dd; --ink-soft:#c3c2b5; --muted:#8d9285;
+      --accent:#e0895f; --accent-soft:#3a2a20;
+      --teal:#7fbfae; --teal-soft:#213330;
+      --gold:#d9b862; --gold-soft:#3a3016;
+      --code-bg:#2a2c24;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#181a16; --surface:#212420; --surface-2:#262924; --border:#3a3d35;
+    --ink:#ece8dd; --ink-soft:#c3c2b5; --muted:#8d9285;
+    --accent:#e0895f; --accent-soft:#3a2a20;
+    --teal:#7fbfae; --teal-soft:#213330;
+    --gold:#d9b862; --gold-soft:#3a3016;
+    --code-bg:#2a2c24;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"IBM Plex Sans", -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,h4{ font-family:"Fraunces", Georgia, serif; font-weight:600; text-wrap:balance; margin:0 0 .4em; color:var(--ink); }
+  p{ line-height:1.62; margin:0 0 1em; color:var(--ink-soft); max-width:66ch; }
+  code, .mono{ font-family:"IBM Plex Mono", ui-monospace, monospace; }
+  a{ color:var(--accent); }
+  .app{ display:flex; min-height:100%; }
+  .sidebar{ width:280px; flex-shrink:0; background:var(--surface); border-right:1px solid var(--border); position:sticky; top:0; height:100vh; overflow-y:auto; padding:20px 14px 40px; }
+  .brand{ display:flex; flex-direction:column; gap:2px; padding:6px 10px 18px; border-bottom:1px solid var(--border); margin-bottom:14px; }
+  .back-link{ display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); text-decoration:none; padding:2px 10px 10px; }
+  .back-link:hover{ color:var(--accent); }
+  .brand .eyebrow{ font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--teal); font-weight:600; }
+  .brand h1{ font-size:20px; margin:2px 0 0; }
+  .search{ width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); font-size:13px; font-family:inherit; margin-bottom:14px; }
+  .search:focus{ outline:2px solid var(--accent); outline-offset:1px; }
+  .search::placeholder{ color:var(--muted); }
+  nav.tree{ display:flex; flex-direction:column; gap:2px; }
+  .tree button.nav-item{ all:unset; cursor:pointer; display:flex; align-items:baseline; gap:8px; padding:8px 10px; border-radius:7px; font-size:13.5px; color:var(--ink-soft); line-height:1.35; }
+  .tree button.nav-item .num{ font-family:"IBM Plex Mono", monospace; font-size:11px; color:var(--muted); min-width:16px; }
+  .tree button.nav-item:hover{ background:var(--surface-2); color:var(--ink); }
+  .tree button.nav-item.active{ background:var(--accent-soft); color:var(--accent); font-weight:600; }
+  .tree button.nav-item.active .num{ color:var(--accent); }
+  .tree .nav-item[hidden]{ display:none; }
+  .sidebar-footer{ margin-top:22px; padding-top:14px; border-top:1px solid var(--border); font-size:11.5px; color:var(--muted); line-height:1.5; }
+  main{ flex:1; min-width:0; padding:36px clamp(18px, 5vw, 64px) 100px; }
+  .section{ max-width:760px; margin:0 auto 88px; scroll-margin-top:24px; }
+  .section[hidden]{ display:none; }
+  .kicker{ display:inline-flex; align-items:center; gap:8px; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); font-weight:600; margin-bottom:10px; }
+  .section h2{ font-size:30px; margin-bottom:6px; }
+  .section .dek{ font-size:15px; color:var(--muted); margin-bottom:28px; max-width:60ch; }
+  .card{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px 22px; box-shadow:var(--shadow); margin-bottom:18px; }
+  .card h3{ font-size:16px; margin-bottom:10px; }
+  .card h3 .tag{ display:inline-block; font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:.04em; text-transform:uppercase; background:var(--teal-soft); color:var(--teal); padding:2px 7px; border-radius:5px; margin-right:9px; vertical-align:middle; position:relative; top:-1px; }
+  .dsf{ display:flex; flex-direction:column; gap:10px; }
+  .dsf .row{ display:grid; grid-template-columns:84px 1fr; gap:14px; align-items:start; }
+  .dsf .row .label{ font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--accent); padding-top:2px; }
+  .dsf .row p{ margin:0; font-size:14.5px; }
+  @media (max-width:480px){ .dsf .row{ grid-template-columns:1fr; gap:3px; } }
+  ul.notes{ margin:0 0 1em; padding-left:1.1em; color:var(--ink-soft); font-size:14.5px; line-height:1.6; }
+  ul.notes li{ margin-bottom:5px; }
+  ul.notes ul{ margin-top:5px; }
+  .mal{ color:var(--muted); font-style:italic; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:640px){ .grid2{ grid-template-columns:1fr; } }
+  .stat-strip{ display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 22px; }
+  .stat{ background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; min-width:120px; }
+  .stat .v{ font-family:"IBM Plex Mono", monospace; font-size:17px; font-weight:600; color:var(--ink); }
+  .stat .k{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  th,td{ text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th{ font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  td{ color:var(--ink-soft); }
+  .table-wrap{ overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--surface); box-shadow:var(--shadow); margin-bottom:18px; }
+  .table-wrap table{ margin:0; }
+  .table-wrap th, .table-wrap td{ padding:11px 14px; }
+  .flow{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0 22px; font-size:13.5px; font-family:"IBM Plex Mono", monospace; }
+  .flow .step{ background:var(--teal-soft); color:var(--teal); border-radius:7px; padding:6px 11px; font-weight:600; }
+  .flow .arrow{ color:var(--muted); }
+  figure{ margin:0 0 22px; }
+  figure img{ width:100%; border-radius:12px; border:1px solid var(--border); box-shadow:var(--shadow); display:block; }
+  figcaption{ font-size:12px; color:var(--muted); margin-top:8px; text-align:center; }
+  .figure-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0 0 22px; }
+  .figure-grid figure{ margin:0; }
+  @media (max-width:640px){ .figure-grid{ grid-template-columns:1fr; } }
+  .source-note{ font-size:12px; color:var(--muted); border-top:1px dashed var(--border); padding-top:12px; margin-top:6px; }
+  .layer-nav{ display:flex; gap:4px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:4px; margin-bottom:18px; }
+  .layer-nav button{ all:unset; cursor:pointer; flex:1; text-align:center; padding:9px 6px; border-radius:7px; font-size:12.5px; font-weight:600; color:var(--muted); }
+  .layer-nav button .n{ display:block; font-family:"IBM Plex Mono", monospace; font-size:9.5px; letter-spacing:.05em; text-transform:uppercase; font-weight:500; opacity:.75; margin-bottom:2px; }
+  .layer-nav button.active{ background:var(--surface); color:var(--accent); box-shadow:var(--shadow); }
+  .layer-panel[hidden]{ display:none; }
+  .layer-panel{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px 24px; box-shadow:var(--shadow); margin-bottom:18px; }
+  .layer-panel .story p{ font-size:14.5px; max-width:none; }
+  .layer-panel .story p b{ color:var(--ink); }
+  .analogy{ background:var(--teal-soft); border-radius:9px; padding:12px 15px; font-size:13.5px; color:var(--ink); margin:14px 0; }
+  .analogy b{ display:block; font-family:"IBM Plex Mono", monospace; font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:var(--teal); margin-bottom:4px; }
+  .marks-tag{ display:inline-block; font-family:"IBM Plex Mono", monospace; font-size:10px; text-transform:uppercase; letter-spacing:.04em; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:5px; margin-bottom:12px; }
+  .practice-link{ border-left:3px solid var(--gold); background:var(--gold-soft); border-radius:8px; padding:12px 15px; margin:12px 0; font-size:13.5px; }
+  .practice-link b{ display:block; font-family:"IBM Plex Mono", monospace; font-size:10px; text-transform:uppercase; letter-spacing:.04em; color:var(--gold); margin-bottom:4px; }
+  .recall-strip{ display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:10px; }
+  .recall-card{ background:var(--surface-2); border:1px solid var(--border); border-radius:9px; padding:11px 13px; cursor:pointer; user-select:none; }
+  .recall-card .q{ font-size:12.5px; color:var(--ink); font-weight:600; }
+  .recall-card .a{ font-size:12.5px; color:var(--accent); margin-top:6px; display:none; }
+  .recall-card.flipped .a{ display:block; }
+  .recall-card.flipped .q{ color:var(--muted); font-weight:500; }
+  .recall-hint{ font-size:11.5px; color:var(--muted); margin-bottom:10px; }
+  .mobile-bar{ display:none; position:sticky; top:0; z-index:20; background:var(--surface); border-bottom:1px solid var(--border); padding:12px 16px; padding-top: calc(12px + env(safe-area-inset-top, 0px)); align-items:center; gap:10px; }
+  .mobile-bar button{ all:unset; cursor:pointer; display:flex; flex-direction:column; gap:3px; padding:6px; }
+  .mobile-bar button span{ width:18px; height:2px; background:var(--ink); border-radius:2px; }
+  .mobile-bar .title{ font-family:"Fraunces", serif; font-weight:600; font-size:16px; }
+  @media (max-width: 860px){
+    .sidebar{ position:fixed; left:0; top:0; bottom:0; z-index:30; transform:translateX(-100%); transition:transform .22s ease; width:82vw; max-width:320px; box-shadow:0 0 0 100vmax rgba(0,0,0,0); }
+    .sidebar.open{ transform:translateX(0); box-shadow:0 0 40px rgba(0,0,0,.25); }
+    .mobile-bar{ display:flex; }
+    main{ padding-top:28px; }
+    .scrim{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:25; }
+    .scrim.show{ display:block; }
+  }
+<style>
+  html{ scroll-behavior:smooth; }
+  .tree button.nav-item.done{ }
+  .section{ max-width:900px; margin:0 auto 96px; }
+  .section > .dek{ max-width:64ch; }
+  .sec-head{ border-top:3px solid var(--accent); padding-top:18px; margin-bottom:22px; }
+  h3.sub{ font-size:19px; margin:34px 0 12px; color:var(--ink); }
+  h3.sub .n{ font-family:"IBM Plex Mono", monospace; font-size:11px; color:var(--accent); letter-spacing:.06em; margin-right:8px; }
+  .spread{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:22px; align-items:start; margin:0 0 24px; }
+  .spread.rev{ grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); }
+  .spread.wide{ grid-template-columns:1fr; }
+  @media (max-width:760px){ .spread, .spread.rev{ grid-template-columns:1fr; } }
+  .fig{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px; box-shadow:var(--shadow); margin:0; }
+  .fig svg, .fig img{ width:100%; height:auto; display:block; border:0; box-shadow:none; border-radius:6px; }
+  .fig figcaption{ font-size:12px; color:var(--muted); margin-top:8px; text-align:center; }
+  .fig.photo img{ background:#fff; }
+  ol.key{ list-style:none; counter-reset:k; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
+  ol.key li{ counter-increment:k; position:relative; padding-left:34px; font-size:14px; line-height:1.5; color:var(--ink-soft); }
+  ol.key li::before{ content:counter(k); position:absolute; left:0; top:1px; width:23px; height:23px; border-radius:50%; background:var(--accent); color:#fff; font:600 11.5px/23px "IBM Plex Mono", monospace; text-align:center; }
+  ol.key li b{ color:var(--ink); }
+  ul.plain{ margin:0 0 .9em; padding-left:1.15em; font-size:14.5px; line-height:1.6; color:var(--ink-soft); }
+  ul.plain li{ margin-bottom:4px; } ul.plain li b{ color:var(--ink); }
+  .blk{ border-left:4px solid var(--border); background:var(--surface); border-radius:0 10px 10px 0; padding:13px 17px; margin:0 0 14px; box-shadow:var(--shadow); }
+  .blk > .lbl{ display:block; font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; font-weight:600; margin-bottom:6px; }
+  .blk p{ font-size:14.5px; max-width:none; margin:0 0 .7em; } .blk p:last-child{ margin-bottom:0; }
+  .blk ul.plain:last-child{ margin-bottom:0; }
+  .blk.und{ border-left-color:var(--teal); } .blk.und > .lbl{ color:var(--teal); }
+  .blk.know{ border-left-color:var(--ink-soft); } .blk.know > .lbl{ color:var(--ink-soft); }
+  .blk.mem{ border-left-color:var(--gold); background:var(--gold-soft); } .blk.mem > .lbl{ color:var(--gold); }
+  .blk.conf{ border-left-color:var(--accent); } .blk.conf > .lbl{ color:var(--accent); }
+  .blk.exam{ border-left-color:var(--accent); background:var(--accent-soft); } .blk.exam > .lbl{ color:var(--accent); }
+  .blk.say{ border-left-color:var(--teal); background:var(--teal-soft); } .blk.say > .lbl{ color:var(--teal); }
+  .blk.say p{ font-style:italic; color:var(--ink); }
+  .cols2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; } @media (max-width:760px){ .cols2{ grid-template-columns:1fr; } }
+  details.deeper{ border:1px dashed var(--border); border-radius:10px; padding:0; margin:0 0 16px; background:var(--surface); }
+  details.deeper > summary{ cursor:pointer; padding:11px 16px; font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); font-weight:600; list-style:none; }
+  details.deeper > summary::-webkit-details-marker{ display:none; }
+  details.deeper > summary::before{ content:"+ "; color:var(--accent); }
+  details.deeper[open] > summary::before{ content:"\2212 "; }
+  details.deeper > .inner{ padding:2px 18px 14px; }
+  details.deeper p{ font-size:14px; max-width:none; }
+  .src{ display:inline-block; font-family:"IBM Plex Mono", monospace; font-size:9.5px; letter-spacing:.04em; text-transform:uppercase; padding:1px 6px; border-radius:4px; vertical-align:1px; margin-left:4px; font-weight:600; white-space:nowrap; }
+  .src.cls{ background:var(--teal-soft); color:var(--teal); }
+  .src.gen{ background:var(--gold-soft); color:var(--gold); }
+  .honest{ font-size:13px; color:var(--muted); border:1px dashed var(--border); border-radius:9px; padding:10px 14px; margin:0 0 16px; line-height:1.55; }
+  .honest b{ color:var(--ink-soft); }
+  .chk{ list-style:none; padding:0; margin:0; }
+  .chk li{ position:relative; padding-left:26px; margin-bottom:5px; font-size:14px; color:var(--ink); line-height:1.5; }
+  .chk li::before{ content:""; position:absolute; left:2px; top:3px; width:13px; height:13px; border:2px solid var(--accent); border-radius:3px; }
+  /* svg helpers */
+  svg .t{ font-family:"IBM Plex Sans", sans-serif; font-size:12px; fill:var(--ink); }
+  svg .tb{ font-weight:600; } svg .ts{ font-size:10.5px; fill:var(--ink-soft); } svg .tm{ fill:var(--muted); font-size:10.5px; }
+  svg .tc{ text-anchor:middle; } svg .te{ text-anchor:end; }
+  svg .ln{ stroke:var(--ink-soft); stroke-width:1.5; fill:none; stroke-linecap:round; }
+  svg .lnt{ stroke:var(--muted); stroke-width:1; fill:none; stroke-dasharray:3 3; }
+  svg .fa{ fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.5; }
+  svg .ft{ fill:var(--teal-soft); stroke:var(--teal); stroke-width:1.5; }
+  svg .fg{ fill:var(--gold-soft); stroke:var(--gold); stroke-width:1.5; }
+  svg .fs{ fill:var(--surface-2); stroke:var(--border); stroke-width:1.5; }
+  svg .fw{ fill:var(--surface); stroke:var(--ink-soft); stroke-width:1.5; }
+  svg .ca{ stroke:var(--accent); stroke-width:2.2; fill:none; } svg .ct{ stroke:var(--teal); stroke-width:2.2; fill:none; }
+  svg .bd circle{ fill:var(--accent); } svg .bd text{ fill:#fff; font:600 11px "IBM Plex Mono", monospace; text-anchor:middle; }
+  svg .pt{ fill:var(--accent); }
+  .cmp td:first-child{ font-weight:600; color:var(--ink); white-space:nowrap; }
+  .cmp td.in{ background:var(--teal-soft); } .cmp td.out{ background:var(--accent-soft); }
+  .src-foot{ font-size:12px; color:var(--muted); border-top:1px dashed var(--border); padding-top:12px; margin-top:6px; }
+  .hide-sm-print{ }
+  @media print{
+    @page{ size:A4; margin:12mm; }
+    body{ background:#fff; }
+    .sidebar, .mobile-bar, .scrim{ display:none !important; }
+    main{ padding:0; } .section{ max-width:none; margin:0 0 10mm; }
+    .blk, .fig, .spread, .table-wrap{ break-inside:avoid; box-shadow:none; }
+    details.deeper > summary{ color:#000; }
+    .recall-card .a{ display:block; } .recall-card{ break-inside:avoid; }
+    h2, h3.sub{ break-after:avoid; }
+  }
+
+  .src.add{ background:var(--accent-soft); color:var(--accent); }
+  .mq{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:0 0 14px; }
+  .mq .mqh{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+  .mq .marks-tag{ margin-bottom:0; }
+  .mq .topic{ font-size:11px; color:var(--muted); }
+  .mq .mqt{ font-weight:600; color:var(--ink); margin:0 0 10px; max-width:none; }
+  .mq details.ans > summary{ cursor:pointer; list-style:none; display:inline-block; padding:6px 12px; border-radius:8px; background:var(--teal-soft); color:var(--teal); font-size:13px; font-weight:600; }
+  .mq details.ans > summary::-webkit-details-marker{ display:none; }
+  .mq details.ans[open] > summary{ background:var(--surface-2); color:var(--muted); }
+  .mq .ansb{ margin-top:12px; border-top:1px dashed var(--border); padding-top:10px; }
+  .mq .ansb ul,.mq .ansb ol{ color:var(--ink-soft); line-height:1.6; margin:0 0 10px; padding-left:22px; }
+  .mq .ansb p{ margin:0 0 8px; }
+  .mq .ansb .pts{ font-size:12.5px; color:var(--muted); }
+  .mq .ansb .pts b{ color:var(--teal); }
+  .mq .ansb .hi{ background:var(--teal-soft); border-radius:8px; padding:8px 12px; margin:0 0 10px; color:var(--ink); }
+  .mqbar{ display:flex; gap:8px; flex-wrap:wrap; margin:0 0 16px; position:sticky; top:0; z-index:5; background:var(--bg); padding:8px 0; }
+  .mqbar button{ font:inherit; font-size:13px; padding:6px 12px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--ink-soft); cursor:pointer; }
+  .mqbar button.on{ background:var(--accent); color:#fff; border-color:var(--accent); }
+</style>
+<style>
+  .toolbar{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:0 0 18px; }
+  .toolbar button{ font:inherit; font-size:13px; padding:8px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--ink); cursor:pointer; }
+  .toolbar button:hover{ border-color:var(--accent); color:var(--accent); }
+  .tbhint{ font-size:12.5px; color:var(--muted); }
+  .sutra{ background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow); padding:14px 18px 14px; margin:0 0 14px; max-width:760px; }
+  .shead{ display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; }
+  .sno{ font-family:"IBM Plex Mono", monospace; font-size:12px; color:var(--teal); font-weight:600; letter-spacing:.04em; }
+  .sdone{ font-size:12.5px; color:var(--muted); cursor:pointer; display:flex; align-items:center; gap:6px; }
+  .sdev{ font-family:"Noto Sans Devanagari","Kohinoor Devanagari",sans-serif; font-size:30px; line-height:1.5; margin:2px 0 6px; }
+  .sroman{ font-family:"IBM Plex Mono", monospace; font-size:16px; color:var(--accent); font-weight:600; margin-bottom:4px; }
+  .smean{ font-size:14px; color:var(--ink-soft); margin-bottom:8px; }
+  .ssplit, .swatch{ font-size:13px; color:var(--muted); line-height:1.5; margin-top:3px; }
+  .ssplit b, .swatch b{ color:var(--ink-soft); }
+  .sutra.is-done{ border-left:4px solid var(--teal); }
+  body.hide-roman .hide-able{ visibility:hidden; }
+  ol.steps{ max-width:62ch; line-height:1.65; }
+  @media (max-width:640px){ .sdev{ font-size:25px; } }
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+  .vcard{ max-width:820px; }
+  .vrole{ font-size:15px; font-weight:600; margin:2px 0 10px; color:var(--ink); }
+  .vrole span{ font-weight:400; color:var(--muted); font-size:13px; }
+  .forms{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .fm{ background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:9px 10px 10px; cursor:pointer; min-width:0; }
+  .fnum{ font-family:"IBM Plex Mono", monospace; font-size:11px; color:var(--teal); text-transform:uppercase; letter-spacing:.04em; margin-bottom:3px; }
+  .fnum span{ color:var(--muted); text-transform:none; letter-spacing:0; }
+  .fdev{ font-family:"Noto Sans Devanagari","Kohinoor Devanagari",sans-serif; font-size:24px; line-height:1.45; overflow-wrap:anywhere; }
+  .from{ font-family:"IBM Plex Mono", monospace; font-size:14px; color:var(--accent); font-weight:600; overflow-wrap:anywhere; }
+  .fhint{ font-size:12.5px; color:var(--ink-soft); margin-top:4px; }
+  body.cover .fm:not(.shown) .fdev, body.cover .fm:not(.shown) .from{ visibility:hidden; }
+  body.cover .fm:not(.shown){ border-style:dashed; }
+  .drillbox{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; max-width:620px; box-shadow:var(--shadow); margin-bottom:12px; }
+  .dq{ font-size:18px; margin-bottom:8px; }
+  .da{ min-height:56px; margin-bottom:8px; }
+  .da .fdev{ font-size:30px; } .da .from{ font-size:16px; }
+  @media (max-width:520px){ .forms{ gap:6px; } .fm{ padding:7px 7px 8px; } .fdev{ font-size:19px; } .from{ font-size:12px; } .fhint{ font-size:11px; } .fnum span{ display:none; } }
+</style>
+<div class="mobile-bar">
+  <button id="menuBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <div class="title">Practice: Rāma in the Seven Cases</div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <a class="back-link" href="../index.html">&larr; T4 &middot; Basics of Sanskrit</a>
+    <div class="brand">
+      <div class="eyebrow">DSCC-19 &middot; Basics of Sanskrit</div>
+      <h1>Practice: Rāma in the Seven Cases</h1>
+    </div>
+    <input class="search" id="search" type="text" placeholder="Search topics&hellip;" autocomplete="off">
+    <nav class="tree" id="tree">
+      <button class="nav-item" data-target="guide"><span class="num">01</span><span>Read this first</span></button>
+      <button class="nav-item" data-target="forms"><span class="num">02</span><span>Rāma: 8 cards</span></button>
+      <button class="nav-item" data-target="patterns"><span class="num">03</span><span>Patterns that help</span></button>
+      <button class="nav-item" data-target="routine"><span class="num">04</span><span>How to practise</span></button>
+      <button class="nav-item" data-target="drill"><span class="num">05</span><span>Quick drill</span></button>
+      <button class="nav-item" data-target="more"><span class="num">06</span><span>More stems (to add)</span></button>
+    </nav>
+    <div class="sidebar-footer">Basics of Sanskrit &middot; Semester 1</div>
+  </aside>
+
+  <main id="main">
+
+<section class="section" id="sec-guide">
+<div class="sec-head"><div class="kicker">01 &#183; Read this first</div><h2>Rāma in the seven cases</h2><p class="dek">The forms of one word, written and said until they come by themselves.</p></div>
+<p>Rāma is the model word for every masculine word ending in <b>-a</b>. Learn its 21 forms (7 cases × 3 numbers) plus the calling form, and you can read thousands of words, including most of the nouns in the Yoga Sūtra and Haṭha Pradīpikā. This page is for practice: write each card, say it aloud, then cover it and recall.</p><p>Each card is one case (vibhakti), with its three numbers: <b>eka</b> (one), <b>dvi</b> (two), <b>bahu</b> (many). The class counts seven cases plus the calling form <b>sambodhana</b>, which is the eighth card here. <span class="src cls">class</span></p><p class="honest"><b>Honest note.</b> The forms are standard Sanskrit grammar <span class="src gen">general</span> and match the full declension tables in the Unit 1 notes (the textbook tables). The small English hints under each form are mine <span class="src add">added</span>, to help you recall which form is which. Check each form against your teacher's book.</p></section>
+<section class="section" id="sec-forms">
+<div class="sec-head"><div class="kicker">02 &#183; The forms</div><h2>Rāma: eight cards</h2><p class="dek">Seven cases and the calling form, three numbers each.</p></div>
+<div class="toolbar"><button type="button" id="tg-cover">Cover the forms (test yourself)</button><button type="button" id="tg-reveal" hidden>Show all forms</button><span class="tbhint">With the forms covered, the English hint stays. Say the form, write it, then tap its box to check.</span></div><div class="sutra vcard" id="v1"><div class="shead"><span class="sno">1 · prathamā · प्रथमा</span><label class="sdone"><input type="checkbox" data-sid="v1"> practised</label></div><div class="vrole">The doer <span>(prathamā)</span></div><div class="forms"><div class="fm" tabindex="0"><div class="fnum">eka<span> · एकवचनम्</span></div><div class="fdev">रामः</div><div class="from">rāmaḥ</div><div class="fhint">Rāma (does it)</div></div><div class="fm" tabindex="0"><div class="fnum">dvi<span> · द्विवचनम्</span></div><div class="fdev">रामौ</div><div class="from">rāmau</div><div class="fhint">two Rāmas</div></div><div class="fm" tabindex="0"><div class="fnum">bahu<span> · बहुवचनम्</span></div><div class="fdev">रामाः</div><div class="from">rāmāḥ</div><div class="fhint">Rāmas</div></div></div></div><div class="sutra vcard" id="v2"><div class="shead"><span class="sno">2 · dvitīyā · द्वितीया</span><label class="sdone"><input type="checkbox" data-sid="v2"> practised</label></div><div class="vrole">The thing acted on <span>(dvitīyā)</span></div><div class="forms"><div class="fm" tabindex="0"><div class="fnum">eka<span> · एकवचनम्</span></div><div class="fdev">रामम्</div><div class="from">rāmam</div><div class="fhint">Rāma (acted on)</div></div><div class="fm" tabindex="0"><div class="fnum">dvi<span> · द्विवचनम्</span></div><div class="fdev">रामौ</div><div class="from">rāmau</div><div class="fhint">two Rāmas</div></div><div class="fm" tabindex="0"><div class="fnum">bahu<span> · बहुवचनम्</span></div><div class="fdev">रामान्</div><div class="from">rāmān</div><div class="fhint">Rāmas</div></div></div></div><div class="sutra vcard" id="v3"><div class="shead"><span class="sno">3 · tṛtīyā · तृतीया</span><label class="sdone"><input type="checkbox" data-sid="v3"> practised</label></div><div class="vrole">With, by <span>(tṛtīyā)</span></div><div class="forms"><div class="fm" tabindex="0"><div class="fnum">eka<span> · एकवचनम्</span></div><div class="fdev">रामेण</div><div class="from">rāmeṇa</div><div class="fhint">with or by Rāma</div></div><div class="fm" tabindex="0"><div class="fnum">dvi<span> · द्विवचनम्</span></div><div class="fdev">रामाभ्याम्</div><div class="from">rāmābhyām</div><div class="fhint">with or by two Rāmas</div></div><div class="fm" tabindex="0"><div class="fnum">bahu<span> · बहुवचनम्</span></div><div class="fdev">रामैः</div><div class="from">rāmaiḥ</div><div class="fhint">with or by Rāmas</div></div></div></div><div class="sutra vcard" id="v4"><div class="shead"><span class="sno">4 · caturthī · चतुर्थी</span><label class="sdone"><input type="checkbox" data-sid="v4"> practised</label></div><div class="vrole">For, to <span>(caturthī)</span></div><div class="forms"><div class="fm" tabindex="0"><div class="fnum">eka<span> · एकवचनम्</span></div><div class="fdev">रामाय</div><div class="from">rāmāya</div><div class="fhint">for Rāma</div></div><div class="fm" tabindex="0"><div class="fnum">dvi<span> · द्विवचनम्</span></div><div class="fdev">रामाभ्याम्</div><div class="from">rāmābhyām</div><div class="fhint">for two Rāmas</div></div><div class="fm" tabindex="0"><div class="fnum">bahu<span> · बहुवचनम्</span></div><div class="fdev">रामेभ्यः</div><div class="from">rāmebhyaḥ</div><div class="fhint">for Rāmas</div></div></div></div><div class="sutra vcard" id="v5"><div class="shead"><span class="sno">5 · pañcamī · पञ्चमी</span><label class="sdone"><input type="checkbox" data-sid="v5"> practised</label></div><div class="vrole">From <span>(pañcamī)</span></div><div class="forms"><div class="fm" tabindex="0"><div class="fnum">eka<span> · एकवचनम्</span></div><div class="fdev">रामात्</div><div class="from">rāmāt</div><div class="fhint">from Rāma</div></div><div class="fm" tabindex="0"><div class="fnum">dvi<span> · द्विवचनम्</span></div><div class="fdev">रामाभ्याम्</div><div class="from">rāmābhyām</div><div class="fhint">from two Rāmas</div></div><div class="fm" tabindex="0"><div class="fnum">bahu<span> · बहुवचनम्</span></div><div class="fdev">रामेभ्यः</div><div class="from">rāmebhyaḥ</div><div class="fhint">from Rāmas</div></div></div></div><div class="sutra vcard" id="v6"><div class="shead"><span class="sno">6 · ṣaṣṭhī · षष्ठी</span><label class="sdone"><input type="checkbox" data-sid="v6"> practised</label></div><div class="vrole">Of <span>(ṣaṣṭhī)</span></div><div class="forms"><div class="fm" tabindex="0"><div class="fnum">eka<span> · एकवचनम्</span></div><div class="fdev">रामस्य</div><div class="from">rāmasya</div><div class="fhint">of Rāma</div></div><div class="fm" tabindex="0"><div class="fnum">dvi<span> · द्विवचनम्</span></div><div class="fdev">रामयोः</div><div class="from">rāmayoḥ</div><div class="fhint">of two Rāmas</div></div><div class="fm" tabindex="0"><div class="fnum">bahu<span> · बहुवचनम्</span></div><div class="fdev">रामाणाम्</div><div class="from">rāmāṇām</div><div class="fhint">of Rāmas</div></div></div></div><div class="sutra vcard" id="v7"><div class="shead"><span class="sno">7 · saptamī · सप्तमी</span><label class="sdone"><input type="checkbox" data-sid="v7"> practised</label></div><div class="vrole">In, on <span>(saptamī)</span></div><div class="forms"><div class="fm" tabindex="0"><div class="fnum">eka<span> · एकवचनम्</span></div><div class="fdev">रामे</div><div class="from">rāme</div><div class="fhint">in or on Rāma</div></div><div class="fm" tabindex="0"><div class="fnum">dvi<span> · द्विवचनम्</span></div><div class="fdev">रामयोः</div><div class="from">rāmayoḥ</div><div class="fhint">in or on two Rāmas</div></div><div class="fm" tabindex="0"><div class="fnum">bahu<span> · बहुवचनम्</span></div><div class="fdev">रामेषु</div><div class="from">rāmeṣu</div><div class="fhint">in or on Rāmas</div></div></div></div><div class="sutra vcard" id="v8"><div class="shead"><span class="sno">8 · sambodhana · सम्बोधनम्</span><label class="sdone"><input type="checkbox" data-sid="v8"> practised</label></div><div class="vrole">Calling <span>(sambodhana)</span></div><div class="forms"><div class="fm" tabindex="0"><div class="fnum">eka<span> · एकवचनम्</span></div><div class="fdev">हे राम</div><div class="from">he rāma</div><div class="fhint">O Rāma!</div></div><div class="fm" tabindex="0"><div class="fnum">dvi<span> · द्विवचनम्</span></div><div class="fdev">हे रामौ</div><div class="from">he rāmau</div><div class="fhint">O two Rāmas!</div></div><div class="fm" tabindex="0"><div class="fnum">bahu<span> · बहुवचनम्</span></div><div class="fdev">हे रामाः</div><div class="from">he rāmāḥ</div><div class="fhint">O Rāmas!</div></div></div></div></section>
+<section class="section" id="sec-patterns">
+<div class="sec-head"><div class="kicker">03 &#183; Patterns that help</div><h2>Fewer forms to remember than it looks</h2><p class="dek">Many cells repeat. Spot the repeats and you learn about half as much.</p></div>
+<div class="table-wrap"><table><tr><th>Pattern</th><th>What repeats</th></tr><tr><td>Dual has only 3 forms</td><td><b>rāmau</b> (1st, 2nd, calling) · <b>rāmābhyām</b> (3rd, 4th, 5th) · <b>rāmayoḥ</b> (6th, 7th)</td></tr><tr><td>Plural shares one form</td><td><b>rāmebhyaḥ</b> for both 4th and 5th</td></tr><tr><td>1st and calling are close</td><td>rāmaḥ becomes <b>he rāma</b> (just the stem); the dual and plural calling forms are the same as the 1st with he in front</td></tr><tr><td>Singular 4th and 5th differ</td><td>rām<b>āya</b> (for) and rām<b>āt</b> (from). Only these two are easy to mix up</td></tr><tr><td>Plural stem grows an ending</td><td>the 3rd to 7th plural all have a long <b>ā</b> or <b>e/ai</b> in front: rām<b>aiḥ</b>, rām<b>ebhyaḥ</b>, rām<b>āṇām</b>, rām<b>eṣu</b></td></tr></table></div><p>These repeats are standard grammar <span class="src gen">general</span>. The class used the same set when it taught the 21 endings. <span class="src cls">class</span></p><h3 class="sub"><span class="n">A</span>Where the visarga (ḥ) is</h3><p>Five of the forms end in ḥ: <b>rāmaḥ, rāmāḥ, rāmaiḥ, rāmebhyaḥ, rāmayoḥ</b>. They are the forms where the ending was originally an <b>s</b>. When you write verses, the ḥ may change before the next word (ś, s, o or r), but the form above is the base. <span class="src add">added</span></p></section>
+<section class="section" id="sec-routine">
+<div class="sec-head"><div class="kicker">04 &#183; How to practise</div><h2>A daily routine, about 10 minutes</h2><p class="dek">One card a day, with yesterday's revised.</p></div>
+<ol class="steps"><li>Read the card aloud, left to right: <b>eka, dvi, bahu</b>.</li><li>Write the three forms in Devanagari, then in Roman, saying each ending as you write.</li><li>Press <b>Cover the forms</b>. Look only at the English hint and recall each form. Tap the box to check.</li><li>Revise yesterday's card, then tick <b>practised</b> on today's.</li></ol><p>Eight cards take eight days. When you have done all eight, run the whole list in order aloud once a day: <b>rāmaḥ rāmau rāmāḥ, rāmam rāmau rāmān, rāmeṇa rāmābhyām rāmaiḥ</b> and so on. Chanting it in this order is how it is traditionally learned. <span class="src gen">general</span> Ticks are saved in this browser only.</p></section>
+<section class="section" id="sec-drill">
+<div class="sec-head"><div class="kicker">05 &#183; Quick drill</div><h2>Ask me a form</h2><p class="dek">A random case and number each time.</p></div>
+<div class="drillbox"><div class="dq" id="dq">Press <b>Next</b> to get a question.</div><div class="da" id="da"></div><div class="toolbar"><button type="button" id="dn">Next</button><button type="button" id="ds">Show answer</button></div></div><p>Say the form and write it first. Then press <b>Show answer</b>.</p></section>
+<section class="section" id="sec-more">
+<div class="sec-head"><div class="kicker">06 &#183; To add</div><h2>More stems and the full tables</h2><p class="dek">Other words follow the same method.</p></div>
+<p>Not added yet: <b>muni</b> and <b>guru</b> (masculine i- and u-stems), <b>latā</b> and <b>nadī</b> (feminine), <b>phala</b> (neuter), and <b>tad</b>, <b>yuṣmad</b> and <b>asmad</b> (pronouns). The full tables are already in the Unit 1 notes. Ask for any of them when you are ready and each will get its own set of cards here.</p></section>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.section'));
+  var navItems = Array.prototype.slice.call(document.querySelectorAll('.nav-item'));
+  var sidebar = document.getElementById('sidebar');
+  var scrim = document.getElementById('scrim');
+  var menuBtn = document.getElementById('menuBtn');
+  var searchEl = document.getElementById('search');
+
+  function setActive(id){
+    navItems.forEach(function(b){ b.classList.toggle('active', b.dataset.target === id); });
+  }
+  function closeSidebar(){ if (window.innerWidth <= 860){ sidebar.classList.remove('open'); scrim.classList.remove('show'); } }
+  function openSidebar(){ sidebar.classList.add('open'); scrim.classList.add('show'); }
+
+  navItems.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById('sec-' + btn.dataset.target);
+      if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      try { history.replaceState(null, '', '#' + btn.dataset.target); } catch(e){}
+      setActive(btn.dataset.target);
+      closeSidebar();
+    });
+  });
+  menuBtn.addEventListener('click', openSidebar);
+  scrim.addEventListener('click', closeSidebar);
+
+  searchEl.addEventListener('input', function(){
+    var q = searchEl.value.trim().toLowerCase();
+    navItems.forEach(function(btn){
+      btn.hidden = q.length > 0 && btn.textContent.toLowerCase().indexOf(q) === -1;
+    });
+  });
+
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) setActive(e.target.id.replace('sec-','')); });
+    }, {rootMargin:'-20% 0px -70% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('.recall-card')).forEach(function(card){
+    card.addEventListener('click', function(){ card.classList.toggle('flipped'); });
+  });
+
+  var hash = (location.hash || '').replace('#','');
+  if (hash && document.getElementById('sec-' + hash)){
+    document.getElementById('sec-' + hash).scrollIntoView();
+    setActive(hash);
+  } else { setActive('guide'); }
+
+  var opened = [];
+  window.addEventListener('beforeprint', function(){
+    Array.prototype.slice.call(document.querySelectorAll('details.deeper')).forEach(function(d){ if (!d.open){ d.open = true; opened.push(d); } });
+  });
+  window.addEventListener('afterprint', function(){ opened.forEach(function(d){ d.open = false; }); opened = []; });
+})();
+</script>
+<script>
+(function(){
+  var K="t4-vibhakti-practised";
+  function load(){ try{ return JSON.parse(localStorage.getItem(K)||"{}"); }catch(e){ return {}; } }
+  function save(o){ try{ localStorage.setItem(K, JSON.stringify(o)); }catch(e){} }
+  var st=load();
+  document.querySelectorAll('input[data-sid]').forEach(function(cb){
+    var id=cb.getAttribute('data-sid'), card=document.getElementById(id);
+    if(st[id]){ cb.checked=true; card.classList.add('is-done'); }
+    cb.addEventListener('change',function(){ st[id]=cb.checked; card.classList.toggle('is-done',cb.checked); save(st); });
+  });
+  var c=document.getElementById('tg-cover'), r=document.getElementById('tg-reveal');
+  function setCover(on){
+    document.body.classList.toggle('cover',on);
+    c.textContent = on ? 'Uncover the forms' : 'Cover the forms (test yourself)';
+    r.hidden = !on;
+    if(!on){ document.querySelectorAll('.fm.shown').forEach(function(x){ x.classList.remove('shown'); }); }
+  }
+  c.addEventListener('click',function(){ setCover(!document.body.classList.contains('cover')); });
+  r.addEventListener('click',function(){ document.querySelectorAll('.fm').forEach(function(x){ x.classList.add('shown'); }); });
+  document.querySelectorAll('.forms .fm').forEach(function(x){
+    function t(){ x.classList.toggle('shown'); }
+    x.addEventListener('click',t);
+    x.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); t(); } });
+  });
+  var D=[["prathamā", "प्रथमा", "the doer", [["रामः", "rāmaḥ", "Rāma (does it)"], ["रामौ", "rāmau", "two Rāmas"], ["रामाः", "rāmāḥ", "Rāmas"]]], ["dvitīyā", "द्वितीया", "the thing acted on", [["रामम्", "rāmam", "Rāma (acted on)"], ["रामौ", "rāmau", "two Rāmas"], ["रामान्", "rāmān", "Rāmas"]]], ["tṛtīyā", "तृतीया", "with, by", [["रामेण", "rāmeṇa", "with or by Rāma"], ["रामाभ्याम्", "rāmābhyām", "with or by two Rāmas"], ["रामैः", "rāmaiḥ", "with or by Rāmas"]]], ["caturthī", "चतुर्थी", "for, to", [["रामाय", "rāmāya", "for Rāma"], ["रामाभ्याम्", "rāmābhyām", "for two Rāmas"], ["रामेभ्यः", "rāmebhyaḥ", "for Rāmas"]]], ["pañcamī", "पञ्चमी", "from", [["रामात्", "rāmāt", "from Rāma"], ["रामाभ्याम्", "rāmābhyām", "from two Rāmas"], ["रामेभ्यः", "rāmebhyaḥ", "from Rāmas"]]], ["ṣaṣṭhī", "षष्ठी", "of", [["रामस्य", "rāmasya", "of Rāma"], ["रामयोः", "rāmayoḥ", "of two Rāmas"], ["रामाणाम्", "rāmāṇām", "of Rāmas"]]], ["saptamī", "सप्तमी", "in, on", [["रामे", "rāme", "in or on Rāma"], ["रामयोः", "rāmayoḥ", "in or on two Rāmas"], ["रामेषु", "rāmeṣu", "in or on Rāmas"]]], ["sambodhana", "सम्बोधनम्", "calling", [["हे राम", "he rāma", "O Rāma!"], ["हे रामौ", "he rāmau", "O two Rāmas!"], ["हे रामाः", "he rāmāḥ", "O Rāmas!"]]]], NUM=['eka','dvi','bahu'], cur=null;
+  var dq=document.getElementById('dq'), da=document.getElementById('da');
+  function next(){
+    var i=Math.floor(Math.random()*D.length), j=Math.floor(Math.random()*3);
+    cur=[i,j]; da.innerHTML='';
+    dq.innerHTML='<b>'+D[i][0]+'</b> ('+D[i][1]+'), <b>'+NUM[j]+'</b>: <i>'+D[i][3][j][2]+'</i>';
+  }
+  function show(){
+    if(!cur){ next(); return; }
+    var f=D[cur[0]][3][cur[1]];
+    da.innerHTML='<div class="fdev">'+f[0]+'</div><div class="from">'+f[1]+'</div>';
+  }
+  document.getElementById('dn').addEventListener('click',next);
+  document.getElementById('ds').addEventListener('click',show);
+})();
+</script>
