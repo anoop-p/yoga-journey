@@ -1,0 +1,398 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T3 Unit 2 Skeleton Quick Look</title>
+<style>
+  :root{
+    --bg:#f3f1ea; --surface:#ffffff; --surface-2:#ebe7db; --border:#d9d3c2;
+    --ink:#1e231f; --ink-soft:#4d5449; --muted:#7a8072;
+    --accent:#b1502e; --accent-soft:#f0dccd;
+    --teal:#2f6a5e; --teal-soft:#dde9e4;
+    --gold:#a9822c; --gold-soft:#f1e6c9;
+    --code-bg:#eae5d6;
+    --shadow: 0 1px 2px rgba(30,35,31,.06), 0 8px 24px -12px rgba(30,35,31,.18);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#181a16; --surface:#212420; --surface-2:#262924; --border:#3a3d35;
+      --ink:#ece8dd; --ink-soft:#c3c2b5; --muted:#8d9285;
+      --accent:#e0895f; --accent-soft:#3a2a20;
+      --teal:#7fbfae; --teal-soft:#213330;
+      --gold:#d9b862; --gold-soft:#3a3016;
+      --code-bg:#2a2c24;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#181a16; --surface:#212420; --surface-2:#262924; --border:#3a3d35;
+    --ink:#ece8dd; --ink-soft:#c3c2b5; --muted:#8d9285;
+    --accent:#e0895f; --accent-soft:#3a2a20;
+    --teal:#7fbfae; --teal-soft:#213330;
+    --gold:#d9b862; --gold-soft:#3a3016;
+    --code-bg:#2a2c24;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:"IBM Plex Sans", -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,h4{ font-family:"Fraunces", Georgia, serif; font-weight:600; text-wrap:balance; margin:0 0 .4em; color:var(--ink); }
+  p{ line-height:1.62; margin:0 0 1em; color:var(--ink-soft); max-width:66ch; }
+  code, .mono{ font-family:"IBM Plex Mono", ui-monospace, monospace; }
+  a{ color:var(--accent); }
+  .app{ display:flex; min-height:100%; }
+  .sidebar{ width:280px; flex-shrink:0; background:var(--surface); border-right:1px solid var(--border); position:sticky; top:0; height:100vh; overflow-y:auto; padding:20px 14px 40px; }
+  .brand{ display:flex; flex-direction:column; gap:2px; padding:6px 10px 18px; border-bottom:1px solid var(--border); margin-bottom:14px; }
+  .back-link{ display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); text-decoration:none; padding:2px 10px 10px; }
+  .back-link:hover{ color:var(--accent); }
+  .brand .eyebrow{ font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--teal); font-weight:600; }
+  .brand h1{ font-size:20px; margin:2px 0 0; }
+  .search{ width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); font-size:13px; font-family:inherit; margin-bottom:14px; }
+  .search:focus{ outline:2px solid var(--accent); outline-offset:1px; }
+  .search::placeholder{ color:var(--muted); }
+  nav.tree{ display:flex; flex-direction:column; gap:2px; }
+  .tree button.nav-item{ all:unset; cursor:pointer; display:flex; align-items:baseline; gap:8px; padding:8px 10px; border-radius:7px; font-size:13.5px; color:var(--ink-soft); line-height:1.35; }
+  .tree button.nav-item .num{ font-family:"IBM Plex Mono", monospace; font-size:11px; color:var(--muted); min-width:16px; }
+  .tree button.nav-item:hover{ background:var(--surface-2); color:var(--ink); }
+  .tree button.nav-item.active{ background:var(--accent-soft); color:var(--accent); font-weight:600; }
+  .tree button.nav-item.active .num{ color:var(--accent); }
+  .tree .nav-item[hidden]{ display:none; }
+  .sidebar-footer{ margin-top:22px; padding-top:14px; border-top:1px solid var(--border); font-size:11.5px; color:var(--muted); line-height:1.5; }
+  main{ flex:1; min-width:0; padding:36px clamp(18px, 5vw, 64px) 100px; }
+  .section{ max-width:760px; margin:0 auto 88px; scroll-margin-top:24px; }
+  .section[hidden]{ display:none; }
+  .kicker{ display:inline-flex; align-items:center; gap:8px; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); font-weight:600; margin-bottom:10px; }
+  .section h2{ font-size:30px; margin-bottom:6px; }
+  .section .dek{ font-size:15px; color:var(--muted); margin-bottom:28px; max-width:60ch; }
+  .card{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px 22px; box-shadow:var(--shadow); margin-bottom:18px; }
+  .card h3{ font-size:16px; margin-bottom:10px; }
+  .card h3 .tag{ display:inline-block; font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:.04em; text-transform:uppercase; background:var(--teal-soft); color:var(--teal); padding:2px 7px; border-radius:5px; margin-right:9px; vertical-align:middle; position:relative; top:-1px; }
+  .dsf{ display:flex; flex-direction:column; gap:10px; }
+  .dsf .row{ display:grid; grid-template-columns:84px 1fr; gap:14px; align-items:start; }
+  .dsf .row .label{ font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--accent); padding-top:2px; }
+  .dsf .row p{ margin:0; font-size:14.5px; }
+  @media (max-width:480px){ .dsf .row{ grid-template-columns:1fr; gap:3px; } }
+  ul.notes{ margin:0 0 1em; padding-left:1.1em; color:var(--ink-soft); font-size:14.5px; line-height:1.6; }
+  ul.notes li{ margin-bottom:5px; }
+  ul.notes ul{ margin-top:5px; }
+  .mal{ color:var(--muted); font-style:italic; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:640px){ .grid2{ grid-template-columns:1fr; } }
+  .stat-strip{ display:flex; flex-wrap:wrap; gap:10px; margin:6px 0 22px; }
+  .stat{ background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px 14px; min-width:120px; }
+  .stat .v{ font-family:"IBM Plex Mono", monospace; font-size:17px; font-weight:600; color:var(--ink); }
+  .stat .k{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  th,td{ text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th{ font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  td{ color:var(--ink-soft); }
+  .table-wrap{ overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--surface); box-shadow:var(--shadow); margin-bottom:18px; }
+  .table-wrap table{ margin:0; }
+  .table-wrap th, .table-wrap td{ padding:11px 14px; }
+  .flow{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0 22px; font-size:13.5px; font-family:"IBM Plex Mono", monospace; }
+  .flow .step{ background:var(--teal-soft); color:var(--teal); border-radius:7px; padding:6px 11px; font-weight:600; }
+  .flow .arrow{ color:var(--muted); }
+  figure{ margin:0 0 22px; }
+  figure img{ width:100%; border-radius:12px; border:1px solid var(--border); box-shadow:var(--shadow); display:block; }
+  figcaption{ font-size:12px; color:var(--muted); margin-top:8px; text-align:center; }
+  .figure-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0 0 22px; }
+  .figure-grid figure{ margin:0; }
+  @media (max-width:640px){ .figure-grid{ grid-template-columns:1fr; } }
+  .source-note{ font-size:12px; color:var(--muted); border-top:1px dashed var(--border); padding-top:12px; margin-top:6px; }
+  .layer-nav{ display:flex; gap:4px; background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:4px; margin-bottom:18px; }
+  .layer-nav button{ all:unset; cursor:pointer; flex:1; text-align:center; padding:9px 6px; border-radius:7px; font-size:12.5px; font-weight:600; color:var(--muted); }
+  .layer-nav button .n{ display:block; font-family:"IBM Plex Mono", monospace; font-size:9.5px; letter-spacing:.05em; text-transform:uppercase; font-weight:500; opacity:.75; margin-bottom:2px; }
+  .layer-nav button.active{ background:var(--surface); color:var(--accent); box-shadow:var(--shadow); }
+  .layer-panel[hidden]{ display:none; }
+  .layer-panel{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px 24px; box-shadow:var(--shadow); margin-bottom:18px; }
+  .layer-panel .story p{ font-size:14.5px; max-width:none; }
+  .layer-panel .story p b{ color:var(--ink); }
+  .analogy{ background:var(--teal-soft); border-radius:9px; padding:12px 15px; font-size:13.5px; color:var(--ink); margin:14px 0; }
+  .analogy b{ display:block; font-family:"IBM Plex Mono", monospace; font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:var(--teal); margin-bottom:4px; }
+  .marks-tag{ display:inline-block; font-family:"IBM Plex Mono", monospace; font-size:10px; text-transform:uppercase; letter-spacing:.04em; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:5px; margin-bottom:12px; }
+  .practice-link{ border-left:3px solid var(--gold); background:var(--gold-soft); border-radius:8px; padding:12px 15px; margin:12px 0; font-size:13.5px; }
+  .practice-link b{ display:block; font-family:"IBM Plex Mono", monospace; font-size:10px; text-transform:uppercase; letter-spacing:.04em; color:var(--gold); margin-bottom:4px; }
+  .recall-strip{ display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr)); gap:10px; }
+  .recall-card{ background:var(--surface-2); border:1px solid var(--border); border-radius:9px; padding:11px 13px; cursor:pointer; user-select:none; }
+  .recall-card .q{ font-size:12.5px; color:var(--ink); font-weight:600; }
+  .recall-card .a{ font-size:12.5px; color:var(--accent); margin-top:6px; display:none; }
+  .recall-card.flipped .a{ display:block; }
+  .recall-card.flipped .q{ color:var(--muted); font-weight:500; }
+  .recall-hint{ font-size:11.5px; color:var(--muted); margin-bottom:10px; }
+  .mobile-bar{ display:none; position:sticky; top:0; z-index:20; background:var(--surface); border-bottom:1px solid var(--border); padding:12px 16px; padding-top: calc(12px + env(safe-area-inset-top, 0px)); align-items:center; gap:10px; }
+  .mobile-bar button{ all:unset; cursor:pointer; display:flex; flex-direction:column; gap:3px; padding:6px; }
+  .mobile-bar button span{ width:18px; height:2px; background:var(--ink); border-radius:2px; }
+  .mobile-bar .title{ font-family:"Fraunces", serif; font-weight:600; font-size:16px; }
+  @media (max-width: 860px){
+    .sidebar{ position:fixed; left:0; top:0; bottom:0; z-index:30; transform:translateX(-100%); transition:transform .22s ease; width:82vw; max-width:320px; box-shadow:0 0 0 100vmax rgba(0,0,0,0); }
+    .sidebar.open{ transform:translateX(0); box-shadow:0 0 40px rgba(0,0,0,.25); }
+    .mobile-bar{ display:flex; }
+    main{ padding-top:28px; }
+    .scrim{ display:none; position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:25; }
+    .scrim.show{ display:block; }
+  }
+<style>
+  html{ scroll-behavior:smooth; }
+  .tree button.nav-item.done{ }
+  .section{ max-width:900px; margin:0 auto 96px; }
+  .section > .dek{ max-width:64ch; }
+  .sec-head{ border-top:3px solid var(--accent); padding-top:18px; margin-bottom:22px; }
+  h3.sub{ font-size:19px; margin:34px 0 12px; color:var(--ink); }
+  h3.sub .n{ font-family:"IBM Plex Mono", monospace; font-size:11px; color:var(--accent); letter-spacing:.06em; margin-right:8px; }
+  .spread{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:22px; align-items:start; margin:0 0 24px; }
+  .spread.rev{ grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); }
+  .spread.wide{ grid-template-columns:1fr; }
+  @media (max-width:760px){ .spread, .spread.rev{ grid-template-columns:1fr; } }
+  .fig{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px; box-shadow:var(--shadow); margin:0; }
+  .fig svg, .fig img{ width:100%; height:auto; display:block; border:0; box-shadow:none; border-radius:6px; }
+  .fig figcaption{ font-size:12px; color:var(--muted); margin-top:8px; text-align:center; }
+  .fig.photo img{ background:#fff; }
+  ol.key{ list-style:none; counter-reset:k; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
+  ol.key li{ counter-increment:k; position:relative; padding-left:34px; font-size:14px; line-height:1.5; color:var(--ink-soft); }
+  ol.key li::before{ content:counter(k); position:absolute; left:0; top:1px; width:23px; height:23px; border-radius:50%; background:var(--accent); color:#fff; font:600 11.5px/23px "IBM Plex Mono", monospace; text-align:center; }
+  ol.key li b{ color:var(--ink); }
+  ul.plain{ margin:0 0 .9em; padding-left:1.15em; font-size:14.5px; line-height:1.6; color:var(--ink-soft); }
+  ul.plain li{ margin-bottom:4px; } ul.plain li b{ color:var(--ink); }
+  .blk{ border-left:4px solid var(--border); background:var(--surface); border-radius:0 10px 10px 0; padding:13px 17px; margin:0 0 14px; box-shadow:var(--shadow); }
+  .blk > .lbl{ display:block; font-family:"IBM Plex Mono", monospace; font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; font-weight:600; margin-bottom:6px; }
+  .blk p{ font-size:14.5px; max-width:none; margin:0 0 .7em; } .blk p:last-child{ margin-bottom:0; }
+  .blk ul.plain:last-child{ margin-bottom:0; }
+  .blk.und{ border-left-color:var(--teal); } .blk.und > .lbl{ color:var(--teal); }
+  .blk.know{ border-left-color:var(--ink-soft); } .blk.know > .lbl{ color:var(--ink-soft); }
+  .blk.mem{ border-left-color:var(--gold); background:var(--gold-soft); } .blk.mem > .lbl{ color:var(--gold); }
+  .blk.conf{ border-left-color:var(--accent); } .blk.conf > .lbl{ color:var(--accent); }
+  .blk.exam{ border-left-color:var(--accent); background:var(--accent-soft); } .blk.exam > .lbl{ color:var(--accent); }
+  .blk.say{ border-left-color:var(--teal); background:var(--teal-soft); } .blk.say > .lbl{ color:var(--teal); }
+  .blk.say p{ font-style:italic; color:var(--ink); }
+  .cols2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; } @media (max-width:760px){ .cols2{ grid-template-columns:1fr; } }
+  details.deeper{ border:1px dashed var(--border); border-radius:10px; padding:0; margin:0 0 16px; background:var(--surface); }
+  details.deeper > summary{ cursor:pointer; padding:11px 16px; font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); font-weight:600; list-style:none; }
+  details.deeper > summary::-webkit-details-marker{ display:none; }
+  details.deeper > summary::before{ content:"+ "; color:var(--accent); }
+  details.deeper[open] > summary::before{ content:"\2212 "; }
+  details.deeper > .inner{ padding:2px 18px 14px; }
+  details.deeper p{ font-size:14px; max-width:none; }
+  .src{ display:inline-block; font-family:"IBM Plex Mono", monospace; font-size:9.5px; letter-spacing:.04em; text-transform:uppercase; padding:1px 6px; border-radius:4px; vertical-align:1px; margin-left:4px; font-weight:600; white-space:nowrap; }
+  .src.cls{ background:var(--teal-soft); color:var(--teal); }
+  .src.gen{ background:var(--gold-soft); color:var(--gold); }
+  .honest{ font-size:13px; color:var(--muted); border:1px dashed var(--border); border-radius:9px; padding:10px 14px; margin:0 0 16px; line-height:1.55; }
+  .honest b{ color:var(--ink-soft); }
+  .chk{ list-style:none; padding:0; margin:0; }
+  .chk li{ position:relative; padding-left:26px; margin-bottom:5px; font-size:14px; color:var(--ink); line-height:1.5; }
+  .chk li::before{ content:""; position:absolute; left:2px; top:3px; width:13px; height:13px; border:2px solid var(--accent); border-radius:3px; }
+  /* svg helpers */
+  svg .t{ font-family:"IBM Plex Sans", sans-serif; font-size:12px; fill:var(--ink); }
+  svg .tb{ font-weight:600; } svg .ts{ font-size:10.5px; fill:var(--ink-soft); } svg .tm{ fill:var(--muted); font-size:10.5px; }
+  svg .tc{ text-anchor:middle; } svg .te{ text-anchor:end; }
+  svg .ln{ stroke:var(--ink-soft); stroke-width:1.5; fill:none; stroke-linecap:round; }
+  svg .lnt{ stroke:var(--muted); stroke-width:1; fill:none; stroke-dasharray:3 3; }
+  svg .fa{ fill:var(--accent-soft); stroke:var(--accent); stroke-width:1.5; }
+  svg .ft{ fill:var(--teal-soft); stroke:var(--teal); stroke-width:1.5; }
+  svg .fg{ fill:var(--gold-soft); stroke:var(--gold); stroke-width:1.5; }
+  svg .fs{ fill:var(--surface-2); stroke:var(--border); stroke-width:1.5; }
+  svg .fw{ fill:var(--surface); stroke:var(--ink-soft); stroke-width:1.5; }
+  svg .ca{ stroke:var(--accent); stroke-width:2.2; fill:none; } svg .ct{ stroke:var(--teal); stroke-width:2.2; fill:none; }
+  svg .bd circle{ fill:var(--accent); } svg .bd text{ fill:#fff; font:600 11px "IBM Plex Mono", monospace; text-anchor:middle; }
+  svg .pt{ fill:var(--accent); }
+  .cmp td:first-child{ font-weight:600; color:var(--ink); white-space:nowrap; }
+  .cmp td.in{ background:var(--teal-soft); } .cmp td.out{ background:var(--accent-soft); }
+  .src-foot{ font-size:12px; color:var(--muted); border-top:1px dashed var(--border); padding-top:12px; margin-top:6px; }
+  .hide-sm-print{ }
+  @media print{
+    @page{ size:A4; margin:12mm; }
+    body{ background:#fff; }
+    .sidebar, .mobile-bar, .scrim{ display:none !important; }
+    main{ padding:0; } .section{ max-width:none; margin:0 0 10mm; }
+    .blk, .fig, .spread, .table-wrap{ break-inside:avoid; box-shadow:none; }
+    details.deeper > summary{ color:#000; }
+    .recall-card .a{ display:block; } .recall-card{ break-inside:avoid; }
+    h2, h3.sub{ break-after:avoid; }
+  }
+
+  .src.add{ background:var(--accent-soft); color:var(--accent); }
+  .sk{ font-family:"Fraunces",Georgia,serif; font-style:italic; color:var(--ink); }
+  .flow{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin:0 0 12px; }
+  .flow span{ background:var(--teal-soft); color:var(--teal); border-radius:8px; padding:5px 10px; font-size:13px; font-weight:600; }
+  .flow i{ color:var(--muted); font-style:normal; }
+  .mq{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:0 0 16px; }
+  .mq .mqh{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+  .mq .topic{ font-size:11px; color:var(--muted); }
+  .mq .mqt{ font-weight:600; color:var(--ink); margin:0 0 10px; max-width:none; }
+  .mq details.ans > summary{ cursor:pointer; list-style:none; display:inline-block; padding:6px 12px; border-radius:8px; background:var(--teal-soft); color:var(--teal); font-size:13px; font-weight:600; }
+  .mq details.ans > summary::-webkit-details-marker{ display:none; }
+  .mq details.ans[open] > summary{ background:var(--surface-2); color:var(--muted); }
+  .mq .ansb{ margin-top:12px; border-top:1px dashed var(--border); padding-top:10px; }
+  .mq .ansb p{ margin:0 0 8px; }
+  .mq .ansb ul,.mq .ansb ol{ color:var(--ink-soft); line-height:1.6; margin:0 0 12px; padding-left:22px; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<div class="mobile-bar">
+  <button id="menuBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <div class="title">Quick Look: T3 Skeleton</div>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <a class="back-link" href="../index.html">&larr; Human Anatomy &amp; Physiology I</a>
+    <div class="brand">
+      <div class="eyebrow">Human Anatomy &amp; Physiology I &middot; Unit 2</div>
+      <h1>Skeletal System Quick Look</h1>
+    </div>
+    <input class="search" id="search" type="text" placeholder="Search topics&hellip;" autocomplete="off">
+    <nav class="tree" id="tree"><button class="nav-item" data-target="functions"><span class="num">01</span><span>Functions</span></button><button class="nav-item" data-target="numbers"><span class="num">02</span><span>Divisions</span></button><button class="nav-item" data-target="spine"><span class="num">03</span><span>Spine and ribs</span></button><button class="nav-item" data-target="limbs"><span class="num">04</span><span>Limbs</span></button><button class="nav-item" data-target="types"><span class="num">05</span><span>Bone types</span></button><button class="nav-item" data-target="structure"><span class="num">06</span><span>Structure</span></button><button class="nav-item" data-target="cells"><span class="num">07</span><span>Cells and growth</span></button></nav>
+    <div class="sidebar-footer">
+      Sources: your teaching notes
+    </div>
+  </aside>
+
+  <main id="main"><section class="section" id="sec-functions"><div class="sec-head"><div class="kicker">01 &middot; T3 Unit 2 &middot; Skeleton</div><h2>Six Functions</h2><p class="dek">Remember: Stand, Protect, Move, Minerals, Blood, Fat.</p></div><div class="table-wrap"><table>
+<tr><th>Function</th><th>What it does</th><th>Example</th></tr>
+<tr><td>Support</td><td>Rigid frame that carries weight</td><td>Spine holds up the trunk</td></tr>
+<tr><td>Protection</td><td>Bone boxes round soft organs</td><td>Skull: brain. Spine: cord. Ribs: heart, lungs. Pelvis: pelvic organs</td></tr>
+<tr><td>Movement</td><td>Bone is the lever, muscle gives force via tendon</td><td>Elbow bending</td></tr>
+<tr><td>Mineral storage</td><td>Stores calcium and phosphorus, released to blood when needed</td><td>Blood calcium stays steady</td></tr>
+<tr><td>Blood-cell making</td><td>Red marrow makes red cells, white cells, platelets</td><td>Flat bones, ends of long bones</td></tr>
+<tr><td>Fat storage</td><td>Yellow marrow stores fat as energy reserve</td><td>Shaft of long bones</td></tr>
+</table></div></section><section class="section" id="sec-numbers"><div class="sec-head"><div class="kicker">02 &middot; T3 Unit 2 &middot; Skeleton</div><h2>The 206 Bones</h2><p class="dek">Main numbers only. 206 = 80 axial + 126 appendicular.</p></div><div class="table-wrap"><table>
+<tr><th>Division</th><th>Part</th><th>Number</th><th>Job</th></tr>
+<tr><td>Axial (80)</td><td>Skull: 8 cranial + 14 facial</td><td>22</td><td>Protects brain; mandible only movable one</td></tr>
+<tr><td></td><td>Ear ossicles</td><td>6</td><td>Carry sound</td></tr>
+<tr><td></td><td>Hyoid</td><td>1</td><td>U-shaped neck bone; tongue and neck muscles</td></tr>
+<tr><td></td><td>Vertebral column</td><td>26</td><td>33 at birth; protects spinal cord, supports trunk</td></tr>
+<tr><td></td><td>Thoracic cage (sternum + ribs)</td><td>25</td><td>Protects heart and lungs</td></tr>
+<tr><td>Appendicular (126)</td><td>Shoulder girdle</td><td>4</td><td>Joins arms to axis; very mobile</td></tr>
+<tr><td></td><td>Upper limbs</td><td>60</td><td>Reach, handling</td></tr>
+<tr><td></td><td>Pelvic girdle</td><td>2</td><td>Joins legs to axis; carries weight; less mobile</td></tr>
+<tr><td></td><td>Lower limbs</td><td>60</td><td>Walking, carrying</td></tr>
+</table></div><div class="table-wrap"><table>
+<tr><th>Check</th><th>Sum</th></tr>
+<tr><td>Axial</td><td>22 + 6 + 1 + 26 + 25 = 80</td></tr>
+<tr><td>Appendicular</td><td>4 + 60 + 2 + 60 = 126</td></tr>
+</table></div></section><section class="section" id="sec-spine"><div class="sec-head"><div class="kicker">03 &middot; T3 Unit 2 &middot; Skeleton</div><h2>Vertebral Column and Thoracic Cage</h2><p class="dek">Meal-time hook for the spine: 7, 12, 5, then 5 and 4 fused.</p></div><div class="table-wrap"><table>
+<tr><th>Region</th><th>Number</th><th>Note</th></tr>
+<tr><td>Cervical</td><td>7</td><td>Neck; most mobile</td></tr>
+<tr><td>Thoracic</td><td>12</td><td>Carry ribs; move little</td></tr>
+<tr><td>Lumbar</td><td>5</td><td>Largest; take most weight; mobile</td></tr>
+<tr><td>Sacral</td><td>5 fused</td><td>One triangle bone</td></tr>
+<tr><td>Coccygeal</td><td>4 fused</td><td>Tailbone</td></tr>
+<tr><td>Total</td><td>33</td><td>26 in adults (sacrum and coccyx count as one each)</td></tr>
+</table></div><div class="table-wrap"><table>
+<tr><th>Thoracic cage</th><th>Facts</th></tr>
+<tr><td>Parts</td><td>Sternum + 12 pairs of ribs + thoracic vertebrae + costal cartilage</td></tr>
+<tr><td>True ribs</td><td>1 to 7: join the sternum directly</td></tr>
+<tr><td>False ribs</td><td>8 to 10: not direct</td></tr>
+<tr><td>Floating ribs</td><td>11 and 12: no front attachment</td></tr>
+<tr><td>Spine curves</td><td>4: cervical, thoracic, lumbar, sacral. Absorb shock, keep balance</td></tr>
+</table></div></section><section class="section" id="sec-limbs"><div class="sec-head"><div class="kicker">04 &middot; T3 Unit 2 &middot; Skeleton</div><h2>Limb Bones</h2><p class="dek">Arm and leg are both 30. Wrist 8, ankle 7. Palm 5, foot 5. Fingers 14, toes 14.</p></div><div class="table-wrap"><table>
+<tr><th>Region</th><th>Upper limb (30)</th><th>Lower limb (30)</th></tr>
+<tr><td>Girdle</td><td>Collar bone, shoulder blade</td><td>Hip bone (ilium, ischium, pubis)</td></tr>
+<tr><td>Top</td><td>Humerus: 1</td><td>Femur: 1</td></tr>
+<tr><td>Knee</td><td>-</td><td>Patella: 1</td></tr>
+<tr><td>Next</td><td>Radius, ulna: 2</td><td>Tibia, fibula: 2</td></tr>
+<tr><td>Wrist / ankle</td><td>Carpals: 8</td><td>Tarsals: 7</td></tr>
+<tr><td>Palm / foot</td><td>Metacarpals: 5</td><td>Metatarsals: 5</td></tr>
+<tr><td>Fingers / toes</td><td>Phalanges: 14</td><td>Phalanges: 14</td></tr>
+</table></div></section><section class="section" id="sec-types"><div class="sec-head"><div class="kicker">05 &middot; T3 Unit 2 &middot; Skeleton</div><h2>Types of Bone by Shape</h2><p class="dek">Shape follows job. Long, Short, Flat, Irregular, Sesamoid.</p></div><div class="table-wrap"><table>
+<tr><th>Type</th><th>Example</th><th>Job</th></tr>
+<tr><td>Long</td><td>Femur, humerus</td><td>Movement (levers), weight</td></tr>
+<tr><td>Short</td><td>Carpals, tarsals</td><td>Stability, little movement</td></tr>
+<tr><td>Flat</td><td>Sternum, ribs, scapula, skull bones</td><td>Protection, muscle attachment</td></tr>
+<tr><td>Irregular</td><td>Vertebrae, sacrum</td><td>Varied</td></tr>
+<tr><td>Sesamoid</td><td>Patella</td><td>Grows inside a tendon; reduces friction</td></tr>
+</table></div></section><section class="section" id="sec-structure"><div class="sec-head"><div class="kicker">06 &middot; T3 Unit 2 &middot; Skeleton</div><h2>Structure of a Long Bone</h2><p class="dek">A hard tube with spongy ends and a marrow-filled centre.</p></div><div class="table-wrap"><table>
+<tr><th>Part</th><th>What it is</th></tr>
+<tr><td>Diaphysis</td><td>Shaft; compact bone with a hollow marrow cavity</td></tr>
+<tr><td>Epiphysis</td><td>Wide ends; spongy bone inside, thin compact shell outside</td></tr>
+<tr><td>Metaphysis</td><td>Between shaft and end; holds the growth plate in children</td></tr>
+<tr><td>Periosteum</td><td>Outer membrane; vessels, nerves, bone-forming cells; tendons attach</td></tr>
+<tr><td>Endosteum</td><td>Inner lining of the marrow cavity</td></tr>
+<tr><td>Compact bone</td><td>Dense; outer shell; made of osteons; strength</td></tr>
+<tr><td>Spongy bone</td><td>Honeycomb (trabeculae); ends and flat bones; light, holds red marrow</td></tr>
+<tr><td>Red marrow</td><td>Makes blood cells</td></tr>
+<tr><td>Yellow marrow</td><td>Stores fat</td></tr>
+</table></div><div class="table-wrap"><table>
+<tr><th>Osteon part (from middle)</th><th>What it is</th></tr>
+<tr><td>Central (Haversian) canal</td><td>Carries vessels and nerves along the bone</td></tr>
+<tr><td>Lamellae</td><td>Rings of hard matrix</td></tr>
+<tr><td>Lacunae</td><td>Small rooms holding osteocytes</td></tr>
+<tr><td>Canaliculi</td><td>Tiny channels joining lacunae</td></tr>
+<tr><td>Volkmann's canal</td><td>Cross-channel joining osteons</td></tr>
+</table></div></section><section class="section" id="sec-cells"><div class="sec-head"><div class="kicker">07 &middot; T3 Unit 2 &middot; Skeleton</div><h2>Bone Cells, Growth and Minerals</h2><p class="dek">Blast builds, clast crushes, cyte cares.</p></div><div class="table-wrap"><table>
+<tr><th>Cell</th><th>Job</th></tr>
+<tr><td>Osteoblast</td><td>Builds new bone: lays collagen, calcium hardens it</td></tr>
+<tr><td>Osteocyte</td><td>Mature cell in a lacuna; looks after the matrix</td></tr>
+<tr><td>Osteoclast</td><td>Breaks down old bone; releases calcium to blood</td></tr>
+</table></div><div class="table-wrap"><table>
+<tr><th>Topic</th><th>Facts</th></tr>
+<tr><td>Bone matrix</td><td>Collagen (toughness) + calcium salts (hardness)</td></tr>
+<tr><td>Ossification</td><td>Bone formation: over a cartilage model (most bones) or in a membrane (flat skull bones)</td></tr>
+<tr><td>Grows longer</td><td>At the growth plate; becomes a line when growth stops</td></tr>
+<tr><td>Grows wider</td><td>New bone laid down by the periosteum</td></tr>
+<tr><td>Remodelling</td><td>Osteoclasts break, osteoblasts build, all life long</td></tr>
+<tr><td>Wolff's law</td><td>Bone gets stronger where it is loaded</td></tr>
+<tr><td>Vitamin D</td><td>Helps the gut absorb calcium; lack gives soft bone</td></tr>
+<tr><td>With age</td><td>Breaking slowly overtakes building, so bone thins</td></tr>
+</table></div></section></main>
+</div>
+
+<script>
+(function(){
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.section'));
+  var navItems = Array.prototype.slice.call(document.querySelectorAll('.nav-item'));
+  var sidebar = document.getElementById('sidebar');
+  var scrim = document.getElementById('scrim');
+  var menuBtn = document.getElementById('menuBtn');
+  var searchEl = document.getElementById('search');
+
+  function setActive(id){
+    navItems.forEach(function(b){ b.classList.toggle('active', b.dataset.target === id); });
+  }
+  function closeSidebar(){ if (window.innerWidth <= 860){ sidebar.classList.remove('open'); scrim.classList.remove('show'); } }
+  function openSidebar(){ sidebar.classList.add('open'); scrim.classList.add('show'); }
+
+  navItems.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById('sec-' + btn.dataset.target);
+      if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      try { history.replaceState(null, '', '#' + btn.dataset.target); } catch(e){}
+      setActive(btn.dataset.target);
+      closeSidebar();
+    });
+  });
+  menuBtn.addEventListener('click', openSidebar);
+  scrim.addEventListener('click', closeSidebar);
+
+  searchEl.addEventListener('input', function(){
+    var q = searchEl.value.trim().toLowerCase();
+    navItems.forEach(function(btn){
+      btn.hidden = q.length > 0 && btn.textContent.toLowerCase().indexOf(q) === -1;
+    });
+  });
+
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) setActive(e.target.id.replace('sec-','')); });
+    }, {rootMargin:'-20% 0px -70% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('.recall-card')).forEach(function(card){
+    card.addEventListener('click', function(){ card.classList.toggle('flipped'); });
+  });
+
+  var hash = (location.hash || '').replace('#','');
+  if (hash && document.getElementById('sec-' + hash)){
+    document.getElementById('sec-' + hash).scrollIntoView();
+    setActive(hash);
+  } else { setActive('overview'); }
+
+  var opened = [];
+  window.addEventListener('beforeprint', function(){
+    Array.prototype.slice.call(document.querySelectorAll('details.deeper')).forEach(function(d){ if (!d.open){ d.open = true; opened.push(d); } });
+  });
+  window.addEventListener('afterprint', function(){ opened.forEach(function(d){ d.open = false; }); opened = []; });
+})();
+</script>
